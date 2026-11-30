@@ -176,9 +176,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
                     key={index}
                     className="flex items-start gap-3 text-slate-700 dark:text-gray-200/90"
                   >
-                    <span className="text-[var(--accent)] mt-1.5 flex-shrink-0">
-                      &bull;
-                    </span>
+                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                     <span>{highlight}</span>
                   </li>
                 ))}
