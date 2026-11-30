@@ -61,7 +61,8 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="text-slate-500 dark:text-grayTone mb-4 cursor-pointer hover:text-[var(--accent)] transition-colors text-center w-full"
+              aria-expanded={showAll}
+              className="btn-outline mb-6 inline-flex items-center gap-2 rounded-lg border-2 border-[var(--accent-weak)] px-6 py-3 font-semibold text-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2"
             >
               {showAll
                 ? "Show less"
