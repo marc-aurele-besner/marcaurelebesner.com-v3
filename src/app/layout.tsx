@@ -102,7 +102,7 @@ export default function RootLayout({
             <EasterEggs />
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--accent)] text-darkBlue px-3 py-2 rounded"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--accent-fill)] text-darkBlue px-3 py-2 rounded"
             >
               Skip to main content
             </a>
