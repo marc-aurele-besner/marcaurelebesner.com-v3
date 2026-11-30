@@ -55,7 +55,7 @@ const faqs = [
   {
     question: "What's the best way to reach you?",
     answer:
-      "Use the form below for project work. For quick questions, DMs on X (@marcaureleb) and LinkedIn are fastest.",
+      "Use the form above for project work. For quick questions, DMs on X (@marcaureleb) and LinkedIn are fastest.",
   },
 ];
 

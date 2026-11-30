@@ -75,7 +75,7 @@ describe("Projects", () => {
     render(<Projects />);
     expect(screen.queryByText(/A few things I shipped recently/)).not.toBeInTheDocument();
     expect(
-      screen.getByText(/developer-tooling work from 2023 to today/),
+      screen.getByText(/developer-tooling work from 2022 to today/),
     ).toBeInTheDocument();
   });
 

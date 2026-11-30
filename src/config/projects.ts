@@ -67,7 +67,7 @@ export const projects: ProjectData[] = [
     summary:
       "AI tool revealing the full spectrum of possible LLM responses using Verbalized Sampling.",
     description:
-      "OpenDrift is an AI research tool that surfaces the full distribution of possible responses language models can generate, rather than just the single most likely answer. Uses 'Verbalized Sampling' to show responses ranked by probability—from conventional to surprising—including creative and unconventional outputs that RLHF training typically suppresses.",
+      "OpenDrift is an AI research tool that surfaces the full distribution of possible responses language models can generate, rather than just the single most likely answer. Uses 'Verbalized Sampling' to show responses ranked by probability, from conventional to surprising, including creative and unconventional outputs that RLHF training typically suppresses.",
     highlights: [
       "Verbalized Sampling technique",
       "Multi-response generation ranked by probability",
@@ -149,7 +149,7 @@ export const projects: ProjectData[] = [
     slug: "eternal-mint",
     title: "EternalMint",
     summary:
-      "Mint NFTs with permanent on-chain storage—no IPFS dependency, no disappearing art.",
+      "Mint NFTs with permanent on-chain storage: no IPFS dependency, no disappearing art.",
     description:
       "A simple web app to build and mint NFTs on the Autonomys Network. Using the Autonomys Auto-SDK to simplify the process of interacting with the blockchain. (Upload both the image and metadata to the Consensus Chain and mint the NFT on the Autonomys EVM Chain)",
     highlights: [
@@ -348,7 +348,7 @@ export const projects: ProjectData[] = [
   {
     slug: "collage-of-myself",
     title: "CollageOfMyself",
-    summary: "3D NFT gallery built with React Three Fiber.",
+    summary: "3D gallery for a personal NFT collection, built with Next.js and React Three Fiber.",
     description:
       "A 3d NFTs Gallery built with Next.js, React Three Fiber for a personal NFT collection.",
     highlights: [
@@ -370,7 +370,7 @@ export const projects: ProjectData[] = [
   {
     slug: "plantswap-finance",
     title: "PlantSwap Finance",
-    summary: "DeFi platform with DEX and yield farming on BSC.",
+    summary: "DeFi platform on BSC with a DEX and yield farming, built in React over multiple smart contracts.",
     description:
       "A decentralized finance (DeFi) platform built with React to provide a user-friendly interface for interacting with multiple smart contracts.",
     highlights: [

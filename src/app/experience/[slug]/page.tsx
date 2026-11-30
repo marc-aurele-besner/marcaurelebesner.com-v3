@@ -7,6 +7,7 @@ import ExperiencePositions from "@/components/ExperiencePositions";
 import GlassCard from "@/components/GlassCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { locationRepeatsType, workTypeLabel } from "@/utils/location";
 import { Metadata } from "next";
 import {
   JsonLdScript,
@@ -37,11 +38,14 @@ export async function generateMetadata({
   }
 
   const title = `${experience.title} at ${experience.company}`;
+  // Keep the <title> within 70 characters: drop the site-name suffix when it would overflow.
+  const pageTitle =
+    `${title} | ${siteConfig.name}`.length > 70 ? { absolute: title } : title;
   const description = experience.summary;
   const url = `/experience/${slug}`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     keywords: [
       experience.title,
@@ -109,7 +113,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
       />
       <Link
         href="/experience"
-        className="inline-flex items-center gap-2 text-[var(--accent)] hover:brightness-110 transition-all duration-200 font-medium text-sm mb-8 hover:gap-3"
+        className="inline-flex items-center gap-2 text-[var(--accent)] link-sweep py-1 font-medium text-sm mb-8"
       >
         <span className="transition-transform">&larr;</span>
         Back to Experience
@@ -126,7 +130,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
                 href={experience.companyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[var(--accent)] transition-colors"
+                className="link-sweep inline-block py-0.5 hover:text-[var(--accent)]"
               >
                 {experience.company}
               </a>
@@ -147,9 +151,11 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
                 endDate={experience.endDate}
               />
             </span>
-            <span className="capitalize">{experience.location}</span>
-            <span className="capitalize px-2 py-0.5 rounded-full border border-slate-300 dark:border-white/10">
-              {experience.type}
+            {!locationRepeatsType(experience.location, experience.type) && (
+              <span>{experience.location}</span>
+            )}
+            <span className="px-2 py-0.5 rounded-full border border-slate-300 dark:border-white/10">
+              {workTypeLabel(experience.type)}
             </span>
           </div>
         </header>
