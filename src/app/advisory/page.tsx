@@ -123,7 +123,7 @@ export default function AdvisoryPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
+    <div className="py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"

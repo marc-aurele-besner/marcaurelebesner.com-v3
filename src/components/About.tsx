@@ -8,13 +8,13 @@ export default function About() {
   return (
     <motion.section
       id="about"
-      className="flex items-start justify-center pt-8 pb-12 scroll-mt-28"
+      className="pt-8 pb-12 scroll-mt-28"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <div className="max-w-4xl px-4 sm:px-6">
+      <div className="max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

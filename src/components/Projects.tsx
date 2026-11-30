@@ -16,13 +16,13 @@ export default function Projects() {
   return (
     <motion.section
       id="projects"
-      className="min-h-[70vh] flex flex-col items-center justify-center py-16 scroll-mt-28"
+      className="w-full py-16 scroll-mt-28"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <div className="max-w-5xl w-full px-4 sm:px-6">
+      <div className="w-full">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

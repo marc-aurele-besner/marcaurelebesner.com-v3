@@ -97,7 +97,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8">
+    <div className="py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"
