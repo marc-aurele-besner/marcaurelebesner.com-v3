@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import { siteConfig, navItems } from "@/config/site";
-import { useActiveSection } from "@/hooks/useActiveSection";
+import { useCurrentNavId } from "@/hooks/useCurrentNavId";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { trackNavigation } from "@/utils/analytics";
@@ -12,7 +12,7 @@ import { trackNavigation } from "@/utils/analytics";
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const { activeId } = useActiveSection();
+  const activeId = useCurrentNavId();
   const pathname = usePathname();
 
   useEffect(() => {
