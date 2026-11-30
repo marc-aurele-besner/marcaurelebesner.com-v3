@@ -2,7 +2,7 @@
 
 import { socialLinks } from "@/config/site";
 import { trackSocialLink } from "@/utils/analytics";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import GlassCard from "./GlassCard";
 import SectionHeading from "./SectionHeading";
@@ -18,18 +18,19 @@ interface ContactProps {
 }
 
 export default function Contact({ teaser = false }: ContactProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.section
       id={teaser ? "contact" : undefined}
       aria-labelledby="contact-title"
       className="scroll-mt-28 py-16"
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -47,7 +48,7 @@ export default function Contact({ teaser = false }: ContactProps) {
             Looking for response-time and FAQ details?{" "}
             <Link
               href="/contact"
-              className="text-[var(--accent)] underline underline-offset-2 hover:brightness-110"
+              className="text-[var(--accent)] underline underline-offset-2 hover:decoration-2"
             >
               See the full contact page
             </Link>
@@ -71,7 +72,7 @@ export default function Contact({ teaser = false }: ContactProps) {
                   target="_blank"
                   rel="me noopener noreferrer"
                   onClick={() => trackSocialLink(link.platform, link.href)}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}

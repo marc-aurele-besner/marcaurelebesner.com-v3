@@ -126,7 +126,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       />
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 text-[var(--accent)] hover:brightness-110 transition-all duration-200 font-medium text-sm mb-8 hover:gap-3"
+        className="inline-flex items-center gap-2 text-[var(--accent)] link-sweep py-1 font-medium text-sm mb-8"
       >
         <span className="transition-transform">&larr;</span>
         Back to Projects
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.repoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium"
+                  className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium"
                 >
                   Repository <span>↗</span>
                 </a>
@@ -161,7 +161,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium"
+                  className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium"
                 >
                   Website <span>↗</span>
                 </a>

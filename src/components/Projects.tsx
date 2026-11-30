@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Project } from "./Project";
 import { projects } from "@/config/projects";
 import { trackProjectDetails } from "@/utils/analytics";
@@ -9,6 +9,7 @@ import SectionHeading from "./SectionHeading";
 import Link from "next/link";
 
 export default function Projects() {
+  const reduceMotion = useReducedMotion();
   const [showAll, setShowAll] = useState(false);
   const featuredProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
@@ -17,14 +18,14 @@ export default function Projects() {
     <motion.section
       id="projects"
       className="w-full py-16 scroll-mt-28"
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="w-full">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -32,15 +33,14 @@ export default function Projects() {
         >
           <SectionHeading eyebrow="Selected Work">Projects</SectionHeading>
           <p className="text-slate-600 dark:text-grayTone mt-3 text-lg max-w-2xl">
-            Selected AI, Web3, and developer-tooling work from 2023 to today.
-            Each project represents a unique challenge and learning experience.
+            Selected AI, Web3, and developer-tooling work from 2022 to today. Open a card for the problem, my role, and what shipped.
           </p>
         </motion.div>
         <div className="space-y-8">
           {featuredProjects.map((project, index) => (
             <motion.div
               key={project.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -52,7 +52,7 @@ export default function Projects() {
 
         {otherProjects.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -71,7 +71,7 @@ export default function Projects() {
               {showAll ? (
                 <motion.div
                   key="thumbnails"
-                  initial={{ opacity: 0, height: 0 }}
+                  initial={reduceMotion ? false : { opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
@@ -80,7 +80,7 @@ export default function Projects() {
                   {otherProjects.map((project, index) => (
                     <motion.div
                       key={project.slug}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.05 }}
                     >
@@ -91,7 +91,7 @@ export default function Projects() {
               ) : (
                 <motion.div
                   key="links"
-                  initial={{ opacity: 0 }}
+                  initial={reduceMotion ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   className="flex flex-wrap justify-center gap-3"

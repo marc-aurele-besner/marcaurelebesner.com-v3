@@ -145,7 +145,7 @@ export default function SecretScene() {
           transition={{ delay: 0.35, duration: 0.5 }}
           className="mt-10 flex items-center justify-center gap-4"
         >
-          <Link href="/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--accent)] text-darkBlue font-semibold hover:opacity-90 transition-opacity">
+          <Link href="/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-primary bg-[var(--accent-fill)] text-darkBlue font-semibold">
             Take me back <span aria-hidden>↩</span>
           </Link>
           <button

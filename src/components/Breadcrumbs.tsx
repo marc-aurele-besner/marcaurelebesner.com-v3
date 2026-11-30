@@ -34,7 +34,7 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                 {entry.href && !isLast ? (
                   <Link
                     href={entry.href}
-                    className="hover:text-[var(--accent)] transition-colors"
+                    className="link-sweep inline-block py-1 hover:text-[var(--accent)]"
                   >
                     {entry.label}
                   </Link>

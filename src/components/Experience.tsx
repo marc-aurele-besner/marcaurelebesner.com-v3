@@ -1,11 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { experiences } from "@/config/experience";
 import { ExperienceCard } from "./ExperienceCard";
 import SectionHeading from "./SectionHeading";
 
 export default function Experience() {
+  const reduceMotion = useReducedMotion();
   const web3Experiences = experiences.filter((exp) => exp.isWeb3);
   const otherExperiences = experiences.filter((exp) => !exp.isWeb3);
 
@@ -13,14 +14,14 @@ export default function Experience() {
     <motion.section
       id="experience"
       className="w-full py-16 scroll-mt-28"
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="w-full max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -36,7 +37,7 @@ export default function Experience() {
           {web3Experiences.map((experience, index) => (
             <motion.div
               key={experience.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -48,7 +49,7 @@ export default function Experience() {
           {otherExperiences.length > 0 && (
             <>
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -59,7 +60,7 @@ export default function Experience() {
               {otherExperiences.map((experience, index) => (
                 <motion.div
                   key={experience.slug}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: (web3Experiences.length + index) * 0.1 }}

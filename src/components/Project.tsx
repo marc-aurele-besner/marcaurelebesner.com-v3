@@ -4,7 +4,7 @@ import { ProjectData } from "@/config/projects";
 import { DEFAULT_BLUR_DATA_URL } from "@/utils/blur";
 import { formatProjectType } from "@/utils/project-type";
 import { trackProjectDetails, trackProjectLink } from "@/utils/analytics";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
@@ -21,10 +21,12 @@ export const Project: FC<ProjectData> = ({
   repoLink,
   badges,
   projectType,
-}) => (
+}) => {
+  const reduceMotion = useReducedMotion();
+  return (
   <motion.article
     className="group"
-    initial={{ opacity: 0, y: 12 }}
+    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.4, ease: "easeOut" }}
@@ -40,7 +42,7 @@ export const Project: FC<ProjectData> = ({
         onClick={() => trackProjectDetails(title, slug)}
         className="w-full lg:w-2/5 flex-shrink-0 mb-6 lg:mb-0 lg:mr-8"
       >
-        <div className="flex flex-col items-center lg:items-start">
+        <div className="flex flex-col items-start">
           <div className="relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800/50">
             <Image
               src={imageSrc}
@@ -79,7 +81,7 @@ export const Project: FC<ProjectData> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackProjectLink(title, "repository", repoLink)}
-                className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium text-sm sm:text-base hover:gap-2"
+                className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium text-sm sm:text-base"
               >
                 Repository{" "}
                 <span className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -93,7 +95,7 @@ export const Project: FC<ProjectData> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackProjectLink(title, "website", link)}
-                className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium text-sm sm:text-base hover:gap-2"
+                className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium text-sm sm:text-base"
               >
                 Website{" "}
                 <span className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -119,14 +121,15 @@ export const Project: FC<ProjectData> = ({
         <Link
           href={`/projects/${slug}`}
           onClick={() => trackProjectDetails(title, slug)}
-          className="inline-flex items-center gap-1.5 mt-4 text-[var(--accent)] hover:brightness-110 transition-all duration-200 font-medium text-sm hover:gap-2"
+          className="inline-flex items-center gap-1.5 mt-4 text-[var(--accent)] link-sweep py-1 font-medium text-sm"
         >
           View details{" "}
-          <span className="text-sm transition-transform group-hover:translate-x-0.5">
+          <span className="btn-arrow text-sm">
             &rarr;
           </span>
         </Link>
       </div>
     </GlassCard>
   </motion.article>
-);
+  );
+};
