@@ -123,6 +123,14 @@ img {
     animation: none !important;
     transition: none !important;
   }
+
+  /* Framer Motion server-renders reveal start states inline (opacity: 0) before
+     it knows the visitor's preference. Show that content immediately instead. */
+  main [style*="opacity:0"],
+  main [style*="opacity: 0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* =========================

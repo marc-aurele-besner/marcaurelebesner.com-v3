@@ -16,11 +16,14 @@ const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
+  // "optional" never swaps after first paint, so a late font on a slow network cannot shift the hero.
+  display: "optional",
 });
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
+  display: "optional",
 });
 
 export const viewport: Viewport = {

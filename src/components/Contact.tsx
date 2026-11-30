@@ -19,18 +19,20 @@ interface ContactProps {
 
 export default function Contact({ teaser = false }: ContactProps) {
   const reduceMotion = useReducedMotion();
+  // On /contact this section is the page itself: show it on the first frame (LCP). Only the home teaser reveals on scroll.
+  const skipReveal = reduceMotion || !teaser;
   return (
     <motion.section
       id={teaser ? "contact" : undefined}
       aria-labelledby="contact-title"
       className="scroll-mt-28 py-16"
-      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      initial={skipReveal ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+        initial={skipReveal ? false : { opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -72,7 +74,7 @@ export default function Contact({ teaser = false }: ContactProps) {
                   target="_blank"
                   rel="me noopener noreferrer"
                   onClick={() => trackSocialLink(link.platform, link.href)}
-                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                  initial={skipReveal ? false : { opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
