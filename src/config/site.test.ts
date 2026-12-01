@@ -6,7 +6,7 @@ describe("siteConfig", () => {
   });
 
   it("should have the correct role", () => {
-    expect(siteConfig.role).toBe("Senior Web3/AI Engineer");
+    expect(siteConfig.role).toBe("Senior AI & Web3 Engineer");
   });
 
   it("should have the correct twitter handle", () => {

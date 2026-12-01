@@ -31,6 +31,24 @@ export interface ExperienceData {
    */
   positions?: ExperiencePosition[];
   isWeb3: boolean;
+  /** Shorter copy for the home page list; the fields above stay the full record. */
+  listing?: ExperienceListing;
+}
+
+export interface ExperienceListing {
+  summary: string;
+  /** Extra context revealed with the hidden highlights. */
+  context?: string;
+  /** Overrides `highlights` on the home page. */
+  highlights?: string[];
+  /** Comma-separated stack line. */
+  stack?: string;
+  /** Overrides the location derived from `location` and `type`. */
+  location?: string;
+  /** Project slugs linked from the role. */
+  relatedProjects?: string[];
+  /** Shown in the compact "earlier" list without highlights. */
+  earlier?: boolean;
 }
 
 export const experiences: ExperienceData[] = [
@@ -64,6 +82,17 @@ export const experiences: ExperienceData[] = [
     ],
     companyUrl: "https://antlerlabs.dev",
     isWeb3: true,
+    listing: {
+      summary: "Architect and build production software across AI, developer tooling, infrastructure and blockchain systems, owning each product from definition to deployment.",
+      context: "Antler Labs is an independent product and engineering studio, not affiliated with the Antler venture firm.",
+      highlights: [
+        "Shipped OpenDrift and PayXor, with LaCrew, FileOnChain and Channlize in development",
+        "Own end-to-end product development, from product definition and technical architecture through implementation, deployment and iteration",
+        "Built multiple independent products using TypeScript, Next.js, Node.js, PostgreSQL, Solidity and modern cloud infrastructure",
+      ],
+      stack: "TypeScript, Next.js, Node.js, PostgreSQL, Solidity, AI, cloud infrastructure",
+      relatedProjects: ["opendrift", "payxor", "fileonchain"],
+    },
   },
   {
     slug: "autonomys",
@@ -112,6 +141,22 @@ export const experiences: ExperienceData[] = [
       },
     ],
     isWeb3: true,
+    listing: {
+      summary: "Led production indexing systems, the block explorer, developer SDKs and EVM tooling for the Autonomys network.",
+      context: "Hands-on development in the product team, building blockchain and Web3 tools with a focus on performance, scalability and usability for both end users and developers.",
+      highlights: [
+        "Led design and implementation of the production indexing systems powering the block explorer",
+        "Owned the explorer frontend migration from a React SPA to Next.js",
+        "Built developer SDKs to simplify chain interaction and improve onboarding",
+        "Designed and implemented Solidity contracts for testnet tooling and stablecoin functionality",
+        "Developed advanced explorer features including staking views and wallet integrations",
+        "Prototyped on-chain permanent data storage using IPLD and DAG structures",
+        "Led development of a custom MetaMask Snap for Substrate interaction",
+        "Built EVM testnet tooling including web and Discord-based faucets",
+      ],
+      stack: "Solidity, TypeScript, React, Next.js, Polkadot.js, Python, MetaMask Snap, IPLD",
+      relatedProjects: ["autonomys-auto-sdk", "astral-block-explorer"],
+    },
   },
   {
     slug: "oamo",
@@ -145,6 +190,18 @@ export const experiences: ExperienceData[] = [
     ],
     companyUrl: "https://oamo.io",
     isWeb3: true,
+    listing: {
+      summary: "Authored Solidity contracts for rewards and profiles, and integrated decentralized data systems using Ceramic Network and Lit Protocol for encryption workflows.",
+      context: "A key member of an early-stage team, building two web applications: one customer-facing and one for internal use by organizations.",
+      highlights: [
+        "Authored Solidity smart contracts for rewards distribution and profile management",
+        "Integrated decentralized data systems using Ceramic Network",
+        "Implemented encryption workflows using Lit Protocol",
+        "Designed decentralized identity flows using DIDs",
+        "Implemented Sybil resistance and user reputation systems",
+      ],
+      stack: "Solidity, Node.js, React, Next.js, Lit Protocol, Ceramic, IPFS",
+    },
   },
   {
     slug: "gluwa",
@@ -175,6 +232,17 @@ export const experiences: ExperienceData[] = [
     ],
     companyUrl: "https://gluwa.com",
     isWeb3: true,
+    listing: {
+      summary: "Developed staking systems, DAOs and multisig wallets, plus internal dashboards and automated reporting for contract interaction.",
+      context: "Developed and tested smart contracts for financial applications with Solidity, Hardhat and Foundry, and built tools that made contracts usable by developers outside Web3.",
+      highlights: [
+        "Developed staking systems, DAOs and multisig wallets",
+        "Built internal dashboards to simplify contract interaction for non-Web3 developers",
+        "Developed automated reporting and transaction monitoring tools",
+        "Contributed to security tooling for malicious transaction detection",
+      ],
+      stack: "Solidity, Security, Ethers.js, React, Ethereum",
+    },
   },
   {
     slug: "indigo",
@@ -204,6 +272,17 @@ export const experiences: ExperienceData[] = [
       "Blockchain",
     ],
     isWeb3: true,
+    listing: {
+      summary: "Taught hands-on smart contract development with Solidity, Hardhat and Foundry, guiding students through NFT and marketplace builds.",
+      context: "A highly interactive course: live coding demonstrations, collaborative contract writing, testing and deployment.",
+      highlights: [
+        "Guided students through the creation of NFT contracts",
+        "Collaborated on functional NFT marketplaces",
+        "Developed secure multi-signature contract implementations",
+        "Taught GitHub workflows and peer code review",
+      ],
+      stack: "Solidity, Ethereum, teaching",
+    },
   },
   {
     slug: "self-directed",
@@ -234,6 +313,17 @@ export const experiences: ExperienceData[] = [
       "DeFi",
     ],
     isWeb3: true,
+    listing: {
+      summary: "Built a DeFi platform (PlantSwap Finance) and an NFT gallery with a 3D web experience (Collage of Myself).",
+      context: "Self-directed projects that built practical experience with smart contracts, DeFi protocols and creative Web3 applications.",
+      highlights: [
+        "Developed PlantSwap Finance, a DEX and farming platform forked from PancakeSwap v2",
+        "Built and deployed smart contracts on Binance Smart Chain",
+        "Created Collage of Myself, NFT contracts with a 3D web gallery in Three.js",
+        "Implemented staking, yield farming dashboards and liquidity provider incentives",
+      ],
+      stack: "Solidity, TypeScript, React, React Three Fiber, Hardhat",
+    },
   },
   {
     slug: "payfacto",
@@ -262,6 +352,11 @@ export const experiences: ExperienceData[] = [
       "Plugin Development",
     ],
     isWeb3: false,
+    listing: {
+      summary: "POS software support; enhanced the PHP/SQL backend and built Zoho plugins that automated support workflows.",
+      location: "Montreal",
+      earlier: true,
+    },
   },
   {
     slug: "youtube",
@@ -290,6 +385,10 @@ export const experiences: ExperienceData[] = [
       "Public Speaking",
     ],
     isWeb3: false,
+    listing: {
+      summary: "Crypto news videos three to four times a week: production, lighting, sound, public speaking and promotion.",
+      earlier: true,
+    },
   },
 ];
 
