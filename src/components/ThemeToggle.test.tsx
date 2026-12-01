@@ -65,11 +65,12 @@ describe("ThemeToggle", () => {
     expect(trackThemeChange).toHaveBeenCalledWith("system");
   });
 
-  it("should handle system theme correctly", () => {
+  it("highlights only the system segment when following the OS theme", () => {
     (useTheme as Mock).mockReturnValue({ theme: "system", setTheme: () => {}, systemTheme: "dark" });
     render(<ThemeToggle />);
 
-    const darkButton = screen.getByLabelText("Switch to dark theme");
-    expect(darkButton.className).toContain("bg-black/5");
+    expect(screen.getByLabelText("Use system theme")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Switch to dark theme")).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByLabelText("Switch to light theme")).toHaveAttribute("aria-pressed", "false");
   });
 });

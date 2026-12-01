@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import { siteConfig, navItems, socialLinks } from "@/config/site";
-import { useActiveSection } from "@/hooks/useActiveSection";
+import { useCurrentNavId } from "@/hooks/useCurrentNavId";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { trackNavigation, trackSocialLink } from "@/utils/analytics";
 
 export default function Menu() {
-  const { activeId } = useActiveSection();
+  const activeId = useCurrentNavId();
   const pathname = usePathname();
 
   return (

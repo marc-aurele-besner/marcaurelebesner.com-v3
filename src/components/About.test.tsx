@@ -49,7 +49,7 @@ describe("About component", () => {
     render(<About />);
     expect(
       screen.getByText(
-        "I design and build decentralized apps, smart contracts, SDKs, open source tools, block explorers, and AI agents. I'm familiar with decentralized systems for encryption and data storage."
+        "I design and build decentralized apps, smart contracts, SDKs, open source tools, block explorers and AI agents, with hands-on work in decentralized encryption and data storage."
       )
     ).toBeInTheDocument();
   });

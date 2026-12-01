@@ -55,7 +55,7 @@ const faqs = [
   {
     question: "What's the best way to reach you?",
     answer:
-      "Use the form below for project work. For quick questions, DMs on X (@marcaureleb) and LinkedIn are fastest.",
+      "Use the form above for project work. For quick questions, DMs on X (@marcaureleb) and LinkedIn are fastest.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function ContactPage() {
   return (
     <div className="py-4">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div>
         <Breadcrumbs
           className="mb-6"
           items={[
@@ -94,7 +94,7 @@ export default function ContactPage() {
 
       <section
         aria-labelledby="contact-faq"
-        className="max-w-4xl mx-auto px-4 sm:px-6 mt-12"
+        className="mt-12"
       >
         <h2
           id="contact-faq"

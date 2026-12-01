@@ -13,7 +13,7 @@ export default function SectionHeading({
   return (
     <div className="mb-8">
       {eyebrow && (
-        <div className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--accent)] opacity-90 font-semibold">
+        <div className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">
           <span className="h-px w-8 bg-[var(--accent)] opacity-50" />
           {eyebrow}
         </div>

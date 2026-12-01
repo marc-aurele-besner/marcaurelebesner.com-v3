@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8">
+    <div className="py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"
@@ -126,7 +126,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       />
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 text-[var(--accent)] hover:brightness-110 transition-all duration-200 font-medium text-sm mb-8 hover:gap-3"
+        className="inline-flex items-center gap-2 text-[var(--accent)] link-sweep py-1 font-medium text-sm mb-8"
       >
         <span className="transition-transform">&larr;</span>
         Back to Projects
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.repoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium"
+                  className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium"
                 >
                   Repository <span>↗</span>
                 </a>
@@ -161,7 +161,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium"
+                  className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium"
                 >
                   Website <span>↗</span>
                 </a>
@@ -213,9 +213,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     key={index}
                     className="flex items-start gap-3 text-slate-700 dark:text-gray-200/90"
                   >
-                    <span className="text-[var(--accent)] mt-1.5 flex-shrink-0">
-                      &bull;
-                    </span>
+                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                     <span>{highlight}</span>
                   </li>
                 ))}

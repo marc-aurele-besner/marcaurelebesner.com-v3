@@ -2,7 +2,8 @@
 
 import { ExperienceData } from "@/config/experience";
 import { trackExperienceDetails } from "@/utils/analytics";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { formatLocation } from "@/utils/location";
 import Link from "next/link";
 import { FC } from "react";
 import Badge from "./Badge";
@@ -28,11 +29,12 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
   positions,
   minimal = false,
 }) => {
+  const reduceMotion = useReducedMotion();
   if (minimal) {
     return (
       <motion.article
         className="group"
-        initial={{ opacity: 0, y: 12 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
@@ -54,10 +56,10 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
             <Link
               href={`/experience/${slug}`}
               onClick={() => trackExperienceDetails(title, company, slug)}
-              className="text-[var(--accent)] hover:brightness-110 transition-all duration-200 flex items-center gap-1.5 font-medium text-sm hover:gap-2"
+              className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium text-sm"
             >
               Read more{" "}
-              <span className="text-sm transition-transform group-hover:translate-x-0.5">
+              <span className="btn-arrow text-sm">
                 &rarr;
               </span>
             </Link>
@@ -70,7 +72,7 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
   return (
     <motion.article
       className="group"
-      initial={{ opacity: 0, y: 12 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
@@ -89,7 +91,7 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
                       href={companyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[var(--accent)] transition-colors"
+                      className="link-sweep inline-block py-0.5 hover:text-[var(--accent)]"
                     >
                       {company}
                     </a>
@@ -101,11 +103,11 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
                   <ExperiencePositions positions={positions} className="mt-2" />
                 )}
               </div>
-              <div className="text-sm text-slate-500 dark:text-grayTone text-right">
+              <div className="text-sm text-slate-500 dark:text-grayTone sm:text-right">
                 <p>
                   <DateRange startDate={startDate} endDate={endDate} />
                 </p>
-                <p className="capitalize">{location} · {type}</p>
+                <p>{formatLocation(location, type)}</p>
               </div>
             </div>
 
@@ -127,10 +129,10 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
             <Link
               href={`/experience/${slug}`}
               onClick={() => trackExperienceDetails(title, company, slug)}
-              className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:brightness-110 transition-all duration-200 font-medium text-sm hover:gap-2"
+              className="inline-flex items-center gap-1.5 text-[var(--accent)] link-sweep py-1 font-medium text-sm"
             >
               Read more{" "}
-              <span className="text-sm transition-transform group-hover:translate-x-0.5">
+              <span className="btn-arrow text-sm">
                 &rarr;
               </span>
             </Link>

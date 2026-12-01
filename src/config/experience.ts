@@ -125,7 +125,7 @@ export const experiences: ExperienceData[] = [
     summary:
       "Authored Solidity smart contracts for rewards and profiles, integrated decentralized data systems using Ceramic Network and Lit Protocol for encryption workflows.",
     description:
-      "As a key member of an early-stage team at Oamo, I played a pivotal role in building two web applications—one customer-facing and another for organizational use.",
+      "As a key member of an early-stage team at Oamo, I played a pivotal role in building two web applications: one customer-facing and one for internal use by organizations.",
     highlights: [
       "Authored Solidity smart contracts for rewards distribution and profile management",
       "Integrated decentralized data systems using Ceramic Network",

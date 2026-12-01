@@ -16,11 +16,14 @@ const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
+  // "optional" never swaps after first paint, so a late font on a slow network cannot shift the hero.
+  display: "optional",
 });
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
+  display: "optional",
 });
 
 export const viewport: Viewport = {
@@ -102,7 +105,7 @@ export default function RootLayout({
             <EasterEggs />
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--accent)] text-darkBlue px-3 py-2 rounded"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--accent-fill)] text-darkBlue px-3 py-2 rounded"
             >
               Skip to main content
             </a>
@@ -116,7 +119,7 @@ export default function RootLayout({
               </aside>
               <main
                 id="main-content"
-                className="flex-1 overflow-y-auto py-12 md:py-16 md:ml-72 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+                className="flex-1 overflow-y-auto py-12 md:py-16 md:ml-72 px-5 sm:px-8 lg:px-12 w-full max-w-6xl"
               >
                 {children}
               </main>

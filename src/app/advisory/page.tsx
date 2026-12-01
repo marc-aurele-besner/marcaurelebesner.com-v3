@@ -60,12 +60,12 @@ const faqs = [
   {
     question: "What types of projects do you take on?",
     answer:
-      "Early-stage Web3, AI, and developer-tooling teams. I focus on smart contracts, SDKs, AI agents, and infrastructure — anything where deep technical expertise compounds with product judgment.",
+      "Early-stage Web3, AI, and developer-tooling teams. I focus on smart contracts, SDKs, AI agents, and infrastructure: anything where deep technical expertise compounds with product judgment.",
   },
   {
     question: "How quickly can we get started?",
     answer:
-      "Most engagements kick off within 1–2 weeks. I reply to inbound within two business days and can usually fit a discovery call inside the same week.",
+      "Most engagements kick off within one to two weeks. I reply to inbound within two business days and can usually fit a discovery call inside the same week.",
   },
   {
     question: "Do you sign NDAs?",
@@ -123,7 +123,7 @@ export default function AdvisoryPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
+    <div className="py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"
@@ -236,7 +236,7 @@ export default function AdvisoryPage() {
         </p>
         <a
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] text-darkBlue font-semibold px-6 py-3 hover:brightness-110 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 transition-all duration-200 shadow-lg shadow-[var(--accent)]/20"
+          className="inline-flex items-center gap-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-darkBlue font-semibold px-6 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-lg shadow-[var(--accent-fill)]/20"
         >
           Get in touch
           <span aria-hidden>→</span>

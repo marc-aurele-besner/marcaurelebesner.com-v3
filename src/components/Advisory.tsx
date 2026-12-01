@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import GlassCard from "./GlassCard";
 import SectionHeading from "./SectionHeading";
 import Link from "next/link";
@@ -24,18 +24,19 @@ const engagementTypes = [
 ];
 
 export default function Advisory() {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.section
       id="advisory"
       aria-labelledby="advisory-title"
       className="scroll-mt-28 py-16"
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
@@ -57,7 +58,7 @@ export default function Advisory() {
           return (
             <motion.div
               key={service.name}
-              initial={{ opacity: 0, y: 10 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
@@ -83,7 +84,7 @@ export default function Advisory() {
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.4 }}
@@ -112,7 +113,7 @@ export default function Advisory() {
             <Link
               href="/#contact"
               onClick={() => trackAdvisoryCta("get_in_touch")}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] text-darkBlue font-semibold px-5 py-2.5 hover:brightness-110 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 transition-all duration-200 shadow-lg shadow-[var(--accent)]/20"
+              className="inline-flex items-center gap-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-darkBlue font-semibold px-5 py-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-lg shadow-[var(--accent-fill)]/20"
             >
               Get in touch
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
