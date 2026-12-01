@@ -2,13 +2,11 @@ import { siteConfig } from "@/config/site";
 
 type LayoutModule = typeof import("./layout");
 
-// Mock next/font/local
-vi.mock("next/font/local", () => ({
+// Mock next/font/google
+vi.mock("next/font/google", () => ({
   __esModule: true,
-  default: vi.fn(() => ({
-    variable: "mock-font",
-    className: "mock-font",
-  })),
+  Geist: vi.fn(() => ({ variable: "mock-font", className: "mock-font" })),
+  Geist_Mono: vi.fn(() => ({ variable: "mock-font", className: "mock-font" })),
 }));
 
 describe("Layout Metadata", () => {
@@ -34,7 +32,10 @@ describe("Layout Metadata", () => {
       initialScale: 1,
       maximumScale: 5,
       viewportFit: "cover",
-      themeColor: "#0a192f",
+      themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
+      ],
     });
   });
 

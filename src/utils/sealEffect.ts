@@ -165,7 +165,7 @@ export function playSeal({ container, points, slot, onSnap }: PlaySealOptions): 
 
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
-  Object.assign(canvas.style, { position: "fixed", inset: "0", width: "100%", height: "100%", zIndex: "60", pointerEvents: "none" });
+  Object.assign(canvas.style, { position: "fixed", inset: "0", width: "100%", height: "100%", zIndex: "15", pointerEvents: "none" });
   const gl = canvas.getContext("webgl", { premultipliedAlpha: false, alpha: true, antialias: true });
   if (!gl) {
     snap();
@@ -197,7 +197,7 @@ export function playSeal({ container, points, slot, onSnap }: PlaySealOptions): 
   gl.uniform2f(u("uR"), window.innerWidth, window.innerHeight);
   gl.uniform1f(u("uDpr"), dpr);
   const uGlow = u("uGlow");
-  gl.uniform3f(u("uInk"), ...resolveColor("var(--accent)"));
+  gl.uniform3f(u("uInk"), ...resolveColor("var(--ink)"));
   // additive light reads as a glow on the dark theme; plain alpha on the light one
   const dark = document.documentElement.classList.contains("dark");
   gl.enable(gl.BLEND);
@@ -232,15 +232,15 @@ export function playSeal({ container, points, slot, onSnap }: PlaySealOptions): 
       const e = nowMs / 1000 - t0;
       const r = container.getBoundingClientRect();
       const s = slot.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
+      const cx = r.left + Math.min(r.width, 760) / 2;
+      const cy = r.top + r.height / 2 + 16;
       const sx = s.left + s.width / 2;
       const sy = s.top + s.height / 2;
       // 0-0.35s break apart, 0.35-1.6s fold into a cube, 1.6-2.4s glow, 2.4-3.1s fly into the slot, then fade
       const q = ease(clamp01((e - 2.4) / 0.7));
       const bx = cx + (sx - cx) * q;
       const by = cy + (sy - cy) * q;
-      const size = 58 + (Math.max(8, s.width * 0.7) - 58) * q;
+      const size = 58 + (10 - 58) * q;
       const phi = 0.55 * Math.max(0, e - 0.8);
       gl.uniform1f(uGlow, e < 1.6 ? 0 : e < 2.4 ? Math.sin((Math.PI * (e - 1.6)) / 0.8) * 0.9 + (0.25 * (e - 1.6)) / 0.8 : 0.25 * (1 - q));
       if (e >= 3.1) snap();

@@ -21,13 +21,11 @@ vi.mock("next/image", () => ({
     return <img {...rest} priority={priority ? "true" : undefined} />;
   }),
 }));
-vi.mock("@/components/Badge", () => ({
+vi.mock("@/components/CaseStudyPlate", () => ({
   __esModule: true,
-  default: vi.fn(({ text }) => <span>{text}</span>),
-}));
-vi.mock("@/components/GlassCard", () => ({
-  __esModule: true,
-  default: vi.fn(({ children, className }) => <div className={className}>{children}</div>),
+  CaseStudyPlate: vi.fn(({ alt }) => <div data-testid="case-plate">{alt}</div>),
+  BackToWork: vi.fn(({ children }) => <a href="/#work">{children}</a>),
+  NextCaseLink: vi.fn(({ slug, children }) => <a href={`/projects/${slug}`}>{children}</a>),
 }));
 
 // Mock project data
@@ -38,6 +36,7 @@ const mockProjects = [
     summary: "Summary of Proj 1",
     description: "Full description of Proj 1",
     projectType: "personal" as const,
+    updatedAt: "2024-05",
     imageSrc: "/image1.png",
     imageAlt: "Alt 1",
     repoLink: "https://github.com/repo1",
@@ -54,6 +53,7 @@ const mockProjects = [
     summary: "Summary of Proj 2",
     description: "Full description of Proj 2",
     projectType: "work" as const,
+    updatedAt: "2024-05",
     imageSrc: "/image2.png",
     imageAlt: "Alt 2",
     repoLink: "https://github.com/repo2",
@@ -67,6 +67,7 @@ const mockProjects = [
     summary: "Summary of Proj 3",
     description: "Full description of Proj 3",
     projectType: "personal" as const,
+    updatedAt: "2024-05",
     imageSrc: "/image3.png",
     imageAlt: "Alt 3",
     repoLink: undefined,
@@ -183,61 +184,58 @@ describe("Project Page", () => {
       expect(notFound).toHaveBeenCalled();
     });
 
-    it("should render project details correctly for a found project", async () => {
+    it("should render the case-study header for a found project", async () => {
       render(await ProjectPage({ params: Promise.resolve({ slug: "proj-1" }) }));
 
-      expect(screen.getByRole("heading", { name: "Project 1" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 1, name: "Project 1" })).toBeInTheDocument();
+      // without a card: the summary as subtitle, the project type as role, the first badges as stack
+      expect(screen.getByText("Summary of Proj 1.")).toBeInTheDocument();
       expect(screen.getByText("Personal Project")).toBeInTheDocument();
-      expect(screen.getByText("Full description of Proj 1")).toBeInTheDocument();
-      expect(screen.getByText("Highlight 1")).toBeInTheDocument();
-      expect(screen.getByText("Highlight 2")).toBeInTheDocument();
-      expect(screen.getByText("React")).toBeInTheDocument();
-      expect(screen.getByText("Node")).toBeInTheDocument();
-      
+      expect(screen.getByText("React, Node")).toBeInTheDocument();
+      expect(screen.getByText("2024")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "link1.com ↗" })).toHaveAttribute("href", "https://link1.com");
+      expect(screen.getByTestId("case-plate")).toHaveTextContent("Alt 1");
+      expect(screen.getByRole("link", { name: "← All work" })).toHaveAttribute("href", "/#work");
+
       const script = document.querySelector('script[type="application/ld+json"]');
       expect(script).toBeInTheDocument();
       const json = JSON.parse(script?.textContent || '{}');
       expect(json["@graph"][0].name).toBe("Project 1");
     });
-    
+
     it("should render problem, role, and outcome sections when provided", async () => {
       render(await ProjectPage({ params: Promise.resolve({ slug: "proj-1" }) }));
 
-      expect(screen.getByRole("heading", { name: "The Problem" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "The problem" })).toBeInTheDocument();
       expect(screen.getByText("Problem of Proj 1")).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: "My Role" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "My role" })).toBeInTheDocument();
       expect(screen.getByText("Role on Proj 1")).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: "What Shipped" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "What shipped" })).toBeInTheDocument();
       expect(screen.getByText("Outcome of Proj 1")).toBeInTheDocument();
     });
 
-    it("should omit case-study sections when fields are missing", async () => {
+    it("should fall back to the description when there is no case-study copy", async () => {
       render(await ProjectPage({ params: Promise.resolve({ slug: "proj-2" }) }));
 
-      expect(screen.queryByRole("heading", { name: "The Problem" })).not.toBeInTheDocument();
-      expect(screen.queryByRole("heading", { name: "My Role" })).not.toBeInTheDocument();
-      expect(screen.queryByRole("heading", { name: "What Shipped" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "The problem" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "My role" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "What shipped" })).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Overview" })).toBeInTheDocument();
+      expect(screen.getByText("Full description of Proj 2")).toBeInTheDocument();
     });
 
-    it("should render project without repo or website links", async () => {
+    it("should omit the link when a project has neither a site nor a repository", async () => {
       render(await ProjectPage({ params: Promise.resolve({ slug: "proj-3" }) }));
 
-      expect(screen.queryByRole("link", { name: "Repository" })).not.toBeInTheDocument();
-      expect(screen.queryByRole("link", { name: "Website" })).not.toBeInTheDocument();
+      expect(screen.queryByText("Link")).not.toBeInTheDocument();
     });
 
-    it("should render navigation links correctly", async () => {
+    it("should link to the next project", async () => {
       render(await ProjectPage({ params: Promise.resolve({ slug: "proj-2" }) }));
 
-      const prevLink = screen.getByRole("link", { name: /Previous/i });
-      expect(prevLink).toHaveAttribute("href", "/projects/proj-1");
-      const prevLinkCard = prevLink.querySelector("div");
-      expect(within(prevLinkCard!).getByText("Project 1")).toBeInTheDocument();
-      
-      const nextLink = screen.getByRole("link", { name: /Next/i });
+      const nextLink = screen.getByRole("link", { name: /Next project/i });
       expect(nextLink).toHaveAttribute("href", "/projects/proj-3");
-      const nextLinkCard = nextLink.querySelector("div");
-      expect(within(nextLinkCard!).getByText("Project 3")).toBeInTheDocument();
+      expect(within(nextLink).getByText("Project 3")).toBeInTheDocument();
     });
   });
 });

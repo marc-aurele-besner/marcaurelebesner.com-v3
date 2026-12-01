@@ -123,7 +123,7 @@ export default function AdvisoryPage() {
   };
 
   return (
-    <div className="py-8">
+    <div className="wrap py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"
@@ -236,7 +236,7 @@ export default function AdvisoryPage() {
         </p>
         <a
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-darkBlue font-semibold px-6 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-lg shadow-[var(--accent-fill)]/20"
+          className="inline-flex items-center gap-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-[var(--bg)] font-semibold px-6 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-lg shadow-[var(--accent-fill)]/20"
         >
           Get in touch
           <span aria-hidden>→</span>

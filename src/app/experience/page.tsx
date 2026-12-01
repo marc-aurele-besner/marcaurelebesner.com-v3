@@ -68,7 +68,7 @@ export default function ExperiencePage() {
   const other = experiences.filter((exp) => !exp.isWeb3);
 
   return (
-    <div className="py-8">
+    <div className="wrap py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"

@@ -1,28 +1,25 @@
-import ScrollProgress from "@/components/ScrollProgress";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import EasterEggs from "../components/EasterEggs";
-import BackgroundEffects from "../components/BackgroundEffects";
-import Header from "../components/Header";
-import Menu from "../components/Menu";
 import MotionConfigProvider from "../components/MotionConfigProvider";
 import ThemeProvider from "../components/ThemeProvider";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
+// Current Geist from Google Fonts, self-hosted by next/font at build time (no request to Google at runtime).
+const geistSans = Geist({
+  subsets: ["latin"],
   variable: "--font-geist-sans",
-  weight: "100 900",
   // "optional" never swaps after first paint, so a late font on a slow network cannot shift the hero.
   display: "optional",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
   variable: "--font-geist-mono",
-  weight: "100 900",
   display: "optional",
 });
 
@@ -31,7 +28,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#0a192f",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -97,33 +97,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-slate-800 dark:bg-darkBlue dark:text-grayTone relative overflow-x-hidden`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>
           <MotionConfigProvider>
             <EasterEggs />
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--accent-fill)] text-darkBlue px-3 py-2 rounded"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--ink)] text-[var(--bg)] px-3 py-2 rounded"
             >
               Skip to main content
             </a>
-            <ScrollProgress />
-            {/* Background effects */}
-            <BackgroundEffects />
-            <Header />
-            <div className="flex min-h-screen md:flex-row flex-col">
-              <aside className="md:w-72 bg-white/70 dark:bg-darkBlue/70 backdrop-blur border-r border-slate-200 dark:border-white/5 p-8 fixed h-full hidden md:block">
-                <Menu />
-              </aside>
-              <main
-                id="main-content"
-                className="flex-1 overflow-y-auto py-12 md:py-16 md:ml-72 px-5 sm:px-8 lg:px-12 w-full max-w-6xl"
-              >
-                {children}
-              </main>
-            </div>
+            <SiteHeader />
+            <main id="main-content" className="band">
+              {children}
+            </main>
+            <SiteFooter />
           </MotionConfigProvider>
         </ThemeProvider>
       </body>

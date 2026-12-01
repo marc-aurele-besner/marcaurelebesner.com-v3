@@ -3,13 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as siteConfigModule from "@/config/site";
 import type React from "react";
 
-// Mock next/font/local
-vi.mock("next/font/local", () => ({
+// Mock next/font/google
+vi.mock("next/font/google", () => ({
   __esModule: true,
-  default: vi.fn(() => ({
-    variable: "mock-font",
-    className: "mock-font",
-  })),
+  Geist: vi.fn(() => ({ variable: "mock-font", className: "mock-font" })),
+  Geist_Mono: vi.fn(() => ({ variable: "mock-font", className: "mock-font" })),
 }));
 
 // Mock client components
@@ -20,11 +18,8 @@ vi.mock("@/components/MotionConfigProvider", () => ({
   default: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
 }));
 vi.mock("@/components/EasterEggs", () => ({ default: () => <div>MockEasterEggs</div> }));
-vi.mock("@/components/ScrollProgress", () => ({ default: () => <div>MockScrollProgress</div> }));
-vi.mock("@/components/Backdrop", () => ({ default: () => <div>MockBackdrop</div> }));
-vi.mock("@/components/Spotlight", () => ({ default: () => <div>MockSpotlight</div> }));
-vi.mock("@/components/Header", () => ({ default: () => <div>MockHeader</div> }));
-vi.mock("@/components/Menu", () => ({ default: () => <div>MockMenu</div> }));
+vi.mock("@/components/SiteHeader", () => ({ default: () => <div>MockSiteHeader</div> }));
+vi.mock("@/components/SiteFooter", () => ({ default: () => <div>MockSiteFooter</div> }));
 
 // Mock GoogleAnalytics
 vi.mock("@next/third-parties/google", () => ({
@@ -53,11 +48,8 @@ describe("RootLayout Rendering", () => {
     const html = renderLayout(<div>Test Children</div>);
     expect(html).toContain("Test Children");
     expect(html).toContain("MockEasterEggs");
-    expect(html).toContain("MockScrollProgress");
-    expect(html).toContain("MockBackdrop");
-    expect(html).toContain("MockSpotlight");
-    expect(html).toContain("MockHeader");
-    expect(html).toContain("MockMenu");
+    expect(html).toContain("MockSiteHeader");
+    expect(html).toContain("MockSiteFooter");
   });
 
   it("should render GoogleAnalytics if gaId is present", () => {

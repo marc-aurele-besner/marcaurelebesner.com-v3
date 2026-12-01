@@ -34,32 +34,33 @@ This is a personal portfolio website built with Next.js 16 (App Router), React 1
 ### Data-Driven Content
 
 Content is centralized in config files, not hardcoded in components:
-- `src/config/site.ts` - Site metadata, name, role, social links, SEO keywords
-- `src/config/projects.ts` - Project data with `ProjectData` interface (slug, title, summary, badges, featured flag)
-- `src/config/experience.ts` - Work experience with `ExperienceData` interface (slug, title, company, skills, isWeb3 flag)
+- `src/config/site.ts` - Site metadata, name, role, social links, SEO keywords, plus the hero, about and contact copy
+- `src/config/projects.ts` - Project data with `ProjectData` interface (slug, title, summary, badges, featured flag). Projects in the home grid also have a `card` (tagline, year, role, stack, plate colours, optional clip) and are listed in `selectedWorkSlugs`
+- `src/config/experience.ts` - Work experience with `ExperienceData` interface (slug, title, company, skills, isWeb3 flag). The optional `listing` holds the shorter copy shown on the home page
 
 ### Page Structure
 
-The home page (`src/app/page.tsx`) renders sections in order: About → Experience → Projects → Advisory → Contact. Each section is a standalone component that pulls from config files.
+The home page (`src/app/page.tsx`) renders: `Hero` (pinned, with the WebGL `PointField`) → `WorkGrid` (#work) → `ExperienceList` (#experience) → `ContactSection` (#contact). Data comes from the config files.
 
 Dynamic routes:
-- `/projects/[slug]` - Project detail pages generated from `projects.ts`
+- `/projects/[slug]` - Case-study pages generated from `projects.ts`; the plate animates between the grid and the case study (`utils/plateFlip.ts`)
 - `/experience/[slug]` - Experience detail pages generated from `experience.ts`
+
+Project clips live in `public/videos/<file>-<light|dark>.mp4` (+ `.webm`, `-poster.jpg`); `ProjectMedia` always shows the one matching the theme.
 
 ### Layout System
 
 `src/app/layout.tsx` provides:
-- Fixed sidebar navigation (desktop) via `Menu.tsx`
-- Sticky header with hamburger menu (mobile) via `Header.tsx`
+- Sticky header (`SiteHeader.tsx`): name, Work / Experience / Contact, Montreal clock, theme switch
+- Footer (`SiteFooter.tsx`)
 - Theme provider (dark/light mode via `next-themes`)
-- Background effects (`Backdrop`, `Spotlight`)
 - Google Analytics (conditional on `NEXT_PUBLIC_GA_ID`)
 
 ### Component Patterns
 
-- `GlassCard` - Reusable glass-morphism container with hover effects
-- `Badge` - Tech skill/technology tags with accent styling
-- `SectionHeading` - Section titles with eyebrow text and gradient styling
+- Home and case-study styles are plain CSS classes in `globals.css` (`.band`, `.wrap`, `.sechead`, `.plate`, …) ported from the design prototype
+- `GlassCard` - Bordered panel used by the inner pages
+- `Badge` - Small outlined tag
 
 ### Analytics
 
@@ -73,7 +74,8 @@ Unit tests use Vitest with happy-dom. Test files are colocated with source files
 
 - Tailwind CSS with custom theme in `tailwind.config.ts`
 - CSS variables for theming defined in `src/app/globals.css`
-- Dark mode colors: `darkBlue` (#0a192f), `lightCyan` (#64ffda), `grayTone` (#8892b0)
+- Monochrome palette as CSS variables: `--bg`, `--ink`, `--muted`, `--line` (redefined under `.dark`). The older `darkBlue`, `lightCyan`, `grayTone` and `--accent*` names map onto it
+- Geist via `next/font/google` (self-hosted at build time)
 
 ### Environment Variables
 

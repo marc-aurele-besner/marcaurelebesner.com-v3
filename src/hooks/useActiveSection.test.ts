@@ -16,7 +16,7 @@ const mockIntersectionObserver = vi.fn(function (_callback: IntersectionObserver
 
 vi.stubGlobal("IntersectionObserver", mockIntersectionObserver);
 
-const sectionIds = ["about", "experience", "projects", "advisory", "contact"] as const;
+const sectionIds = ["work", "experience", "projects", "advisory", "contact"] as const;
 
 describe("useActiveSection", () => {
   beforeEach(() => {
@@ -40,7 +40,7 @@ describe("useActiveSection", () => {
 
   it("should return the first section as active by default", () => {
     const { result } = renderHook(() => useActiveSection());
-    expect(result.current.activeId).toBe("about");
+    expect(result.current.activeId).toBe("work");
   });
 
   it("should return an empty string if no sections are provided", () => {
@@ -57,7 +57,7 @@ describe("useActiveSection", () => {
       }
     });
     const { result } = renderHook(() => useActiveSection());
-    expect(result.current.activeId).toBe("about");
+    expect(result.current.activeId).toBe("work");
     expect(mockIntersectionObserver).not.toHaveBeenCalled();
   });
 
@@ -113,7 +113,7 @@ describe("useActiveSection", () => {
 
   it("should track a view_section event for the initial section on mount", () => {
     renderHook(() => useActiveSection());
-    expect(sendGAEvent).toHaveBeenCalledWith("event", "view_section", { section: "about" });
+    expect(sendGAEvent).toHaveBeenCalledWith("event", "view_section", { section: "work" });
   });
 
   it("should track view_section only once per section change", () => {
@@ -127,7 +127,7 @@ describe("useActiveSection", () => {
     const experienceEl = document.getElementById("experience") as Element;
     const advisoryEl = document.getElementById("advisory") as Element;
 
-    // Initial mount already fires "about"; clear so we count only transitions.
+    // Initial mount already fires "work"; clear so we count only transitions.
     vi.mocked(sendGAEvent).mockClear();
 
     act(() => {
