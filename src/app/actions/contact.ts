@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { siteConfig } from "@/config/site";
 
 const DEFAULT_FROM_EMAIL = "Contact Form <onboarding@resend.dev>";
 const DEFAULT_TO_EMAIL = "contact@marcaurelebesner.com";
@@ -30,6 +31,8 @@ export async function sendContactEmail(formData: FormData) {
   const name = getField(formData, "name");
   const email = getField(formData, "email");
   const message = getField(formData, "message");
+  // Optional: what the message is about, from the form's fixed list.
+  const topic = getField(formData, "topic");
 
   // Basic validation
   if (!name || !email || !message) {
@@ -42,6 +45,10 @@ export async function sendContactEmail(formData: FormData) {
     message.length > MAX_MESSAGE_LENGTH
   ) {
     return { success: false, error: "One or more fields are too long" };
+  }
+
+  if (topic && !(siteConfig.contact.topics as readonly string[]).includes(topic)) {
+    return { success: false, error: "Unknown topic" };
   }
 
   // Email validation
@@ -75,6 +82,7 @@ export async function sendContactEmail(formData: FormData) {
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${safeName}</p>
         <p><strong>Email:</strong> ${safeEmail}</p>
+        ${topic ? `<p><strong>About:</strong> ${escapeHtml(topic)}</p>` : ""}
         <p><strong>Message:</strong></p>
         <p>${safeMessage}</p>
       `,
@@ -82,7 +90,7 @@ export async function sendContactEmail(formData: FormData) {
 New Contact Form Submission
 
 Name: ${name}
-Email: ${email}
+Email: ${email}${topic ? `\nAbout: ${topic}` : ""}
 
 Message:
 ${message}

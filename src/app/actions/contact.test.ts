@@ -16,9 +16,10 @@ vi.mock("resend", () => ({
 const { sendContactEmail } = await import("./contact");
 
 function makeFormData(
-  values: Partial<Record<"name" | "email" | "message", string>>,
+  values: Partial<Record<"name" | "email" | "message" | "topic", string>>,
 ) {
   const fd = new FormData();
+  if (values.topic !== undefined) fd.append("topic", values.topic);
   if (values.name !== undefined) fd.append("name", values.name);
   if (values.email !== undefined) fd.append("email", values.email);
   if (values.message !== undefined) fd.append("message", values.message);
@@ -166,6 +167,27 @@ describe("sendContactEmail", () => {
       // HTML body should escape the newline as <br>.
       expect(payload.html).toContain("Hello<br>World");
       expect(result).toEqual({ success: true, data: { id: "msg_123" } });
+    });
+
+    it("includes the topic when one from the list is given", async () => {
+      sendMock.mockResolvedValueOnce({ data: { id: "msg_topic" }, error: null });
+
+      await sendContactEmail(
+        makeFormData({ name: "Marc", email: "marc@example.com", message: "hi", topic: "An AI code audit" }),
+      );
+
+      const payload = sendMock.mock.calls[0][0];
+      expect(payload.html).toContain("<strong>About:</strong> An AI code audit");
+      expect(payload.text).toContain("About: An AI code audit");
+    });
+
+    it("rejects a topic that is not in the list", async () => {
+      const result = await sendContactEmail(
+        makeFormData({ name: "Marc", email: "marc@example.com", message: "hi", topic: "<script>" }),
+      );
+
+      expect(result).toEqual({ success: false, error: "Unknown topic" });
+      expect(sendMock).not.toHaveBeenCalled();
     });
 
     it("escapes HTML in user input and strips newlines from the subject", async () => {
