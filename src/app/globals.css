@@ -359,3 +359,71 @@ html.party-mode body {
 .link-sweep:focus-visible {
   background-size: 100% 1px;
 }
+
+/* Contact receipt: three earlier blocks and the slot the sent message snaps into (see utils/sealEffect.ts). */
+.seal-chain {
+  display: flex;
+  align-items: center;
+}
+
+.seal-block {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.45;
+}
+
+.seal-block + .seal-block {
+  margin-left: 12px;
+}
+
+.seal-block + .seal-block::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 1px);
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: currentColor;
+}
+
+.seal-slot {
+  border-style: dashed;
+  opacity: 0.8;
+}
+
+.seal-slot.is-sealed {
+  background: currentColor;
+  border-style: solid;
+  opacity: 1;
+  animation: seal-snap 0.5s var(--ease-out);
+}
+
+@keyframes seal-snap {
+  from {
+    transform: scale(1.7);
+  }
+}
+
+.seal-text {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.seal-text.is-sealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-slot.is-sealed {
+    animation: none;
+  }
+
+  .seal-text {
+    transition: none;
+  }
+}
