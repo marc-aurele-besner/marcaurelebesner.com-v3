@@ -341,9 +341,9 @@ export const projects: ProjectData[] = [
     summary:
       "Reusable on-chain payment and entitlement system for EVM-based Web3 applications.",
     description:
-      "PayXor is a payment infrastructure platform for Web3 apps enabling merchants to accept USD stablecoin payments across 8 chains (Ethereum, Arbitrum, Base, Polygon, Avalanche, Optimism, BNB, zkSync). Uses EIP-712 signatures for backend-authoritative pricing and smart contracts to unlock on-chain entitlements after payment verification. Charges 1% platform fee.",
+      "PayXor is a payment infrastructure platform for Web3 apps enabling merchants to accept USD stablecoin payments across 7 networks (Ethereum, Arbitrum, Base, Polygon, Avalanche, Optimism, BNB Chain). Uses EIP-712 signatures for backend-authoritative pricing and smart contracts to unlock on-chain entitlements after payment verification. Charges 1% platform fee.",
     highlights: [
-      "Multi-chain stablecoin payments (8 networks)",
+      "Multi-chain stablecoin payments (7 networks)",
       "Backend-signed pricing with EIP-712",
       "On-chain entitlement unlocking via smart contracts",
       "TypeScript SDK and REST API integration",

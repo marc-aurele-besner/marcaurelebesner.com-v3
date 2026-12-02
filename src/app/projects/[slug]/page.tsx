@@ -7,6 +7,8 @@ import {
   selectedWorkSlugs,
   type ProjectData,
 } from "@/config/projects";
+import { getProjectDetail } from "@/config/project-details";
+import ProjectDetails from "@/components/ProjectDetails";
 import { siteConfig } from "@/config/site";
 import { BackToWork, CaseStudyPlate, NextCaseLink } from "@/components/CaseStudyPlate";
 import { formatProjectType } from "@/utils/project-type";
@@ -173,6 +175,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         ))}
       </div>
+      <ProjectDetails detail={getProjectDetail(slug)} />
       {next && (
         <NextCaseLink slug={next.slug} className="case-next">
           <small>Next project</small>

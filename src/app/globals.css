@@ -1124,6 +1124,126 @@ html.party-mode body {
   padding-top: 4px;
   border-top: 1px solid var(--line);
 }
+/* case study details: figures, flow diagram, feature grid */
+.cdetail {
+  padding-bottom: clamp(48px, 7vw, 104px);
+}
+.cdetail h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: clamp(40px, 6vw, 72px) 0 20px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.cstats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.cstats dd {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.cstats dt {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cflow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 24px;
+}
+.cflow li {
+  position: relative;
+  padding-top: 44px;
+}
+.cflow li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 28px;
+  right: -24px;
+  height: 1px;
+  background: var(--line);
+}
+.cflow li:last-child::before {
+  display: none;
+}
+.cflow-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  background: var(--bg);
+}
+.cflow strong,
+.cfeat strong {
+  display: block;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.cflow p,
+.cfeat p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cfeat {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.cfeat li {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cstatus {
+  margin: 32px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .cflow {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .cflow li {
+    padding: 0 0 0 44px;
+  }
+  .cflow li::before {
+    top: 28px;
+    bottom: -28px;
+    left: 13px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+}
 .case-next {
   display: block;
   border-top: 1px solid var(--line);
