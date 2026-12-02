@@ -102,7 +102,7 @@ describe("isProjectIndexable", () => {
       .map((p) => p.slug)
       .sort();
     expect(hidden).toEqual(
-      ["collage-of-myself", "golf-alpine", "mymultisig", "plantswap-finance"],
+      ["collage-of-myself", "golf-alpine", "plantswap-finance"],
     );
   });
 
