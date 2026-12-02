@@ -194,6 +194,7 @@ export const projects: ProjectData[] = [
       role: "Founder and engineer",
       stack: "Next.js, Solidity",
       plate: ["#e3e8f1", "#171c26"],
+      clip: { file: "mymultisig", webm: true },
     },
   },
   {
@@ -228,6 +229,7 @@ export const projects: ProjectData[] = [
       role: "Founder and engineer",
       stack: "Next.js, TypeScript, AI",
       plate: ["#efe6dc", "#231d17"],
+      clip: { file: "chaptrly", webm: true },
     },
   },
   {

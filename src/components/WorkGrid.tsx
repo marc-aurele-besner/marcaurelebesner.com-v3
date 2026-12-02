@@ -9,8 +9,8 @@ import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
 import ProjectMedia, { projectStill } from "./ProjectMedia";
 
-// one wide plate, four halves, three thirds
-const sizeFor = (index: number) => (index === 0 ? "s12" : index < 5 ? "s6" : "s4");
+// one wide plate, then six halves (through MyMultisig and Chaptrly), then thirds
+const sizeFor = (index: number) => (index === 0 ? "s12" : index < 7 ? "s6" : "s4");
 const sizesFor = (size: string) =>
   size === "s12" ? "(max-width: 600px) 100vw, 70vw" : size === "s6" ? "(max-width: 600px) 100vw, 45vw" : "(max-width: 600px) 100vw, (max-width: 900px) 45vw, 30vw";
 
