@@ -1292,6 +1292,53 @@ html.party-mode body {
     grid-column: 1 / -1;
   }
 }
+.cgallery {
+  padding-bottom: clamp(48px, 7vw, 104px);
+}
+.cgallery h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 20px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.cgallery ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cgallery li.wide {
+  grid-column: 1 / -1;
+}
+.cgallery figure {
+  margin: 0;
+}
+.cgallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.cgallery figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cgallery-note {
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .cgallery ul {
+    grid-template-columns: 1fr;
+  }
+}
 .cstatus {
   margin: 32px 0 0;
   font-size: 14px;
