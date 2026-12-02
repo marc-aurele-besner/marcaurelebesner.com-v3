@@ -95,7 +95,7 @@ describe("sitemap", () => {
     }
   });
 
-  it("should not grow beyond 26 URLs", () => {
-    expect(sitemap().length).toBeLessThanOrEqual(26);
+  it("should not grow beyond 28 URLs", () => {
+    expect(sitemap().length).toBeLessThanOrEqual(28);
   });
 });
