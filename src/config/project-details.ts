@@ -349,11 +349,13 @@ const projectDesigns: Record<string, Design> = {
   },
   vibeinprod: {
     palette: [
-      { name: "Background", hex: "#0a0a0a", role: "Dark ground" },
-      { name: "Foreground", hex: "#e8e8e8", role: "Text" },
-      { name: "Accent", hex: "#3b82f6", role: "Links, actions" },
-      { name: "Accent 2", hex: "#60a5fa", role: "Highlights" },
+      { name: "White", hex: "#ffffff", role: "Background" },
+      { name: "Ink", hex: "#0a0a0a", role: "Text" },
+      { name: "Blue", hex: "#3b82f6", role: "Links, actions" },
+      { name: "Amber", hex: "#f59e0b", role: "Warnings" },
       { name: "Muted", hex: "#6b7280", role: "Secondary text" },
+      { name: "Line", hex: "#e5e5e5", role: "Border" },
+      { name: "Dark text", hex: "#e8e8e8", role: "Text on dark" },
     ],
     fonts: ["Geist", "Geist Mono"],
     notes: ["Radius 10px"],
@@ -399,13 +401,15 @@ const projectDesigns: Record<string, Design> = {
   },
   chaptrly: {
     palette: [
-      { name: "Ink", hex: "#17142b", role: "Light text" },
-      { name: "Muted", hex: "#efedf6", role: "Light surface" },
+      { name: "Ink", hex: "#17142b", role: "Text" },
+      { name: "Page", hex: "#f3f2f8", role: "Background" },
       { name: "Teal", hex: "#0f766e", role: "Primary" },
-      { name: "Accent", hex: "#14b8a6", role: "Accent" },
+      { name: "Coral", hex: "#ff6b4a", role: "Calls to action" },
+      { name: "Sunshine", hex: "#ffc83d", role: "Stage card" },
+      { name: "Lilac", hex: "#cdbdff", role: "Stage card" },
+      { name: "Mint", hex: "#99f6e4", role: "Stage card" },
+      { name: "Sky", hex: "#bfe3ff", role: "Stage card" },
       { name: "Night", hex: "#1d1b2d", role: "Dark background" },
-      { name: "Night text", hex: "#f4f2ff", role: "Dark text" },
-      { name: "Mint", hex: "#2dd4bf", role: "Dark accent" },
     ],
     fonts: ["Literata", "Bricolage Grotesque", "Geist"],
     notes: ["Radius 8px"],
@@ -486,13 +490,14 @@ const projectDesigns: Record<string, Design> = {
   },
   "plantswap-finance": {
     palette: [
-      { name: "Black", hex: "#000000", role: "Body" },
-      { name: "Teal", hex: "#1fc7d4", role: "Theme colour" },
-      { name: "Blue", hex: "#216ba5" },
-      { name: "Green", hex: "#3dcc4a" },
-      { name: "Orange", hex: "#ff6803" },
+      { name: "White", hex: "#ffffff", role: "Background" },
+      { name: "Forest", hex: "#2b6e37", role: "Text, headings, buttons" },
+      { name: "Leaf", hex: "#399349", role: "Illustration green" },
+      { name: "Meadow", hex: "#71be63", role: "Gradient end" },
+      { name: "Bark", hex: "#4d2419", role: "Illustration outline" },
     ],
     fonts: ["Kanit"],
+    notes: ["White to green gradient at 140°"],
   },
 };
 
