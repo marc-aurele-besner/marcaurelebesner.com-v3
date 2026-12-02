@@ -17,6 +17,13 @@ describe("project details", () => {
     }
   });
 
+  it("merges design tokens and packages into the detail", () => {
+    const d = getProjectDetail("payxor");
+    expect(d?.design?.palette.length).toBeGreaterThan(0);
+    expect(d?.packages?.items.map((p) => p.name)).toContain("@payxor/sdk");
+    expect(getProjectDetail("skillable")?.stats?.[0]).toEqual({ value: "80", label: "Agent Skills" });
+  });
+
   it("looks up by slug", () => {
     expect(getProjectDetail("payxor")?.stats?.[0].value).toBe("7");
     expect(getProjectDetail("nope")).toBeUndefined();

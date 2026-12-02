@@ -15,6 +15,20 @@ export interface ProjectDetail {
   features?: { title: string; text: string }[];
   /** Short status line (live, archived, offline), shown under the figures. */
   status?: string;
+  /** The product's own design tokens, read from its live stylesheet. */
+  design?: {
+    /** Colours, with the role each one plays. */
+    palette: { name: string; hex: string; role?: string }[];
+    /** Typefaces in use. */
+    fonts?: string[];
+    /** Other tokens worth noting, e.g. "Radius 12px". */
+    notes?: string[];
+  };
+  /** Published npm packages (or key dependencies when `title` says so). */
+  packages?: {
+    title?: string;
+    items: { name: string; text: string; version?: string; href?: string }[];
+  };
 }
 
 export const projectDetails: Record<string, ProjectDetail> = {
@@ -80,7 +94,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     stats: [
       { value: "50", label: "circus disciplines" },
       { value: "2", label: "languages: English and French" },
-      { value: "CC BY-SA", label: "4.0 licensed text" },
+      { value: "8", label: "sections: tricks, schools, jobs, sequences, shows, venues, troupes, shops" },
     ],
     flow: [
       { title: "Watch it", text: "A video of the trick." },
@@ -137,7 +151,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     stats: [
       { value: "~5 min", label: "to set up" },
       { value: "$0", label: "free plan, 100 conversations" },
-      { value: "20+", label: "providers for connections" },
+      { value: "4", label: "plans, from free to Business" },
     ],
     flowTitle: "Setup",
     flow: [
@@ -155,6 +169,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   skillable: {
     stats: [
+      { value: "80", label: "Agent Skills" },
       { value: "MIT", label: "license" },
       { value: "5", label: "agents supported" },
       { value: "1", label: "command to install" },
@@ -178,7 +193,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { value: "7", label: "networks live" },
       { value: "4", label: "payment modes" },
       { value: "1%", label: "platform fee" },
-      { value: "6", label: "decimals of USD precision" },
+      { value: "3", label: "stablecoins accepted: USDC, USDT, DAI" },
     ],
     flowTitle: "A checkout",
     flow: [
@@ -262,7 +277,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   "autonomys-auto-sdk": {
     stats: [
-      { value: "5", label: "npm packages" },
+      { value: "11", label: "npm packages in the monorepo" },
       { value: "MIT", label: "license" },
       { value: "2,500+", label: "commits" },
     ],
@@ -314,6 +329,296 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
 };
 
+type Design = NonNullable<ProjectDetail["design"]>;
+type Packages = NonNullable<ProjectDetail["packages"]>;
+
+/** Tokens read from each product's served stylesheet (light theme first where there are two). */
+const projectDesigns: Record<string, Design> = {
+  "antler-labs": {
+    palette: [
+      { name: "Ink", hex: "#171a18", role: "Text" },
+      { name: "Bone", hex: "#f5f3ed", role: "Background" },
+      { name: "Raised", hex: "#fbfaf6", role: "Surface" },
+      { name: "Stone", hex: "#cbc9c1", role: "Border" },
+      { name: "Lichen", hex: "#71836a", role: "Accent" },
+      { name: "Amber", hex: "#c68a3a", role: "Second accent" },
+      { name: "Dark ground", hex: "#121413", role: "Dark background" },
+    ],
+    fonts: ["Instrument Sans", "Geist", "Geist Mono"],
+    notes: ["Radius 6px"],
+  },
+  vibeinprod: {
+    palette: [
+      { name: "Background", hex: "#0a0a0a", role: "Dark ground" },
+      { name: "Foreground", hex: "#e8e8e8", role: "Text" },
+      { name: "Accent", hex: "#3b82f6", role: "Links, actions" },
+      { name: "Accent 2", hex: "#60a5fa", role: "Highlights" },
+      { name: "Muted", hex: "#6b7280", role: "Secondary text" },
+    ],
+    fonts: ["Geist", "Geist Mono"],
+    notes: ["Radius 10px"],
+  },
+  opendrift: {
+    palette: [
+      { name: "Paper", hex: "#f8f5ee", role: "Light background" },
+      { name: "Ink", hex: "#190f0a", role: "Light text" },
+      { name: "Red", hex: "#d40924", role: "Primary" },
+      { name: "Coral", hex: "#f94144", role: "Tier accent" },
+      { name: "Lime", hex: "#9dda4f", role: "Tier accent" },
+      { name: "Violet", hex: "#9d5bf4", role: "Tier accent" },
+      { name: "Dark ground", hex: "#0c0603", role: "Dark background" },
+      { name: "Dark primary", hex: "#ff5050", role: "Primary on dark" },
+    ],
+    fonts: ["Syne", "DM Sans", "Geist Mono"],
+    notes: ["Radius 8px"],
+  },
+  "circus-connect": {
+    palette: [
+      { name: "Stage", hex: "#f9f9f7", role: "Light background" },
+      { name: "On stage", hex: "#141317", role: "Light text" },
+      { name: "Brand red", hex: "#d63a22", role: "Primary" },
+      { name: "Brand gold", hex: "#ffb23e" },
+      { name: "Brand purple", hex: "#6a3fc8" },
+      { name: "Brand teal", hex: "#17734d" },
+      { name: "Brand pink", hex: "#b0266b" },
+      { name: "Dark stage", hex: "#0f0e12", role: "Dark background" },
+    ],
+    fonts: ["Bricolage Grotesque", "Geist", "Geist Mono"],
+    notes: ["Card radius 14px", "Control radius 10px"],
+  },
+  mymultisig: {
+    palette: [
+      { name: "Background", hex: "oklch(16% .008 55)", role: "Dark ground" },
+      { name: "Card", hex: "oklch(20.5% .01 55)", role: "Surface" },
+      { name: "Foreground", hex: "oklch(96% .005 75)", role: "Text" },
+      { name: "Primary", hex: "oklch(68.6% .207 41.1)", role: "Orange accent" },
+      { name: "Amber", hex: "oklch(76.9% .188 70)", role: "Warnings" },
+    ],
+    fonts: ["Bricolage Grotesque", "Instrument Sans", "JetBrains Mono"],
+    notes: ["Dark only", "Radius 10px"],
+  },
+  chaptrly: {
+    palette: [
+      { name: "Ink", hex: "#17142b", role: "Light text" },
+      { name: "Muted", hex: "#efedf6", role: "Light surface" },
+      { name: "Teal", hex: "#0f766e", role: "Primary" },
+      { name: "Accent", hex: "#14b8a6", role: "Accent" },
+      { name: "Night", hex: "#1d1b2d", role: "Dark background" },
+      { name: "Night text", hex: "#f4f2ff", role: "Dark text" },
+      { name: "Mint", hex: "#2dd4bf", role: "Dark accent" },
+    ],
+    fonts: ["Literata", "Bricolage Grotesque", "Geist"],
+    notes: ["Radius 8px"],
+  },
+  channlize: {
+    palette: [
+      { name: "Paper", hex: "#fcfdff", role: "Background" },
+      { name: "Paper 2", hex: "#f4f7fb", role: "Surface" },
+      { name: "Ink", hex: "#121b29", role: "Text" },
+      { name: "Blue", hex: "#2879dc", role: "Brand" },
+      { name: "Amber", hex: "#e79700" },
+      { name: "Emerald", hex: "#23ac74" },
+      { name: "Violet", hex: "#906ae5" },
+      { name: "Rose", hex: "#eb596e" },
+    ],
+    fonts: ["Geist", "Geist Mono"],
+    notes: ["Radius 8px"],
+  },
+  payxor: {
+    palette: [
+      { name: "Background", hex: "#f7f8fa" },
+      { name: "Foreground", hex: "#0f172a", role: "Text" },
+      { name: "Accent", hex: "#2563eb", role: "Primary" },
+      { name: "Line", hex: "#e3e7ee", role: "Border" },
+      { name: "Dark ground", hex: "#0b0f17", role: "Dark background" },
+      { name: "Dark surface", hex: "#111723" },
+      { name: "Dark accent", hex: "#60a5fa", role: "Primary on dark" },
+    ],
+    fonts: ["Geist", "Geist Mono"],
+    notes: ["Radius 8px"],
+  },
+  "eternal-mint": {
+    palette: [
+      { name: "Background", hex: "#0b0b0d", role: "Dark ground" },
+      { name: "Foreground", hex: "#ffffff", role: "Text" },
+      { name: "Blue", hex: "#1e58fc", role: "Gradient start" },
+      { name: "Magenta", hex: "#d914e4", role: "Gradient and wallet accent" },
+      { name: "Red", hex: "#f10419", role: "Gradient end" },
+    ],
+    fonts: ["Manrope"],
+    notes: ["Radius 8px"],
+  },
+  "ai3-info": {
+    palette: [
+      { name: "Black", hex: "#000000", role: "Background" },
+      { name: "Paper", hex: "#050810", role: "Surface" },
+      { name: "Foreground", hex: "#c4d2fa", role: "Text" },
+      { name: "Muted", hex: "#9caed3", role: "Secondary text" },
+      { name: "Line", hex: "#26334e", role: "Border" },
+      { name: "Accent", hex: "#9db5ff" },
+      { name: "Mint", hex: "#90e4c3" },
+      { name: "Ember", hex: "#e0905a" },
+    ],
+    fonts: ["Geist"],
+    notes: ["Dark only"],
+  },
+  fileonchain: {
+    palette: [
+      { name: "Paper", hex: "#faf9f6", role: "Background" },
+      { name: "Ink", hex: "#0b0d12", role: "Text" },
+      { name: "Blue", hex: "#1652e0", role: "Primary" },
+      { name: "Orange", hex: "#c2410c", role: "Accent" },
+      { name: "Pass", hex: "#2dd4bf", role: "Verified (dark)" },
+      { name: "Fail", hex: "#f87171", role: "Failed (dark)" },
+      { name: "Warn", hex: "#fbbf24", role: "Warning (dark)" },
+      { name: "Dark ground", hex: "#0f1218", role: "Dark background" },
+    ],
+    fonts: ["Instrument Serif", "Geist"],
+    notes: ["Radius 6, 10 and 16px"],
+  },
+  "collage-of-myself": {
+    palette: [
+      { name: "Black", hex: "#000000", role: "Background" },
+      { name: "White", hex: "#ffffff", role: "Text" },
+    ],
+    fonts: ["Roboto"],
+    notes: ["Lets the artwork carry the colour"],
+  },
+  "plantswap-finance": {
+    palette: [
+      { name: "Black", hex: "#000000", role: "Body" },
+      { name: "Teal", hex: "#1fc7d4", role: "Theme colour" },
+      { name: "Blue", hex: "#216ba5" },
+      { name: "Green", hex: "#3dcc4a" },
+      { name: "Orange", hex: "#ff6803" },
+    ],
+    fonts: ["Kanit"],
+  },
+};
+
+const npm = (name: string) => `https://www.npmjs.com/package/${name}`;
+
+/** Published packages (registry versions) or, for repos without any, the key dependencies from package.json. */
+const projectPackages: Record<string, Packages> = {
+  opendrift: {
+    items: [{ name: "@opendrift/sdk", version: "0.1.3", href: npm("@opendrift/sdk"), text: "Official SDK: one API key, ranked responses with probability scores." }],
+  },
+  channlize: {
+    title: "npm packages, all MIT",
+    items: [
+      { name: "@channlize/react", version: "0.11.0", href: npm("@channlize/react"), text: "React components for the chat widget." },
+      { name: "@channlize/core", version: "0.11.0", href: npm("@channlize/core"), text: "TypeScript API wrapper for the platform." },
+      { name: "@channlize/mcp", version: "0.11.0", href: npm("@channlize/mcp"), text: "MCP server for AI agent integration." },
+      { name: "@channlize/skills", version: "0.11.0", href: npm("@channlize/skills"), text: "Agent Skills with an installer CLI and prompt library." },
+    ],
+  },
+  payxor: {
+    title: "npm packages, all MIT",
+    items: [
+      { name: "@payxor/sdk", version: "0.1.2", href: npm("@payxor/sdk"), text: "TypeScript SDK for payments and entitlements." },
+      { name: "@payxor/react", version: "0.1.2", href: npm("@payxor/react"), text: "React hooks and components." },
+      { name: "@payxor/types", version: "0.1.2", href: npm("@payxor/types"), text: "Shared TypeScript types." },
+      { name: "@payxor/mcp-client", version: "0.1.2", href: npm("@payxor/mcp-client"), text: "MCP server for quotes, balances and entitlements." },
+      { name: "@payxor/mcp-admin", version: "0.1.2", href: npm("@payxor/mcp-admin"), text: "MCP server for apps, products and quotes." },
+    ],
+  },
+  mymultisig: {
+    title: "npm packages, all MIT",
+    items: [
+      { name: "mymultisig-contract", version: "0.5.2", href: npm("mymultisig-contract"), text: "The Solidity multisig contract, built on OpenZeppelin 5." },
+      { name: "mymultisig-sdk", version: "0.1.0", href: npm("mymultisig-sdk"), text: "Create, propose, sign and execute from scripts and agents." },
+      { name: "mymultisig-cli", version: "0.1.0", href: npm("mymultisig-cli"), text: "Command line, with --json output for agents." },
+      { name: "mymultisig-mcp", version: "0.1.3", href: npm("mymultisig-mcp"), text: "MCP server for AI agents." },
+    ],
+  },
+  "autonomys-auto-sdk": {
+    title: "npm packages in the monorepo",
+    items: [
+      { name: "@autonomys/auto-utils", version: "1.8.0", href: npm("@autonomys/auto-utils"), text: "Core helpers for wallets and connections." },
+      { name: "@autonomys/auto-consensus", version: "1.8.0", href: npm("@autonomys/auto-consensus"), text: "Consensus layer functions." },
+      { name: "@autonomys/auto-dag-data", version: "1.8.0", href: npm("@autonomys/auto-dag-data"), text: "IPLD DAG preparation." },
+      { name: "@autonomys/auto-drive", version: "1.8.0", href: npm("@autonomys/auto-drive"), text: "Auto-Drive API client." },
+      { name: "@autonomys/auto-xdm", version: "1.8.0", href: npm("@autonomys/auto-xdm"), text: "Cross-domain token transfers." },
+      { name: "@autonomys/auto-files", version: "1.8.0", href: npm("@autonomys/auto-files"), text: "File handling." },
+      { name: "@autonomys/auto-agents", version: "1.8.0", href: npm("@autonomys/auto-agents"), text: "Agent tooling." },
+      { name: "@autonomys/auto-wallet", version: "1.8.0", href: npm("@autonomys/auto-wallet"), text: "Framework-agnostic wallet connection core." },
+      { name: "@autonomys/auto-wallet-react", version: "1.8.0", href: npm("@autonomys/auto-wallet-react"), text: "React wallet connection components." },
+      { name: "@autonomys/auto-design-system", version: "1.8.0", href: npm("@autonomys/auto-design-system"), text: "The Autonomys design system." },
+      { name: "@autonomys/auto-mcp-servers", version: "1.8.0", href: npm("@autonomys/auto-mcp-servers"), text: "MCP servers for the network." },
+    ],
+  },
+  "eternal-mint": {
+    title: "Key dependencies",
+    items: [
+      { name: "next", version: "^16.1.1", text: "App framework, with React ^19.2.3." },
+      { name: "wagmi", version: "^3.0.0", text: "Wallet and contract hooks, with viem ^2.21 and ethers ^6.13." },
+      { name: "@rainbow-me/rainbowkit", version: "^2.2.0", text: "Wallet connect modal." },
+      { name: "@autonomys/auto-drive", version: "^1.6.5", href: npm("@autonomys/auto-drive"), text: "Uploads the image and metadata." },
+      { name: "@tanstack/react-query", version: "^5.59.15", text: "Data fetching." },
+      { name: "@graphprotocol/graph-cli", version: "0.98.1", text: "Subgraph that indexes the mints." },
+      { name: "tailwindcss", version: "^4", text: "Styling." },
+    ],
+  },
+  "ai3-info": {
+    title: "Key dependencies",
+    items: [
+      { name: "next", version: "16.4.6", text: "App framework, with React ^19.2." },
+      { name: "three", version: "^0.187.0", text: "3D engine." },
+      { name: "@react-three/fiber", version: "^9.3.0", text: "React renderer for three, with @react-three/drei ^10." },
+      { name: "@autonomys/auto-consensus", version: "^1.6.9", href: npm("@autonomys/auto-consensus"), text: "Live chain readings." },
+      { name: "zustand", version: "^5.0.0", text: "State." },
+      { name: "@vercel/kv", version: "^3.0.0", text: "Short-lived cache for the readings." },
+      { name: "@playwright/test", version: "^1.63.0", text: "End-to-end tests." },
+    ],
+  },
+  "astral-block-explorer": {
+    title: "Key dependencies (explorer)",
+    items: [
+      { name: "next", version: "^14.2.26", text: "App framework, with React ^18.3." },
+      { name: "@apollo/client", version: "^3.13.5", text: "GraphQL client, with graphql-ws for subscriptions." },
+      { name: "@autonomys/auto-consensus", version: "^1.4.18", href: npm("@autonomys/auto-consensus"), text: "Chain access, alongside auto-drive, auto-utils and auto-xdm." },
+      { name: "@polkadot/extension-dapp", version: "^0.46.7", text: "Wallet extensions." },
+      { name: "@nivo/*", version: "^0.88.0", text: "Charts, with d3 ^7." },
+      { name: "next-auth", version: "^4.24.11", text: "Authentication." },
+      { name: "zod", version: "^3.24.2", text: "Validation." },
+    ],
+  },
+  fileonchain: {
+    title: "Key dependencies (hackathon app)",
+    items: [
+      { name: "next", version: "14.2.3", text: "App framework, with React 18." },
+      { name: "@polkadot/api", version: "^11.2.1", text: "Chain access, with extension-dapp and keyring." },
+      { name: "@ipld/car", version: "^5.3.0", text: "CAR archives, with @ipld/dag-cbor ^9.2." },
+      { name: "multiformats", version: "^13.1.0", text: "Content identifiers." },
+    ],
+  },
+  "collage-of-myself": {
+    title: "Contract toolchain",
+    items: [
+      { name: "hardhat", version: "~3.23.0", text: "Build and test, next to a Foundry config." },
+      { name: "@openzeppelin/contracts", version: "5.6.1", text: "Contract base, with the upgradeable variant." },
+      { name: "@openzeppelin/hardhat-upgrades", version: "^4", text: "Upgradeable deployments." },
+      { name: "solidity-coverage", version: "^0.8.2", text: "Coverage, with hardhat-gas-reporter ^2." },
+      { name: "solhint", version: "^6", text: "Linting." },
+    ],
+  },
+  "golf-alpine": {
+    title: "Key dependencies",
+    items: [
+      { name: "react", version: "^19", text: "UI, built with Create React App (react-scripts ^5)." },
+      { name: "react-router-dom", version: "^7", text: "Routing." },
+      { name: "styled-components", version: "^6", text: "Styling." },
+      { name: "react-datepicker", version: "^9", text: "Tee time picker." },
+      { name: "@emailjs/browser", version: "^5", text: "Booking emails." },
+      { name: "react-pdf", version: "^11", text: "Scorecards." },
+    ],
+  },
+};
+
 export function getProjectDetail(slug: string): ProjectDetail | undefined {
-  return projectDetails[slug];
+  const base = projectDetails[slug];
+  const design = projectDesigns[slug];
+  const packages = projectPackages[slug];
+  if (!design && !packages) return base;
+  return { ...base, ...(design && { design }), ...(packages && { packages }) };
 }
