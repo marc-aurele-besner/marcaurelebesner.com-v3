@@ -14,7 +14,7 @@
   /* Monochrome: white or near-black, ink, one grey. Colour only comes from project plates. */
   --bg: #ffffff;
   --ink: #111111;
-  --muted: #6f6f6f;
+  --muted: #555555;
   --line: #e8e8e8;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 68px;
@@ -31,7 +31,7 @@
 .dark {
   --bg: #0e0e0e;
   --ink: #ededed;
-  --muted: #8f8f8f;
+  --muted: #b0b0b0;
   --line: #232323;
   color-scheme: dark;
 }
@@ -508,7 +508,7 @@ html.party-mode body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   margin: clamp(28px, 4vw, 56px) 0 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 .hmeta dt,
 .caps dt,
@@ -528,7 +528,7 @@ html.party-mode body {
   position: absolute;
   left: 0;
   bottom: 28px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -753,7 +753,7 @@ html.party-mode body {
 }
 .role .promo {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 .role .sum {
@@ -763,7 +763,7 @@ html.party-mode body {
 }
 .role .rel {
   margin: 14px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   display: flex;
   gap: 6px 16px;
@@ -774,7 +774,7 @@ html.party-mode body {
 }
 .role-hl {
   grid-column: 9 / -1;
-  font-size: 14px;
+  font-size: 16px;
 }
 .role ul {
   margin: 0;
@@ -786,12 +786,13 @@ html.party-mode body {
 .role li {
   position: relative;
   padding-left: 16px;
+  line-height: 1.5;
 }
 .role li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.62em;
+  top: 0.75em;
   width: 6px;
   height: 1px;
   background: var(--muted);
@@ -799,13 +800,13 @@ html.party-mode body {
 .role-stack {
   margin: 14px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 .more {
   all: unset;
   cursor: pointer;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   display: inline-flex;
   gap: 6px;
