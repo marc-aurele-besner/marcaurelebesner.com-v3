@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
     .tile { fill: #111111; }
+    .m { fill: none; }
     @media (prefers-color-scheme: dark) {
-      .tile { fill: #ffffff; }
+      .m { fill: #ffffff; }
     }
   </style>
-  <!-- A6 cut square: solid tile with the M cut out, so the page shows through the letter. -->
+  <!-- A6 cut square: solid tile with the M cut out. In light mode the page shows through the letter; in dark mode the M is filled white. -->
   <path class="tile" fill-rule="evenodd" d="M6 4 H58 V60 H6 Z M18 46 V18 H24 L32 32 L40 18 H46 V46 H40 V30 L32 42 L24 30 V46 Z"/>
+  <path class="m" d="M18 46 V18 H24 L32 32 L40 18 H46 V46 H40 V30 L32 42 L24 30 V46 Z"/>
 </svg>
