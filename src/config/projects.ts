@@ -331,6 +331,13 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2024-09",
+    card: {
+      tagline: "Mint NFTs that live fully on-chain",
+      year: "2024",
+      role: "Founder and engineer",
+      stack: "Next.js, Auto-SDK, Solidity",
+      plate: ["#e8e4f0", "#1c1924"],
+    },
   },
   {
     slug: "ai3-info",
@@ -609,7 +616,7 @@ export function isProjectIndexable(project: ProjectData): boolean {
  * @returns the matching project, or `undefined` if none exists.
  */
 /** The projects in the home "Selected work" grid, in display order. Each one has a `card`. */
-export const selectedWorkSlugs = ["vibeinprod", "opendrift", "fileonchain", "payxor", "circus-connect", "mymultisig", "chaptrly", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "plantswap-finance", "collage-of-myself"] as const;
+export const selectedWorkSlugs = ["opendrift", "vibeinprod", "circus-connect", "chaptrly", "mymultisig", "fileonchain", "payxor", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "eternal-mint", "plantswap-finance", "collage-of-myself"] as const;
 
 export function getSelectedWork(): ProjectData[] {
   return selectedWorkSlugs.map((slug) => {
