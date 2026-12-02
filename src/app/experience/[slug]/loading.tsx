@@ -2,7 +2,7 @@ import GlassCard from "@/components/GlassCard";
 
 export default function Loading() {
   return (
-    <div className="max-w-4xl mx-auto py-8">
+    <div className="wrap max-w-4xl py-8">
       <div className="h-6 w-40 animate-pulse bg-slate-200 dark:bg-slate-700 rounded mb-8" />
 
       <GlassCard className="p-8 lg:p-12">

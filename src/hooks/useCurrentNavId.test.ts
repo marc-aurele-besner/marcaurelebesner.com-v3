@@ -6,19 +6,23 @@ vi.mock("next/navigation", () => ({
   usePathname: () => pathname,
 }));
 
+let observedId = "experience";
 vi.mock("./useActiveSection", () => ({
-  useActiveSection: () => ({ activeId: "experience" }),
+  useActiveSection: () => ({ activeId: observedId }),
 }));
 
 describe("navIdForPath", () => {
   it.each([
-    ["/projects", "projects"],
-    ["/projects/opendrift", "projects"],
+    ["/projects", "work"],
+    ["/projects/opendrift", "work"],
     ["/experience/antler-labs", "experience"],
     ["/contact", "contact"],
-    ["/advisory", "advisory"],
   ])("maps %s to %s", (path, id) => {
     expect(navIdForPath(path)).toBe(id);
+  });
+
+  it("highlights nothing for pages outside the nav", () => {
+    expect(navIdForPath("/advisory")).toBeNull();
   });
 
   it("returns null for unknown routes and the root", () => {
@@ -35,10 +39,18 @@ describe("useCurrentNavId", () => {
     expect(result.current).toBe("experience");
   });
 
+  it("highlights nothing while the hero is in view", () => {
+    pathname = "/";
+    observedId = "stage";
+    const { result } = renderHook(() => useCurrentNavId());
+    expect(result.current).toBeNull();
+    observedId = "experience";
+  });
+
   it("uses the route on inner pages instead of the default section", () => {
     pathname = "/projects/opendrift";
     const { result } = renderHook(() => useCurrentNavId());
-    expect(result.current).toBe("projects");
+    expect(result.current).toBe("work");
   });
 
   it("highlights nothing on a 404", () => {

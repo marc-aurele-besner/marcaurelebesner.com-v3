@@ -3,19 +3,29 @@ import HomePage from "./page";
 import { siteConfig } from "@/config/site";
 
 // Mock imported components
-vi.mock("@/components/About", () => ({ default: () => <div>MockAbout</div> }));
-vi.mock("@/components/Experience", () => ({ default: () => <div>MockExperience</div> }));
-vi.mock("@/components/Projects", () => ({ default: () => <div>MockProjects</div> }));
-vi.mock("@/components/Advisory", () => ({ default: () => <div>MockAdvisory</div> }));
-vi.mock("@/components/Contact", () => ({ default: () => <div>MockContact</div> }));
+vi.mock("@/components/Hero", () => ({ default: () => <div>MockHero</div> }));
+vi.mock("@/components/WorkGrid", () => ({
+  default: ({ projects, range }: { projects: { slug: string }[]; range: string }) => (
+    <div>
+      MockWorkGrid {range}: {projects.map((p) => p.slug).join(",")}
+    </div>
+  ),
+}));
+vi.mock("@/components/ExperienceList", () => ({
+  default: ({ roles }: { roles: unknown[] }) => <div>MockExperienceList {roles.length}</div>,
+}));
+vi.mock("@/components/ContactSection", () => ({ default: () => <div>MockContact</div> }));
 
 describe("HomePage", () => {
-  it("should render all mocked components", () => {
+  it("should render the hero, the selected work, the experience list and contact", () => {
     render(<HomePage />);
-    expect(screen.getByText("MockAbout")).toBeInTheDocument();
-    expect(screen.getByText("MockExperience")).toBeInTheDocument();
-    expect(screen.getByText("MockProjects")).toBeInTheDocument();
-    expect(screen.getByText("MockAdvisory")).toBeInTheDocument();
+    expect(screen.getByText("MockHero")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /MockWorkGrid 2022 to 2025: opendrift,antler-labs,vibeinprod,circus-connect,chaptrly,channlize,mymultisig,fileonchain,payxor,skillable,astral-block-explorer,autonomys-auto-sdk,ai3-info,eternal-mint,plantswap-finance,collage-of-myself/,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/MockExperienceList \d+/)).toBeInTheDocument();
     expect(screen.getByText("MockContact")).toBeInTheDocument();
   });
 

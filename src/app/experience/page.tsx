@@ -12,19 +12,19 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Career timeline of Marc‑Aurele Besner — Web3, AI, and developer-tooling roles across Autonomys, Oamo, Gluwa, and more.",
+    "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles across Autonomys, Oamo, Gluwa, and more.",
   keywords: [
     "Web3 Experience",
     "Smart Contract Engineer Experience",
     "AI Engineer Experience",
     "Solidity Engineer",
-    "Marc‑Aurele Besner",
+    "Marc-Aurèle Besner",
   ],
   alternates: { canonical: "/experience" },
   openGraph: {
     title: `Experience | ${siteConfig.name}`,
     description:
-      "Career timeline of Marc‑Aurele Besner — Web3, AI, and developer-tooling roles.",
+      "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles.",
     type: "website",
     url: "/experience",
     siteName: siteConfig.name,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Experience | ${siteConfig.name}`,
     description:
-      "Career timeline of Marc‑Aurele Besner — Web3, AI, and developer-tooling roles.",
+      "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles.",
     creator: siteConfig.twitterHandle,
     images: ["/twitter-image"],
   },
@@ -48,7 +48,7 @@ export default function ExperiencePage() {
         "@type": "CollectionPage",
         name: `${siteConfig.name} — Experience`,
         description:
-          "Career timeline of Marc‑Aurele Besner — Web3, AI, and developer-tooling roles.",
+          "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles.",
         url: `${siteConfig.url}/experience`,
         author: {
           "@type": "Person",
@@ -68,7 +68,7 @@ export default function ExperiencePage() {
   const other = experiences.filter((exp) => !exp.isWeb3);
 
   return (
-    <div className="py-8">
+    <div className="wrap py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"

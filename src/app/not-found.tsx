@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col justify-center py-16">
+    <div className="wrap min-h-[60vh] flex flex-col justify-center py-16">
       <p
         aria-hidden
         className="font-[family-name:var(--font-geist-mono)] text-[clamp(6rem,22vw,13rem)] font-bold leading-none tracking-[-0.06em] text-[var(--accent)] -ml-[0.06em]"
@@ -25,7 +25,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap gap-4">
         <Link
           href="/"
-          className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--accent-fill)] text-darkBlue font-semibold rounded-lg"
+          className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--accent-fill)] text-[var(--bg)] font-semibold rounded-lg"
         >
           Go Home
         </Link>

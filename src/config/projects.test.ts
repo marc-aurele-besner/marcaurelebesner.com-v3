@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import * as projectModule from "./projects";
 import {
   isProjectIndexable,
   projects,
@@ -102,7 +103,7 @@ describe("isProjectIndexable", () => {
       .map((p) => p.slug)
       .sort();
     expect(hidden).toEqual(
-      ["collage-of-myself", "golf-alpine", "mymultisig", "plantswap-finance"],
+      ["collage-of-myself", "golf-alpine", "plantswap-finance"],
     );
   });
 
@@ -123,5 +124,21 @@ describe("featured project case studies", () => {
         expect(p.outcome, p.slug).toBeTruthy();
         expect(p.outcome, p.slug).not.toBe(p.summary);
       });
+  });
+});
+
+describe("getSelectedWork", () => {
+  it("returns the grid projects in order, each with a card", () => {
+    const work = projectModule.getSelectedWork();
+    expect(work.map((p) => p.slug)).toEqual([...projectModule.selectedWorkSlugs]);
+    work.forEach((p) => {
+      expect(p.card?.tagline).toBeTruthy();
+      expect(p.card?.plate).toHaveLength(2);
+    });
+  });
+
+  it("uses the short card name when there is one", () => {
+    expect(projectModule.displayName(projectModule.getProjectBySlug("astral-block-explorer")!)).toBe("Astral");
+    expect(projectModule.displayName(projectModule.getProjectBySlug("payxor")!)).toBe("PayXor");
   });
 });

@@ -1,22 +1,24 @@
 import {
   projects,
+  displayName,
   getProjectBySlug,
   getAdjacentProjects,
   isProjectIndexable,
+  selectedWorkSlugs,
+  type ProjectData,
 } from "@/config/projects";
+import { getProjectDetail } from "@/config/project-details";
+import ProjectDetails from "@/components/ProjectDetails";
+import ProjectGallery from "@/components/ProjectGallery";
+import { getProjectShots } from "@/config/project-shots";
 import { siteConfig } from "@/config/site";
-import Badge from "@/components/Badge";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import GlassCard from "@/components/GlassCard";
-import { DEFAULT_BLUR_DATA_URL } from "@/utils/blur";
+import { BackToWork, CaseStudyPlate, NextCaseLink } from "@/components/CaseStudyPlate";
 import { formatProjectType } from "@/utils/project-type";
 import {
   JsonLdScript,
   breadcrumbListJsonLd,
   softwareApplicationJsonLd,
 } from "@/utils/jsonld";
-import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
@@ -79,6 +81,16 @@ export async function generateMetadata({
   };
 }
 
+/** The project after this one: around the selected-work loop, else in the full list. */
+function nextProjectFor(slug: string): ProjectData | null {
+  const order = selectedWorkSlugs as readonly string[];
+  const i = order.indexOf(slug);
+  if (i !== -1) return getProjectBySlug(order[(i + 1) % order.length]) ?? null;
+  return getAdjacentProjects(slug).next ?? getProjectBySlug(order[0]) ?? null;
+}
+
+const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
@@ -88,14 +100,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     return null;
   }
 
-  const { prev: prevProject, next: nextProject } = getAdjacentProjects(slug);
+  const name = displayName(project);
+  const next = nextProjectFor(slug);
+  const card = project.card;
+  const year = card?.year ?? project.updatedAt.slice(0, 4);
+  const role = card?.role ?? formatProjectType(project.projectType);
+  const stack = card?.stack ?? project.badges.slice(0, 3).join(", ");
+  const subtitle = card?.tagline ?? project.summary.replace(/\.$/, "");
+  const link = project.link ?? project.repoLink;
 
   // Optional case-study fields; sections without content are skipped.
   const caseStudySections = [
-    { heading: "The Problem", text: project.problem },
-    { heading: "My Role", text: project.role },
-    { heading: "What Shipped", text: project.outcome },
-  ];
+    { heading: "The problem", text: project.problem },
+    { heading: "My role", text: project.role },
+    { heading: "What shipped", text: project.outcome },
+  ].filter((section): section is { heading: string; text: string } => Boolean(section.text));
+  if (caseStudySections.length === 0) caseStudySections.push({ heading: "Overview", text: project.description });
 
   // JSON-LD structured data for software application
   const jsonLd = {
@@ -114,161 +134,61 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <div className="py-8">
-      <JsonLdScript data={jsonLd} data-testid="json-ld" />
-      <Breadcrumbs
-        className="mb-6"
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Projects", href: "/projects" },
-          { label: project.title },
-        ]}
-      />
-      <Link
-        href="/projects"
-        className="inline-flex items-center gap-2 text-[var(--accent)] link-sweep py-1 font-medium text-sm mb-8"
-      >
-        <span className="transition-transform">&larr;</span>
-        Back to Projects
-      </Link>
-
-      <GlassCard className="p-8 lg:p-12">
-        <header className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white/95 mb-2">
-                {project.title}
-              </h1>
-              <span
-                className={`inline-block px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full border border-[var(--accent-weak)] text-[var(--accent)]`}
-              >
-                {formatProjectType(project.projectType)}
-              </span>
-            </div>
-            <div className="flex items-center gap-4">
-              {project.repoLink && (
-                <a
-                  href={project.repoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium"
-                >
-                  Repository <span>↗</span>
-                </a>
-              )}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium"
-                >
-                  Website <span>↗</span>
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800/50 mb-8">
-            <Image
-              src={project.imageSrc}
-              alt={project.imageAlt}
-              placeholder="blur"
-              blurDataURL={DEFAULT_BLUR_DATA_URL}
-              className="w-full rounded-lg"
-              width={800}
-              height={600}
-              priority
-            />
-          </div>
-        </header>
-
-        <div className="prose prose-slate dark:prose-invert max-w-none">
-          <p className="text-lg text-slate-700 dark:text-gray-200/90 leading-relaxed mb-8">
-            {project.description}
-          </p>
-
-          {caseStudySections.map(
-            ({ heading, text }) =>
-              text && (
-                <section key={heading} className="mb-8">
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white/95 mb-4">
-                    {heading}
-                  </h2>
-                  <p className="text-slate-700 dark:text-gray-200/90 leading-relaxed">
-                    {text}
-                  </p>
-                </section>
-              ),
-          )}
-
-          {project.highlights && project.highlights.length > 0 && (
-            <>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white/95 mb-4">
-                Key Features
-              </h2>
-              <ul className="space-y-3 mb-8">
-                {project.highlights.map((highlight, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-3 text-slate-700 dark:text-gray-200/90"
-                  >
-                    <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white/95 mb-4">
-            Technologies
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {project.badges.map((badge) => (
-              <Badge key={badge} text={badge} />
-            ))}
-          </div>
+    <div className="wrap case">
+      <BackToWork slug={slug} className="case-back u fade-in">
+        ← All work
+      </BackToWork>
+      <h1 className="fade-in" style={{ animationDelay: ".08s" }}>
+        {name}
+      </h1>
+      <p className="sub fade-in" style={{ animationDelay: ".14s" }}>
+        {subtitle}.
+      </p>
+      <dl className="cmeta fade-in" style={{ animationDelay: ".2s" }}>
+        <div>
+          <dt>Year</dt>
+          <dd>{year}</dd>
         </div>
-      </GlassCard>
-
-      <nav className="flex justify-between mt-8 gap-4" aria-label="Project navigation">
-        {prevProject ? (
-          <Link
-            href={`/projects/${prevProject.slug}`}
-            className="group flex-1 text-left"
-          >
-            <GlassCard className="p-4 hover:scale-[1.01] transition-transform duration-300">
-              <span className="text-sm text-slate-500 dark:text-grayTone">
-                &larr; Previous
-              </span>
-              <p className="font-medium text-slate-900 dark:text-white/95 group-hover:text-[var(--accent)] transition-colors">
-                {prevProject.title}
-              </p>
-            </GlassCard>
-          </Link>
-        ) : (
-          <div className="flex-1" />
+        <div>
+          <dt>Role</dt>
+          <dd>{role}</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>{stack}</dd>
+        </div>
+        {link && (
+          <div>
+            <dt>Link</dt>
+            <dd>
+              <a className="u" href={link} target="_blank" rel="noopener noreferrer">
+                {hostOf(link)} ↗
+              </a>
+            </dd>
+          </div>
         )}
-
-        {nextProject ? (
-          <Link
-            href={`/projects/${nextProject.slug}`}
-            className="group flex-1 text-right"
-          >
-            <GlassCard className="p-4 hover:scale-[1.01] transition-transform duration-300">
-              <span className="text-sm text-slate-500 dark:text-grayTone">
-                Next &rarr;
-              </span>
-              <p className="font-medium text-slate-900 dark:text-white/95 group-hover:text-[var(--accent)] transition-colors">
-                {nextProject.title}
-              </p>
-            </GlassCard>
-          </Link>
-        ) : (
-          <div className="flex-1" />
-        )}
-      </nav>
+      </dl>
+      <CaseStudyPlate project={project} alt={project.imageAlt} />
+      <div className="story fade-in" style={{ animationDelay: ".3s" }}>
+        {caseStudySections.map((section) => (
+          <section key={section.heading}>
+            <h2>{section.heading}</h2>
+            <p>{section.text}</p>
+          </section>
+        ))}
+      </div>
+      <ProjectDetails detail={getProjectDetail(slug)} />
+      <ProjectGallery shots={getProjectShots(slug)} name={name} />
+      {next && (
+        <NextCaseLink slug={next.slug} className="case-next">
+          <small>Next project</small>
+          <br />
+          <span className="big">
+            <span className="u">{displayName(next)}</span> <i aria-hidden="true">→</i>
+          </span>
+        </NextCaseLink>
+      )}
+      <JsonLdScript data={jsonLd} data-testid="json-ld" />
     </div>
   );
 }

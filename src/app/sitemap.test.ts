@@ -87,7 +87,6 @@ describe("sitemap", () => {
   it("should exclude thin project pages flagged noindex", () => {
     const urls = sitemap().map((item) => item.url);
     for (const slug of [
-      "mymultisig",
       "collage-of-myself",
       "plantswap-finance",
       "golf-alpine",
@@ -96,7 +95,7 @@ describe("sitemap", () => {
     }
   });
 
-  it("should not grow beyond 23 URLs", () => {
-    expect(sitemap().length).toBeLessThanOrEqual(23);
+  it("should not grow beyond 28 URLs", () => {
+    expect(sitemap().length).toBeLessThanOrEqual(28);
   });
 });

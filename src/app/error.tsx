@@ -14,7 +14,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center">
+    <div className="wrap flex min-h-[60vh] items-center justify-center">
       <div className="relative rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur-md shadow-[0_0_0_0_rgba(100,255,218,0.0)] p-8 max-w-md w-full text-center">
         <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 dark:via-white/30 to-transparent" />
 
@@ -28,7 +28,7 @@ export default function Error({
         <div className="flex gap-3 justify-center">
           <button
             onClick={reset}
-            className="px-4 py-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-darkBlue font-medium"
+            className="px-4 py-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-[var(--bg)] font-medium"
           >
             Try Again
           </button>

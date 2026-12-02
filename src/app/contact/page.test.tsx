@@ -3,7 +3,7 @@ import ContactPage, { metadata } from "./page";
 import { siteConfig } from "@/config/site";
 
 // Mock the Contact component
-vi.mock("@/components/Contact", () => ({ default: () => <div>MockContactComponent</div> }));
+vi.mock("@/components/ContactSection", () => ({ default: () => <div>MockContactComponent</div> }));
 
 describe("ContactPage", () => {
   it("should have correct metadata", () => {

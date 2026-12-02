@@ -29,9 +29,65 @@ export interface ProjectData {
    * describe what shipped.
    */
   noindex?: boolean;
+  /** Presentation for the "Selected work" grid and the case-study header. */
+  card?: ProjectCard;
+}
+
+export interface ProjectCard {
+  /** Shorter display name, when the full title is too long for a card ("Astral"). */
+  name?: string;
+  /** One line under the card title, reused as the case-study subtitle. */
+  tagline: string;
+  /** Year or range shown on the card, e.g. "2024 to 2025". */
+  year: string;
+  /** Short role for the case-study meta row. */
+  role: string;
+  /** Short stack for the case-study meta row. */
+  stack: string;
+  /** Muted plate colour behind the screenshot, as [light theme, dark theme]. */
+  plate: [string, string];
+  /**
+   * Looping clip recorded in both themes, served from
+   * /videos/<file>-<light|dark>.mp4 (+ .webm when `webm`) with a matching -poster.jpg.
+   */
+  clip?: { file: string; webm: boolean };
 }
 
 export const projects: ProjectData[] = [
+  {
+    slug: "antler-labs",
+    title: "Antler Labs",
+    summary:
+      "Independent product engineering studio building software across AI, infrastructure and developer tools.",
+    description:
+      "Antler Labs is an independent product engineering studio building software across AI, infrastructure, developer tools, and emerging technologies. The studio site presents its work under the line \"Ideas branch. We build them.\"",
+    highlights: [
+      "Product engineering across AI, infrastructure and developer tools",
+      "Studio site with light and dark themes",
+      "Ideas taken from concept to shipped software",
+    ],
+    problem:
+      "Small teams with an idea need an engineering partner that can take it from concept to a shipped product.",
+    role: "I engineered the Antler Labs studio site and the software it showcases.",
+    outcome:
+      "Live at antlerlabs.dev: a studio site presenting Antler Labs and the products it builds.",
+    imageSrc: "/images/projects/antlerlabs.jpg",
+    imageAlt:
+      "Antler Labs — independent product engineering studio, ideas branch, we build them",
+    link: "https://antlerlabs.dev/",
+    badges: ["TypeScript", "Next.js", "AI", "Developer Tools"],
+    projectType: "work",
+    featured: true,
+    updatedAt: "2025-04",
+    card: {
+      tagline: "A product engineering studio",
+      year: "2025",
+      role: "Engineer",
+      stack: "Next.js, TypeScript",
+      plate: ["#ebe8e0", "#1b1d1c"],
+      clip: { file: "antlerlabs", webm: true },
+    },
+  },
   {
     slug: "vibeinprod",
     title: "VibeInProd",
@@ -47,11 +103,11 @@ export const projects: ProjectData[] = [
       "Architecture integrity for Series A readiness",
     ],
     problem:
-      "Seed to Series A AI startups that built their codebase with AI tools such as Cursor or Claude, without expert validation, and now need it to hold up beyond the prototype stage.",
+      "Seed to Series A AI startups built their codebase with AI tools such as Cursor or Claude, without expert validation, and now need it to hold up beyond the prototype stage.",
     role:
       "I run the service: clients work directly with me on the audit and the cleanup. I also built the vibeinprod.com site.",
     outcome:
-      "Three offers are live on vibeinprod.com: a free Mini Cleanup Report on the top five AI-code risks, an AI Code Audit Sprint that ends in a prioritized roadmap, and a Stabilization Week of hands-on cleanup.",
+      "Three offers are live: a free Mini Cleanup Report on the top five AI-code risks, an AI Code Audit Sprint that ends in a prioritized roadmap, and a Stabilization Week of hands-on cleanup.",
     imageSrc: "/images/projects/vibeinprod.png",
     imageAlt:
       "VibeInProd — AI codebase stabilization dashboard for startups scaling beyond prototype",
@@ -60,6 +116,14 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2025-09",
+    card: {
+      tagline: "Stabilizing AI-written codebases for startups past the prototype",
+      year: "2025",
+      role: "Founder, engineer",
+      stack: "TypeScript, Next.js, AI",
+      plate: ["#e9e7f1", "#1b1a22"],
+      clip: { file: "vibeinprod", webm: true },
+    },
   },
   {
     slug: "opendrift",
@@ -79,7 +143,7 @@ export const projects: ProjectData[] = [
     role:
       "I designed and built OpenDrift; the site credits me as its builder.",
     outcome:
-      "Live at opendrift.app: one prompt returns several responses, each with the model's own estimate of how likely it was, ranked from typical to unusual, across OpenRouter models.",
+      "One prompt returns several responses, each with the model's own estimate of how likely it was, ranked from typical to unusual, across OpenRouter models.",
     imageSrc: "/images/projects/opendrift.png",
     imageAlt:
       "OpenDrift — multi-response LLM exploration interface showing ranked outputs from OpenRouter models",
@@ -88,6 +152,14 @@ export const projects: ProjectData[] = [
     projectType: "work",
     featured: true,
     updatedAt: "2025-04",
+    card: {
+      tagline: "Every answer an LLM could give, ranked by probability",
+      year: "2025",
+      role: "Designer, engineer",
+      stack: "TypeScript, OpenRouter, LLMs",
+      plate: ["#f1e5e2", "#221a19"],
+      clip: { file: "opendrift", webm: false },
+    },
   },
   {
     slug: "circus-connect",
@@ -103,11 +175,11 @@ export const projects: ProjectData[] = [
       "Community moderation system",
     ],
     problem:
-      "Circus artists needed an open handbook for their discipline: tricks, their names, schools, and people, documented by the community in English and French.",
+      "Circus artists needed an open handbook for their discipline: tricks, their names, schools and people, documented by the community in English and French.",
     role:
       "Lead developer and main contributor to the CircusConnect codebase.",
     outcome:
-      "Live at circusconnect.com: trick videos, community voting on trick names, a directory of schools, and a sequence builder for chaining tricks into routines, with content published under CC BY-SA 4.0.",
+      "Trick videos, community voting on trick names, a directory of schools and a sequence builder for chaining tricks into routines, published under CC BY-SA 4.0.",
     imageSrc: "/images/projects/circusconnect.png",
     imageAlt:
       "CircusConnect — community-driven circus arts knowledge base with trick and school directories",
@@ -116,6 +188,152 @@ export const projects: ProjectData[] = [
     projectType: "work",
     featured: true,
     updatedAt: "2025-04",
+    card: {
+      tagline: "An open handbook for the circus arts",
+      year: "2025",
+      role: "Lead developer",
+      stack: "Next.js, TypeScript",
+      plate: ["#f1e9dd", "#221d16"],
+      clip: { file: "circusconnect", webm: true },
+    },
+  },
+  {
+    slug: "mymultisig",
+    title: "MyMultisig",
+    summary: "Create and manage multisig wallets with a simple interface.",
+    description:
+      "A simple web app that allows you to create and manage multisig wallets.",
+    highlights: [
+      "Easy multisig wallet creation",
+      "Transaction management interface",
+      "Multi-owner approval workflows",
+    ],
+    problem:
+      "Managing shared funds safely needs multiple owners to approve each transaction, but existing multisig tools can be heavy to set up.",
+    role: "I built MyMultisig and its smart contracts.",
+    outcome:
+      "Live at mymultisig.app: create a multisig wallet, add owners, and propose and approve transactions from a simple interface.",
+    imageSrc: "/images/projects/my-multisig.png",
+    imageAlt:
+      "MyMultisig — simple web app for creating and managing multisig wallets",
+    link: "https://mymultisig.app/",
+    repoLink: "https://github.com/marc-aurele-besner/mymultisig-contract",
+    badges: ["TypeScript", "Next.js", "React", "Web3", "Solidity"],
+    projectType: "personal",
+    featured: true,
+    updatedAt: "2023-08",
+    card: {
+      tagline: "Create and manage multisig wallets",
+      year: "2023",
+      role: "Founder and engineer",
+      stack: "Next.js, Solidity",
+      plate: ["#e3e8f1", "#171c26"],
+      clip: { file: "mymultisig", webm: true },
+    },
+  },
+  {
+    slug: "chaptrly",
+    title: "Chaptrly",
+    summary:
+      "AI-powered book production: from idea to KDP-ready manuscript.",
+    description:
+      "Chaptrly takes a book from idea to a publication-ready manuscript with AI agents. Generate outlines, write chapters, run expert reviews, and export .docx files formatted for Amazon KDP ebook, paperback, and hardcover.",
+    highlights: [
+      "AI agents for outlines and chapter drafting",
+      "Expert review passes before export",
+      "Publication-ready .docx export for KDP",
+      "Ebook, paperback, and hardcover formats",
+    ],
+    problem:
+      "Self-publishing a book on Amazon KDP means juggling drafting, editing, and strict formatting rules across several tools.",
+    role: "I built Chaptrly and am the main contributor to its codebase.",
+    outcome:
+      "Live at chaptrly.com: a guided workflow that turns an idea into an outline, drafted and reviewed chapters, and a KDP-ready .docx export.",
+    imageSrc: "/images/projects/chaptrly.png",
+    imageAlt:
+      "Chaptrly — AI-powered book production for Amazon KDP",
+    link: "https://chaptrly.com",
+    badges: ["TypeScript", "Next.js", "AI", "Publishing"],
+    projectType: "personal",
+    featured: true,
+    updatedAt: "2025-04",
+    card: {
+      tagline: "From idea to KDP-ready manuscript",
+      year: "2025",
+      role: "Founder and engineer",
+      stack: "Next.js, TypeScript, AI",
+      plate: ["#efe6dc", "#231d17"],
+      clip: { file: "chaptrly", webm: true },
+    },
+  },
+  {
+    slug: "channlize",
+    title: "Channlize",
+    summary:
+      "Slack-native customer support: website chat and contact forms answered in Slack threads.",
+    description:
+      "Channlize routes website chat and contact-form conversations into Slack threads that your team answers in place. It ships as a React SDK with a free plan and takes about five minutes to set up.",
+    highlights: [
+      "Website chat and contact forms routed into Slack threads",
+      "Reply from Slack and the customer sees it in the widget",
+      "React SDK, free plan, about five minutes to set up",
+    ],
+    problem:
+      "Support teams already live in Slack, and a separate helpdesk is one more tool to learn and check.",
+    role: "I engineered Channlize and its React SDK.",
+    outcome:
+      "Live at channlize.com: drop a React component into a site and the team answers customers from the Slack channels they already use.",
+    imageSrc: "/images/projects/channlize.png",
+    imageAlt:
+      "Channlize — Slack-native customer support for your website",
+    link: "https://channlize.com/",
+    badges: ["TypeScript", "Next.js", "React", "Slack"],
+    projectType: "work",
+    featured: true,
+    updatedAt: "2025-04",
+    card: {
+      tagline: "Customer support, in your Slack channel",
+      year: "2025",
+      role: "Engineer",
+      stack: "React, TypeScript, Slack",
+      plate: ["#e9eef7", "#e9eef7"],
+      clip: { file: "channlize", webm: true },
+    },
+  },
+  {
+    slug: "skillable",
+    title: "Skillable",
+    summary:
+      "Open-source library of Agent Skills for Claude Code, Cursor, Codex, and GitHub Copilot.",
+    description:
+      "Skillable is a free, MIT-licensed collection of SKILL.md playbooks that teach AI coding agents repeatable developer workflows: sweeping dependency PRs, fixing failing CI, shipping GitHub issues, expert code review, persona testing, SEO, and wireframes. Installable with the skills CLI.",
+    highlights: [
+      "Dozens of open Agent Skills in plain markdown",
+      "Works with Claude Code, Cursor, Codex, and Copilot",
+      "Changes delivered as branches and pull requests",
+      "Read-only expert, persona, and panel reviews",
+    ],
+    problem:
+      "AI coding agents are capable but do not know a team's routines, so developers keep re-explaining the same multi-step workflows.",
+    role: "I created and maintain Skillable.",
+    outcome:
+      "Published on GitHub under an MIT license and installable with one command (npx skills add -g marc-aurele-besner/skillable).",
+    imageSrc: "/images/projects/skillable.png",
+    imageAlt:
+      "Skillable — open-source Agent Skills for Claude Code, Cursor, Codex, and GitHub Copilot",
+    link: "https://github.com/marc-aurele-besner/skillable",
+    repoLink: "https://github.com/marc-aurele-besner/skillable",
+    badges: ["Python", "AI Agents", "Open Source", "Developer Tools"],
+    projectType: "personal",
+    featured: true,
+    updatedAt: "2025-04",
+    card: {
+      tagline: "Open-source skills for AI coding agents",
+      year: "2025",
+      role: "Creator and maintainer",
+      stack: "Markdown, Python",
+      plate: ["#e6e3f1", "#1d1a26"],
+    },
   },
   {
     slug: "payxor",
@@ -123,19 +341,19 @@ export const projects: ProjectData[] = [
     summary:
       "Reusable on-chain payment and entitlement system for EVM-based Web3 applications.",
     description:
-      "PayXor is a payment infrastructure platform for Web3 apps enabling merchants to accept USD stablecoin payments across 8 chains (Ethereum, Arbitrum, Base, Polygon, Avalanche, Optimism, BNB, zkSync). Uses EIP-712 signatures for backend-authoritative pricing and smart contracts to unlock on-chain entitlements after payment verification. Charges 1% platform fee.",
+      "PayXor is a payment infrastructure platform for Web3 apps enabling merchants to accept USD stablecoin payments across 7 networks (Ethereum, Arbitrum, Base, Polygon, Avalanche, Optimism, BNB Chain). Uses EIP-712 signatures for backend-authoritative pricing and smart contracts to unlock on-chain entitlements after payment verification. Charges 1% platform fee.",
     highlights: [
-      "Multi-chain stablecoin payments (8 networks)",
+      "Multi-chain stablecoin payments (7 networks)",
       "Backend-signed pricing with EIP-712",
       "On-chain entitlement unlocking via smart contracts",
       "TypeScript SDK and REST API integration",
     ],
     problem:
-      "Web3 apps that charge in stablecoins need prices that users cannot tamper with, and a way to unlock on-chain access only after payment is verified.",
+      "Web3 apps that charge in stablecoins need prices users cannot tamper with, and a way to unlock on-chain access only after payment is verified.",
     role:
       "I built PayXor and am the main contributor to its codebase.",
     outcome:
-      "Live at payxor.xyz: four payment modes (Session, Feature, Receipt, and Pass) backed by server-signed quotes, plus a REST API, a TypeScript SDK, a React package, and MCP servers for AI assistants.",
+      "Four payment modes (Session, Feature, Receipt and Pass) backed by server-signed quotes, plus a REST API, a TypeScript SDK, a React package and MCP servers for AI assistants.",
     imageSrc: "/images/projects/payxor.png",
     imageAlt:
       "PayXor — multi-chain stablecoin payment infrastructure with EIP-712 signed pricing",
@@ -144,6 +362,14 @@ export const projects: ProjectData[] = [
     projectType: "work",
     featured: true,
     updatedAt: "2025-04",
+    card: {
+      tagline: "Tamper-proof payments, with MCP servers for AI assistants",
+      year: "2025",
+      role: "Engineer, main contributor",
+      stack: "Solidity, TypeScript, MCP",
+      plate: ["#e4ede5", "#18211a"],
+      clip: { file: "payxor", webm: false },
+    },
   },
   {
     slug: "eternal-mint",
@@ -173,6 +399,13 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2024-09",
+    card: {
+      tagline: "Mint NFTs that live fully on-chain",
+      year: "2024",
+      role: "Founder and engineer",
+      stack: "Next.js, Auto-SDK, Solidity",
+      plate: ["#e8e4f0", "#1c1924"],
+    },
   },
   {
     slug: "ai3-info",
@@ -187,11 +420,11 @@ export const projects: ProjectData[] = [
       "Powered by Auto SDK for live data",
     ],
     problem:
-      "The Autonomys community needed a readable view of live network figures, and a way to see how their own spare disk space compares with the storage pledged to the network.",
+      "The Autonomys community needed a readable view of live network figures, and a way to compare their spare disk space with the storage pledged to the network.",
     role:
-      "Personal project: I designed and built the app and am the main author of the marc-aurele-besner/ai3-info repository.",
+      "Personal project: I designed and built the app and am the main author of its repository.",
     outcome:
-      "Live at ai3.info: Mainnet readings for pledged storage, blockchain size, and block height, shareable per-network pages, a storage sandbox, and readable HTML metrics with a WebGL fallback.",
+      "Mainnet readings for pledged storage, blockchain size and block height, shareable per-network pages, a storage sandbox, and readable HTML metrics with a WebGL fallback.",
     imageSrc: "/images/projects/ai3-info.png",
     imageAlt:
       "AI3.info — interactive 3D dashboard for real-time Autonomys network statistics",
@@ -207,6 +440,13 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2024-09",
+    card: {
+      tagline: "Live network data as an explorable 3D scene",
+      year: "2024",
+      role: "Designer, engineer",
+      stack: "React Three Fiber, Next.js",
+      plate: ["#e1ecee", "#162224"],
+    },
   },
   {
     slug: "astral-block-explorer",
@@ -222,11 +462,11 @@ export const projects: ProjectData[] = [
       "Wallet integration support",
     ],
     problem:
-      "The Autonomys Network needed an explorer for its consensus chain where users can also register operators, stake, and nominate.",
+      "The Autonomys Network needed an explorer for its consensus chain where users can also register operators, stake and nominate.",
     role:
-      "As a Senior Product Engineer, then Lead Product Engineer at Autonomys, I led the design and implementation of the indexing systems behind the explorer and owned the frontend migration from a React SPA to Next.js.",
+      "As Senior, then Lead Product Engineer at Autonomys, I led the indexing systems behind the explorer and owned the frontend migration from a React SPA to Next.js.",
     outcome:
-      "I worked on Astral from April 2024 to June 2025, when it served as the Autonomys Network explorer with staking views and wallet integrations. Autonomys retired Astral in 2025 and now recommends Subscan, so explorer.autonomys.xyz redirects there. The archived autonomys/astral repository still holds the Next.js explorer (explorer/) and the SubQuery indexers (indexers/).",
+      "From April 2024 to June 2025 Astral served as the Autonomys Network explorer with staking views and wallet integrations. Autonomys retired it in 2025 in favour of Subscan; the archived repository still holds the explorer and its indexers.",
     imageSrc: "/images/projects/astral-block-explorer.png",
     imageAlt:
       "Astral — production block explorer for the Autonomys Network with staking and operator management",
@@ -235,6 +475,14 @@ export const projects: ProjectData[] = [
     projectType: "work",
     featured: true,
     updatedAt: "2026-11",
+    card: {
+      name: "Astral",
+      tagline: "Explorer and indexers for the Autonomys network",
+      year: "2024 to 2025",
+      role: "Lead engineer, Autonomys",
+      stack: "Next.js, GraphQL, SubQuery",
+      plate: ["#e3e6ee", "#191c24"],
+    },
   },
   {
     slug: "fileonchain",
@@ -251,11 +499,11 @@ export const projects: ProjectData[] = [
       "Started at the Consensus 2024 Hackathon (2nd place, Polkadot track)",
     ],
     problem:
-      "Checking that a file, release, or AI-agent run is authentic usually means trusting whoever handed it over, or the registry that served it.",
+      "Checking that a file, release or AI-agent run is authentic usually means trusting whoever handed it over, or the registry that served it.",
     role:
       "I designed and built FileOnChain; fileonchain.org credits me as its builder.",
     outcome:
-      "An MIT-licensed verifier that runs in the browser or as a CLI (fileonchain verify evidence.json) with no account, plus a reference SDK, a GitHub Action starter, and an MCP server.",
+      "An MIT-licensed verifier that runs in the browser or as a CLI with no account, plus a reference SDK, a GitHub Action starter and an MCP server.",
     imageSrc: "/images/projects/fileonchain.png",
     imageAlt:
       "FileOnChain — seal any file or AI-agent run into portable evidence anyone can verify",
@@ -265,6 +513,14 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2024-05",
+    card: {
+      tagline: "Verifiable evidence for files and AI-agent runs",
+      year: "2024",
+      role: "Designer, engineer",
+      stack: "TypeScript, IPLD, MCP",
+      plate: ["#e2eaf0", "#172027"],
+      clip: { file: "fileonchain", webm: false },
+    },
   },
   {
     slug: "autonomys-auto-sdk",
@@ -282,9 +538,9 @@ export const projects: ProjectData[] = [
     problem:
       "AI and Web3 developers needed to build on Autonomys from TypeScript without first learning the details of blockchains or smart contracts.",
     role:
-      "As Lead Software Engineer at Autonomys, I built developer SDKs to simplify chain interaction and onboarding, and I am one of the main contributors to autonomys/auto-sdk.",
+      "As a lead engineer at Autonomys I built developer SDKs to simplify chain interaction and onboarding, and I am one of the main contributors to autonomys/auto-sdk.",
     outcome:
-      "A monorepo of packages published to npm under the @autonomys scope, including auto-utils, auto-consensus, auto-dag-data, auto-drive, and auto-xdm (autonomys/auto-sdk, packages/).",
+      "A monorepo of packages on npm under the @autonomys scope, including auto-utils, auto-consensus, auto-dag-data, auto-drive and auto-xdm.",
     imageSrc: "/images/projects/autonomys-auto-sdk.png",
     imageAlt:
       "Autonomys Auto-SDK — TypeScript SDK for AI and Web3 developers",
@@ -294,6 +550,14 @@ export const projects: ProjectData[] = [
     projectType: "work",
     featured: true,
     updatedAt: "2025-04",
+    card: {
+      name: "Auto-SDK",
+      tagline: "The TypeScript SDK most Autonomys apps are built on",
+      year: "2024 to 2025",
+      role: "Lead engineer, Autonomys",
+      stack: "TypeScript, npm monorepo",
+      plate: ["#ede9e1", "#201e19"],
+    },
   },
   {
     slug: "oamo",
@@ -324,28 +588,6 @@ export const projects: ProjectData[] = [
     updatedAt: "2024-03",
   },
   {
-    slug: "mymultisig",
-    title: "MyMultisig",
-    summary: "Create and manage multisig wallets with a simple interface.",
-    description:
-      "A simple web app that allows you to create and manage multisig wallets.",
-    highlights: [
-      "Easy multisig wallet creation",
-      "Transaction management interface",
-      "Multi-owner approval workflows",
-    ],
-    imageSrc: "/images/projects/my-multisig.png",
-    imageAlt:
-      "MyMultisig — simple web app for creating and managing multisig wallets",
-    link: "https://mymultisig.app/",
-    repoLink: "https://github.com/marc-aurele-besner/mymultisig-contract",
-    badges: ["TypeScript", "Next.js", "React", "Web3", "Solidity"],
-    projectType: "personal",
-    featured: false,
-    noindex: true,
-    updatedAt: "2023-08",
-  },
-  {
     slug: "collage-of-myself",
     title: "CollageOfMyself",
     summary: "3D gallery for a personal NFT collection, built with Next.js and React Three Fiber.",
@@ -366,6 +608,13 @@ export const projects: ProjectData[] = [
     featured: false,
     noindex: true,
     updatedAt: "2022-12",
+    card: {
+      tagline: "A personal NFT collection shown as a 3D gallery",
+      year: "2022",
+      role: "Designer, engineer",
+      stack: "React Three Fiber, Next.js",
+      plate: ["#ece6ee", "#1e1a21"],
+    },
   },
   {
     slug: "plantswap-finance",
@@ -389,6 +638,13 @@ export const projects: ProjectData[] = [
     featured: false,
     noindex: true,
     updatedAt: "2022-08",
+    card: {
+      tagline: "A DEX and yield farming on BNB Smart Chain",
+      year: "2022",
+      role: "Engineer",
+      stack: "React, Solidity",
+      plate: ["#e4eee3", "#182019"],
+    },
   },
   {
     slug: "golf-alpine",
@@ -427,6 +683,22 @@ export function isProjectIndexable(project: ProjectData): boolean {
  *
  * @returns the matching project, or `undefined` if none exists.
  */
+/** The projects in the home "Selected work" grid, in display order. Each one has a `card`. */
+export const selectedWorkSlugs = ["opendrift", "antler-labs", "vibeinprod", "circus-connect", "chaptrly", "channlize", "mymultisig", "fileonchain", "payxor", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "eternal-mint", "plantswap-finance", "collage-of-myself"] as const;
+
+export function getSelectedWork(): ProjectData[] {
+  return selectedWorkSlugs.map((slug) => {
+    const project = projects.find((p) => p.slug === slug);
+    if (!project?.card) throw new Error(`Selected work "${slug}" needs a project with a card`);
+    return project;
+  });
+}
+
+/** The name shown on cards and case-study headers. */
+export function displayName(project: ProjectData): string {
+  return project.card?.name ?? project.title;
+}
+
 export function getProjectBySlug(slug: string): ProjectData | undefined {
   return projects.find((p) => p.slug === slug);
 }

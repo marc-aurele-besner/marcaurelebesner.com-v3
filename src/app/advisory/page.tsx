@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Advisory",
   description:
-    "Web3 and AI advisory with Marc‑Aurele Besner: smart contract architecture, SDKs and DevTooling, and engineering strategy. Hourly, retainer, or project-based.",
+    "Web3 and AI advisory with Marc-Aurèle Besner: smart contract architecture, SDKs and DevTooling, and engineering strategy. Hourly, retainer, or project-based.",
   keywords: [
     "Web3 Advisory",
     "Smart Contract Consultant",
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     "Web3 Consultant",
     "Smart Contract Architect",
     "AI Agents Consultant",
-    "Marc‑Aurele Besner",
+    "Marc-Aurèle Besner",
   ],
   alternates: { canonical: "/advisory" },
   openGraph: {
     title: `Advisory | ${siteConfig.name}`,
     description:
-      "Web3 and AI advisory with Marc‑Aurele Besner — smart contracts, SDKs, and engineering strategy.",
+      "Web3 and AI advisory with Marc-Aurèle Besner — smart contracts, SDKs, and engineering strategy.",
     type: "website",
     url: "/advisory",
     siteName: siteConfig.name,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Advisory | ${siteConfig.name}`,
     description:
-      "Web3 and AI advisory with Marc‑Aurele Besner — smart contracts, SDKs, and engineering strategy.",
+      "Web3 and AI advisory with Marc-Aurèle Besner — smart contracts, SDKs, and engineering strategy.",
     creator: siteConfig.twitterHandle,
     images: ["/twitter-image"],
   },
@@ -123,7 +123,7 @@ export default function AdvisoryPage() {
   };
 
   return (
-    <div className="py-8">
+    <div className="wrap py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"
@@ -236,7 +236,7 @@ export default function AdvisoryPage() {
         </p>
         <a
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-darkBlue font-semibold px-6 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-lg shadow-[var(--accent-fill)]/20"
+          className="inline-flex items-center gap-2 rounded-lg btn-primary bg-[var(--accent-fill)] text-[var(--bg)] font-semibold px-6 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-lg shadow-[var(--accent-fill)]/20"
         >
           Get in touch
           <span aria-hidden>→</span>

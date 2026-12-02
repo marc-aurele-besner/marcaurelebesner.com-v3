@@ -1,5 +1,5 @@
 /* TEAM */
-  Engineer & Maintainer: Marc‑Aurele Besner
+  Engineer & Maintainer: Marc-Aurèle Besner
   Contact: hello@marcaurelebesner.com (via /contact)
   Twitter: @marcaureleb
   From: Canada

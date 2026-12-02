@@ -1,4 +1,4 @@
-# Marc‑Aurele Besner — Portfolio (v3)
+# Marc-Aurèle Besner — Portfolio (v3)
 
 A fast, accessible personal site built with Next.js 15, React 19 RC, Tailwind CSS, and Framer Motion. It showcases About, Experience, Projects, and Contact sections with dark mode, animated sections, strong SEO, and a strict Content Security Policy.
 
@@ -93,7 +93,7 @@ Self‑hosting: `yarn build && yarn start` (ensure Node 18.18+).
 - Smooth scrolling and dark mode support
 
 ## License
-MIT © 2024 Marc‑Aurele Besner
+MIT © 2024 Marc-Aurèle Besner
 
 ## Storybook
 

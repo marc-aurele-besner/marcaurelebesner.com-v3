@@ -1,5 +1,5 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
-import Contact from "@/components/Contact";
+import ContactSection from "@/components/ContactSection";
 import { siteConfig } from "@/config/site";
 import { JsonLdScript, contactPageJsonLd } from "@/utils/jsonld";
 import type { Metadata } from "next";
@@ -79,41 +79,24 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-4">
+    <div className="wrap py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
-      <div>
-        <Breadcrumbs
-          className="mb-6"
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Contact" },
-          ]}
-        />
-      </div>
-      <Contact />
+      <Breadcrumbs
+        className="mb-6"
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Contact" },
+        ]}
+      />
+      <ContactSection defaultOpen />
 
-      <section
-        aria-labelledby="contact-faq"
-        className="mt-12"
-      >
-        <h2
-          id="contact-faq"
-          className="text-2xl font-bold text-slate-900 dark:text-white/95 mb-6"
-        >
-          Frequently asked questions
-        </h2>
-        <dl className="space-y-4">
+      <section aria-labelledby="contact-faq" className="story" style={{ paddingTop: 0 }}>
+        <h2 id="contact-faq">Frequently asked questions</h2>
+        <dl style={{ gridColumn: "5 / 12", margin: 0 }}>
           {faqs.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-lg border border-slate-200 dark:border-white/10 bg-white/40 dark:bg-white/5 p-5"
-            >
-              <dt className="font-semibold text-slate-900 dark:text-white/95 mb-2">
-                {faq.question}
-              </dt>
-              <dd className="text-sm text-slate-600 dark:text-grayTone leading-relaxed">
-                {faq.answer}
-              </dd>
+            <div key={faq.question} style={{ borderTop: "1px solid var(--line)", padding: "12px 0 24px" }}>
+              <dt style={{ fontWeight: 500 }}>{faq.question}</dt>
+              <dd style={{ margin: "6px 0 0", color: "var(--muted)" }}>{faq.answer}</dd>
             </div>
           ))}
         </dl>

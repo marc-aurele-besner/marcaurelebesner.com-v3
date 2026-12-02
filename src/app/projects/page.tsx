@@ -17,20 +17,20 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Web3, AI, and developer-tooling projects by Marc‑Aurele Besner. Solidity smart contracts, SDKs, block explorers, and AI agents.",
+    "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner. Solidity smart contracts, SDKs, block explorers, and AI agents.",
   keywords: [
     "Web3 Projects",
     "Smart Contract Projects",
     "AI Projects",
     "SDK Projects",
     "Blockchain Portfolio",
-    "Marc‑Aurele Besner",
+    "Marc-Aurèle Besner",
   ],
   alternates: { canonical: "/projects" },
   openGraph: {
     title: `Projects | ${siteConfig.name}`,
     description:
-      "Web3, AI, and developer-tooling projects by Marc‑Aurele Besner.",
+      "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner.",
     type: "website",
     url: "/projects",
     siteName: siteConfig.name,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Projects | ${siteConfig.name}`,
     description:
-      "Web3, AI, and developer-tooling projects by Marc‑Aurele Besner.",
+      "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner.",
     creator: siteConfig.twitterHandle,
     images: ["/twitter-image"],
   },
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
         "@type": "CollectionPage",
         name: `${siteConfig.name} — Projects`,
         description:
-          "Web3, AI, and developer-tooling projects by Marc‑Aurele Besner.",
+          "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner.",
         url: `${siteConfig.url}/projects`,
         author: {
           "@type": "Person",
@@ -74,7 +74,7 @@ export default function ProjectsPage() {
   const rest = projects.filter((p) => !p.featured);
 
   return (
-    <div className="py-8">
+    <div className="wrap py-8">
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <Breadcrumbs
         className="mb-6"
