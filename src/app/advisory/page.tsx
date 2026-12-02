@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Advisory",
   description:
-    "Web3 and AI advisory with Marc‑Aurele Besner: smart contract architecture, SDKs and DevTooling, and engineering strategy. Hourly, retainer, or project-based.",
+    "Web3 and AI advisory with Marc-Aurèle Besner: smart contract architecture, SDKs and DevTooling, and engineering strategy. Hourly, retainer, or project-based.",
   keywords: [
     "Web3 Advisory",
     "Smart Contract Consultant",
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     "Web3 Consultant",
     "Smart Contract Architect",
     "AI Agents Consultant",
-    "Marc‑Aurele Besner",
+    "Marc-Aurèle Besner",
   ],
   alternates: { canonical: "/advisory" },
   openGraph: {
     title: `Advisory | ${siteConfig.name}`,
     description:
-      "Web3 and AI advisory with Marc‑Aurele Besner — smart contracts, SDKs, and engineering strategy.",
+      "Web3 and AI advisory with Marc-Aurèle Besner — smart contracts, SDKs, and engineering strategy.",
     type: "website",
     url: "/advisory",
     siteName: siteConfig.name,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Advisory | ${siteConfig.name}`,
     description:
-      "Web3 and AI advisory with Marc‑Aurele Besner — smart contracts, SDKs, and engineering strategy.",
+      "Web3 and AI advisory with Marc-Aurèle Besner — smart contracts, SDKs, and engineering strategy.",
     creator: siteConfig.twitterHandle,
     images: ["/twitter-image"],
   },

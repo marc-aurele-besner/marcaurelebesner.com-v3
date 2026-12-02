@@ -23,7 +23,7 @@ export type SectionId = NavItem["id"];
 export const DEFAULT_SECTIONS: readonly SectionId[] = navItems.map((item) => item.id);
 
 export const siteConfig = {
-  name: "Marc‑Aurele Besner",
+  name: "Marc-Aurèle Besner",
   role: "Senior AI & Web3 Engineer",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://marcaurelebesner.com",
   googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID,

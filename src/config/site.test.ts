@@ -2,7 +2,7 @@ import { siteConfig, ogImageSize } from "./site";
 
 describe("siteConfig", () => {
   it("should have the correct name", () => {
-    expect(siteConfig.name).toBe("Marc‑Aurele Besner");
+    expect(siteConfig.name).toBe("Marc-Aurèle Besner");
   });
 
   it("should have the correct role", () => {
