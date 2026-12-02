@@ -164,6 +164,87 @@ export const projects: ProjectData[] = [
     },
   },
   {
+    slug: "mymultisig",
+    title: "MyMultisig",
+    summary: "Create and manage multisig wallets with a simple interface.",
+    description:
+      "A simple web app that allows you to create and manage multisig wallets.",
+    highlights: [
+      "Easy multisig wallet creation",
+      "Transaction management interface",
+      "Multi-owner approval workflows",
+    ],
+    problem:
+      "Managing shared funds safely needs multiple owners to approve each transaction, but existing multisig tools can be heavy to set up.",
+    role: "I built MyMultisig and its smart contracts.",
+    outcome:
+      "Live at mymultisig.app: create a multisig wallet, add owners, and propose and approve transactions from a simple interface.",
+    imageSrc: "/images/projects/my-multisig.png",
+    imageAlt:
+      "MyMultisig — simple web app for creating and managing multisig wallets",
+    link: "https://mymultisig.app/",
+    repoLink: "https://github.com/marc-aurele-besner/mymultisig-contract",
+    badges: ["TypeScript", "Next.js", "React", "Web3", "Solidity"],
+    projectType: "personal",
+    featured: true,
+    updatedAt: "2023-08",
+  },
+  {
+    slug: "chaptrly",
+    title: "Chaptrly",
+    summary:
+      "AI-powered book production: from idea to KDP-ready manuscript.",
+    description:
+      "Chaptrly takes a book from idea to a publication-ready manuscript with AI agents. Generate outlines, write chapters, run expert reviews, and export .docx files formatted for Amazon KDP ebook, paperback, and hardcover.",
+    highlights: [
+      "AI agents for outlines and chapter drafting",
+      "Expert review passes before export",
+      "Publication-ready .docx export for KDP",
+      "Ebook, paperback, and hardcover formats",
+    ],
+    problem:
+      "Self-publishing a book on Amazon KDP means juggling drafting, editing, and strict formatting rules across several tools.",
+    role: "I built Chaptrly and am the main contributor to its codebase.",
+    outcome:
+      "Live at chaptrly.com: a guided workflow that turns an idea into an outline, drafted and reviewed chapters, and a KDP-ready .docx export.",
+    imageSrc: "/images/projects/chaptrly.png",
+    imageAlt:
+      "Chaptrly — AI-powered book production for Amazon KDP",
+    link: "https://chaptrly.com",
+    badges: ["TypeScript", "Next.js", "AI", "Publishing"],
+    projectType: "personal",
+    featured: true,
+    updatedAt: "2025-04",
+  },
+  {
+    slug: "skillable",
+    title: "Skillable",
+    summary:
+      "Open-source library of Agent Skills for Claude Code, Cursor, Codex, and GitHub Copilot.",
+    description:
+      "Skillable is a free, MIT-licensed collection of SKILL.md playbooks that teach AI coding agents repeatable developer workflows: sweeping dependency PRs, fixing failing CI, shipping GitHub issues, expert code review, persona testing, SEO, and wireframes. Installable with the skills CLI.",
+    highlights: [
+      "Dozens of open Agent Skills in plain markdown",
+      "Works with Claude Code, Cursor, Codex, and Copilot",
+      "Changes delivered as branches and pull requests",
+      "Read-only expert, persona, and panel reviews",
+    ],
+    problem:
+      "AI coding agents are capable but do not know a team's routines, so developers keep re-explaining the same multi-step workflows.",
+    role: "I created and maintain Skillable.",
+    outcome:
+      "Published on GitHub under an MIT license and installable with one command (npx skills add -g marc-aurele-besner/skillable).",
+    imageSrc: "/images/projects/skillable.png",
+    imageAlt:
+      "Skillable — open-source Agent Skills for Claude Code, Cursor, Codex, and GitHub Copilot",
+    link: "https://github.com/marc-aurele-besner/skillable",
+    repoLink: "https://github.com/marc-aurele-besner/skillable",
+    badges: ["Python", "AI Agents", "Open Source", "Developer Tools"],
+    projectType: "personal",
+    featured: true,
+    updatedAt: "2025-04",
+  },
+  {
     slug: "payxor",
     title: "PayXor",
     summary:
@@ -407,28 +488,6 @@ export const projects: ProjectData[] = [
     projectType: "work",
     featured: true,
     updatedAt: "2024-03",
-  },
-  {
-    slug: "mymultisig",
-    title: "MyMultisig",
-    summary: "Create and manage multisig wallets with a simple interface.",
-    description:
-      "A simple web app that allows you to create and manage multisig wallets.",
-    highlights: [
-      "Easy multisig wallet creation",
-      "Transaction management interface",
-      "Multi-owner approval workflows",
-    ],
-    imageSrc: "/images/projects/my-multisig.png",
-    imageAlt:
-      "MyMultisig — simple web app for creating and managing multisig wallets",
-    link: "https://mymultisig.app/",
-    repoLink: "https://github.com/marc-aurele-besner/mymultisig-contract",
-    badges: ["TypeScript", "Next.js", "React", "Web3", "Solidity"],
-    projectType: "personal",
-    featured: false,
-    noindex: true,
-    updatedAt: "2023-08",
   },
   {
     slug: "collage-of-myself",
