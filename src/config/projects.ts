@@ -188,6 +188,13 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2023-08",
+    card: {
+      tagline: "Create and manage multisig wallets",
+      year: "2023",
+      role: "Founder and engineer",
+      stack: "Next.js, Solidity",
+      plate: ["#e3e8f1", "#171c26"],
+    },
   },
   {
     slug: "chaptrly",
@@ -215,6 +222,13 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2025-04",
+    card: {
+      tagline: "From idea to KDP-ready manuscript",
+      year: "2025",
+      role: "Founder and engineer",
+      stack: "Next.js, TypeScript, AI",
+      plate: ["#efe6dc", "#231d17"],
+    },
   },
   {
     slug: "skillable",
@@ -243,6 +257,13 @@ export const projects: ProjectData[] = [
     projectType: "personal",
     featured: true,
     updatedAt: "2025-04",
+    card: {
+      tagline: "Open-source skills for AI coding agents",
+      year: "2025",
+      role: "Creator and maintainer",
+      stack: "Markdown, Python",
+      plate: ["#e6e3f1", "#1d1a26"],
+    },
   },
   {
     slug: "payxor",
@@ -586,7 +607,7 @@ export function isProjectIndexable(project: ProjectData): boolean {
  * @returns the matching project, or `undefined` if none exists.
  */
 /** The projects in the home "Selected work" grid, in display order. Each one has a `card`. */
-export const selectedWorkSlugs = ["vibeinprod", "opendrift", "fileonchain", "payxor", "circus-connect", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "plantswap-finance", "collage-of-myself"] as const;
+export const selectedWorkSlugs = ["vibeinprod", "opendrift", "fileonchain", "payxor", "circus-connect", "mymultisig", "chaptrly", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "plantswap-finance", "collage-of-myself"] as const;
 
 export function getSelectedWork(): ProjectData[] {
   return selectedWorkSlugs.map((slug) => {
