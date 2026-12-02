@@ -24,7 +24,7 @@ export default function About() {
     <section id="about" className="pt-8 pb-12 scroll-mt-28">
       <div className="max-w-4xl">
         <motion.div {...settle(0)}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] bg-gradient-to-r from-[var(--accent)] via-black dark:via-white to-slate-900 dark:to-white bg-clip-text text-transparent tracking-[-0.03em]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] text-slate-900 dark:text-white text-balance tracking-[-0.03em]">
             Senior Web3/AI Engineer
           </h1>
         </motion.div>
@@ -76,7 +76,7 @@ export default function About() {
 
         <motion.div {...settle(0.2)}>
           <GlassCard className="p-6 mt-10">
-            <p className="text-base sm:text-lg text-slate-600 dark:text-grayTone leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-grayTone leading-relaxed max-w-[68ch] text-pretty">
               With 5+ years shipping Web3 products, from smart contracts and
               SDKs to block explorers and AI agents, I pair technical depth with
               a knack for turning complex systems into developer‑friendly

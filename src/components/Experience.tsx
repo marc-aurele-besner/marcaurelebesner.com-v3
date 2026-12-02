@@ -27,7 +27,7 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <SectionHeading eyebrow="Career">Experience</SectionHeading>
+          <SectionHeading>Experience</SectionHeading>
           <p className="text-slate-600 dark:text-grayTone mt-3 text-lg max-w-2xl">
             Building Web3 products and contributing to the blockchain ecosystem.
           </p>

@@ -31,7 +31,7 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <SectionHeading eyebrow="Selected Work">Projects</SectionHeading>
+          <SectionHeading>Projects</SectionHeading>
           <p className="text-slate-600 dark:text-grayTone mt-3 text-lg max-w-2xl">
             Selected AI, Web3, and developer-tooling work from 2022 to today. Open a card for the problem, my role, and what shipped.
           </p>

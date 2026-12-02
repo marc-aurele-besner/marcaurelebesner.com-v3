@@ -42,7 +42,7 @@ export default function Advisory() {
         transition={{ duration: 0.5 }}
         className="mb-8"
       >
-        <SectionHeading eyebrow="Advisory">
+        <SectionHeading>
           <span id="advisory-title">Work with me</span>
         </SectionHeading>
         <p className="text-slate-600 dark:text-grayTone max-w-2xl text-lg mt-3 leading-relaxed">

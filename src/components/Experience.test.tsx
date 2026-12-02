@@ -50,9 +50,8 @@ vi.mock("./ExperienceCard", () => ({
 
 vi.mock("./SectionHeading", () => ({
   __esModule: true,
-  default: ({ children, eyebrow }: { children: React.ReactNode; eyebrow: string }) => (
+  default: ({ children }: { children: React.ReactNode }) => (
     <div>
-      <span>{eyebrow}</span>
       <h2>{children}</h2>
     </div>
   ),

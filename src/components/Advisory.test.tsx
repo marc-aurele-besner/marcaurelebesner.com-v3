@@ -22,9 +22,8 @@ vi.mock("./GlassCard", () => ({
 }));
 vi.mock("./SectionHeading", () => ({
   __esModule: true,
-  default: vi.fn(({ children, eyebrow }) => (
+  default: vi.fn(({ children }) => (
     <div>
-      <span>{eyebrow}</span>
       <h2>{children}</h2>
     </div>
   )),
@@ -52,7 +51,6 @@ vi.mock("@/utils/analytics", () => ({
 describe("Advisory component", () => {
   it("should render the section heading and description", () => {
     render(<Advisory />);
-    expect(screen.getByText("Advisory")).toBeInTheDocument();
     expect(screen.getByText("Work with me")).toBeInTheDocument();
     expect(
       screen.getByText(/I advise early-stage Web3 teams on smart contracts/)

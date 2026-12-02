@@ -57,9 +57,8 @@ vi.mock("react-icons/fa", () => ({
 // Mock SectionHeading
 vi.mock("./SectionHeading", () => ({
   __esModule: true,
-  default: vi.fn(({ children, eyebrow }) => (
+  default: vi.fn(({ children }) => (
     <div>
-      <span>{eyebrow}</span>
       <h2>{children}</h2>
     </div>
   )),
@@ -79,7 +78,6 @@ vi.mock("@/utils/analytics", () => ({
 describe("Contact component", () => {
   it("should render the section heading and introductory paragraph", () => {
     render(<Contact />);
-    expect(screen.getByText("Contact")).toBeInTheDocument();
     expect(screen.getByText("Get in touch")).toBeInTheDocument();
     expect(
       screen.getByText(
