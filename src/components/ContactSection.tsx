@@ -171,7 +171,7 @@ export default function ContactSection({ defaultOpen = false }: { defaultOpen?: 
             className="u"
             href={link.href}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             onClick={() => trackSocialLink(link.platform, link.href)}
           >
             {link.label}

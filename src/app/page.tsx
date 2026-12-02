@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import ContactSection from "@/components/ContactSection";
 import ExperienceList from "@/components/ExperienceList";
 import Hero from "@/components/Hero";
@@ -15,6 +16,10 @@ function yearRange(years: string[]): string {
   const [min, max] = [Math.min(...all), Math.max(...all)];
   return min === max ? String(min) : `${min} to ${max}`;
 }
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const work = getSelectedWork();

@@ -1,4 +1,4 @@
-import robots from "./robots";
+import robots, { AI_CRAWLERS } from "./robots";
 import { siteConfig } from "@/config/site";
 
 describe("robots", () => {
@@ -11,9 +11,13 @@ describe("robots", () => {
           allow: "/",
           disallow: "/secret",
         },
+        {
+          userAgent: [...AI_CRAWLERS],
+          allow: "/",
+          disallow: "/secret",
+        },
       ],
       sitemap: `${siteConfig.url}/sitemap.xml`,
-      host: siteConfig.url,
     });
   });
 });

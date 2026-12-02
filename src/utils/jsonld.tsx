@@ -36,6 +36,22 @@ export interface JsonLdGraph {
 export const PERSON_ID = `${siteConfig.url}/#person`;
 export const WEBSITE_ID = `${siteConfig.url}/#website`;
 
+const profileUrls = (): string[] => [
+  siteConfig.links.github,
+  siteConfig.links.linkedin,
+  siteConfig.links.twitter,
+  siteConfig.links.instagram,
+];
+
+/** Developer-facing projects (SDKs, libraries, CLIs) are not web apps. */
+function isDeveloperTool(project: ProjectData): boolean {
+  const badges = project.badges.map((b) => b.toLowerCase());
+  if (["sdk", "developer tools", "open source"].some((b) => badges.includes(b))) {
+    return true;
+  }
+  return /^https:\/\/(www\.)?(github\.com|npmjs\.com)\//.test(project.link ?? "");
+}
+
 function person(): JsonLdNode {
   return {
     "@type": "Person",
@@ -44,7 +60,25 @@ function person(): JsonLdNode {
     url: siteConfig.url,
     jobTitle: siteConfig.role,
     description: siteConfig.description,
-    image: `${siteConfig.url}/opengraph-image`,
+    // A real portrait when configured, otherwise the social card.
+    image: siteConfig.person.image
+      ? `${siteConfig.url}${siteConfig.person.image}`
+      : `${siteConfig.url}/opengraph-image`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: siteConfig.city,
+      addressRegion: "QC",
+      addressCountry: "CA",
+    },
+    ...(siteConfig.person.email ? { email: siteConfig.person.email } : {}),
+    ...(siteConfig.person.alumniOf.length
+      ? {
+          alumniOf: siteConfig.person.alumniOf.map((name) => ({
+            "@type": "EducationalOrganization",
+            name,
+          })),
+        }
+      : {}),
     knowsAbout: siteConfig.person.knowsAbout,
     hasOccupation: siteConfig.person.hasOccupation.map((entry) => ({
       "@type": "Occupation",
@@ -55,12 +89,7 @@ function person(): JsonLdNode {
       },
       description: entry.occupation,
     })),
-    sameAs: [
-      siteConfig.links.github,
-      siteConfig.links.linkedin,
-      siteConfig.links.twitter,
-      siteConfig.links.instagram,
-    ],
+    sameAs: profileUrls(),
     worksFor: experiences
       .filter((exp) => exp.endDate === "Present")
       .map((exp) => ({
@@ -173,6 +202,7 @@ export function websiteJsonLd(): JsonLdNode {
     name: siteConfig.name,
     description: siteConfig.description,
     inLanguage: "en",
+    sameAs: profileUrls(),
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
   };
@@ -231,8 +261,10 @@ export function softwareApplicationJsonLd(
       name: siteConfig.name,
       url: siteConfig.url,
     },
-    applicationCategory: "WebApplication",
-    operatingSystem: "Web",
+    ...(isDeveloperTool(project)
+      ? { applicationCategory: "DeveloperApplication", operatingSystem: "Any" }
+      : { applicationCategory: "WebApplication", operatingSystem: "Web" }),
+    dateModified: project.updatedAt,
     ...(project.repoLink ? { codeRepository: project.repoLink } : {}),
     keywords: project.badges.join(", "),
   };

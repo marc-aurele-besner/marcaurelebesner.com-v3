@@ -51,7 +51,8 @@ describe("Layout Metadata", () => {
     });
     expect(metadata.description).toBe(siteConfig.description);
     expect(metadata.keywords).toEqual(siteConfig.keywords);
-    expect(metadata.alternates).toEqual({ canonical: "/" });
+    // Each page sets its own canonical; the layout must not claim "/" for all.
+    expect(metadata.alternates).toBeUndefined();
     expect(metadata.authors).toEqual([{ name: siteConfig.name, url: siteConfig.url }]);
     expect(metadata.creator).toBe(siteConfig.name);
     expect(metadata.applicationName).toBe(siteConfig.name);

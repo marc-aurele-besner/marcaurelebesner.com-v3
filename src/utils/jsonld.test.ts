@@ -117,3 +117,32 @@ describe("organizationRoleJsonLd", () => {
     expect(node.endDate).toBe("2020-12");
   });
 });
+
+describe("softwareApplicationJsonLd category", () => {
+  it("marks SDKs and repo-hosted tools as developer applications", () => {
+    for (const slug of ["autonomys-auto-sdk", "skillable"]) {
+      const project = projects.find((p) => p.slug === slug);
+      expect(project).toBeDefined();
+      if (!project) continue;
+      const node = softwareApplicationJsonLd(project, slug);
+      expect(node.applicationCategory).toBe("DeveloperApplication");
+      expect(node.operatingSystem).toBe("Any");
+    }
+  });
+
+  it("keeps hosted products as web applications and exposes dateModified", () => {
+    const project = projects.find((p) => p.slug === "payxor");
+    expect(project).toBeDefined();
+    if (!project) return;
+    const node = softwareApplicationJsonLd(project, project.slug);
+    expect(node.applicationCategory).toBe("WebApplication");
+    expect(node.dateModified).toBe(project.updatedAt);
+  });
+});
+
+describe("person details", () => {
+  it("publishes the Montreal address", () => {
+    const node = personJsonLd();
+    expect(node.address).toMatchObject({ addressLocality: "Montreal", addressCountry: "CA" });
+  });
+});
