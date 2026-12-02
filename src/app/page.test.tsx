@@ -22,7 +22,7 @@ describe("HomePage", () => {
     expect(screen.getByText("MockHero")).toBeInTheDocument();
     expect(
       screen.getByText(
-        /MockWorkGrid 2022 to 2025: opendrift,vibeinprod,circus-connect,chaptrly,mymultisig,fileonchain,payxor,skillable,astral-block-explorer,autonomys-auto-sdk,ai3-info,eternal-mint,plantswap-finance,collage-of-myself/,
+        /MockWorkGrid 2022 to 2025: opendrift,antler-labs,vibeinprod,circus-connect,chaptrly,channlize,mymultisig,fileonchain,payxor,skillable,astral-block-explorer,autonomys-auto-sdk,ai3-info,eternal-mint,plantswap-finance,collage-of-myself/,
       ),
     ).toBeInTheDocument();
     expect(screen.getByText(/MockExperienceList \d+/)).toBeInTheDocument();

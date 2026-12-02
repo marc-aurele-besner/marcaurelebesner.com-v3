@@ -55,6 +55,40 @@ export interface ProjectCard {
 
 export const projects: ProjectData[] = [
   {
+    slug: "antler-labs",
+    title: "Antler Labs",
+    summary:
+      "Independent product engineering studio building software across AI, infrastructure and developer tools.",
+    description:
+      "Antler Labs is an independent product engineering studio building software across AI, infrastructure, developer tools, and emerging technologies. The studio site presents its work under the line \"Ideas branch. We build them.\"",
+    highlights: [
+      "Product engineering across AI, infrastructure and developer tools",
+      "Studio site with light and dark themes",
+      "Ideas taken from concept to shipped software",
+    ],
+    problem:
+      "Small teams with an idea need an engineering partner that can take it from concept to a shipped product.",
+    role: "I engineered the Antler Labs studio site and the software it showcases.",
+    outcome:
+      "Live at antlerlabs.dev: a studio site presenting Antler Labs and the products it builds.",
+    imageSrc: "/images/projects/antlerlabs.jpg",
+    imageAlt:
+      "Antler Labs — independent product engineering studio, ideas branch, we build them",
+    link: "https://antlerlabs.dev/",
+    badges: ["TypeScript", "Next.js", "AI", "Developer Tools"],
+    projectType: "work",
+    featured: true,
+    updatedAt: "2025-04",
+    card: {
+      tagline: "A product engineering studio",
+      year: "2025",
+      role: "Engineer",
+      stack: "Next.js, TypeScript",
+      plate: ["#ebe8e0", "#1b1d1c"],
+      clip: { file: "antlerlabs", webm: true },
+    },
+  },
+  {
     slug: "vibeinprod",
     title: "VibeInProd",
     summary:
@@ -230,6 +264,40 @@ export const projects: ProjectData[] = [
       stack: "Next.js, TypeScript, AI",
       plate: ["#efe6dc", "#231d17"],
       clip: { file: "chaptrly", webm: true },
+    },
+  },
+  {
+    slug: "channlize",
+    title: "Channlize",
+    summary:
+      "Slack-native customer support: website chat and contact forms answered in Slack threads.",
+    description:
+      "Channlize routes website chat and contact-form conversations into Slack threads that your team answers in place. It ships as a React SDK with a free plan and takes about five minutes to set up.",
+    highlights: [
+      "Website chat and contact forms routed into Slack threads",
+      "Reply from Slack and the customer sees it in the widget",
+      "React SDK, free plan, about five minutes to set up",
+    ],
+    problem:
+      "Support teams already live in Slack, and a separate helpdesk is one more tool to learn and check.",
+    role: "I engineered Channlize and its React SDK.",
+    outcome:
+      "Live at channlize.com: drop a React component into a site and the team answers customers from the Slack channels they already use.",
+    imageSrc: "/images/projects/channlize.png",
+    imageAlt:
+      "Channlize — Slack-native customer support for your website",
+    link: "https://channlize.com/",
+    badges: ["TypeScript", "Next.js", "React", "Slack"],
+    projectType: "work",
+    featured: true,
+    updatedAt: "2025-04",
+    card: {
+      tagline: "Customer support, in your Slack channel",
+      year: "2025",
+      role: "Engineer",
+      stack: "React, TypeScript, Slack",
+      plate: ["#e9eef7", "#e9eef7"],
+      clip: { file: "channlize", webm: true },
     },
   },
   {
@@ -616,7 +684,7 @@ export function isProjectIndexable(project: ProjectData): boolean {
  * @returns the matching project, or `undefined` if none exists.
  */
 /** The projects in the home "Selected work" grid, in display order. Each one has a `card`. */
-export const selectedWorkSlugs = ["opendrift", "vibeinprod", "circus-connect", "chaptrly", "mymultisig", "fileonchain", "payxor", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "eternal-mint", "plantswap-finance", "collage-of-myself"] as const;
+export const selectedWorkSlugs = ["opendrift", "antler-labs", "vibeinprod", "circus-connect", "chaptrly", "channlize", "mymultisig", "fileonchain", "payxor", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "eternal-mint", "plantswap-finance", "collage-of-myself"] as const;
 
 export function getSelectedWork(): ProjectData[] {
   return selectedWorkSlugs.map((slug) => {
