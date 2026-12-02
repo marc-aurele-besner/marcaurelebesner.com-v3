@@ -150,11 +150,19 @@ export default function PointField({ stageId }: { stageId: string }) {
     const progress = () => {
       const r = stage.getBoundingClientRect();
       const total = stage.offsetHeight - window.innerHeight + headerH;
-      return total > 0 ? Math.min(1, Math.max(0, (headerH - r.top) / total)) : 1;
+      // finish settling at 70% of the pin so its last stretch isn't dead scroll
+      return total > 0 ? Math.min(1, Math.max(0, (headerH - r.top) / (total * 0.7))) : 1;
     };
+    let last = performance.now();
     const loop = () => {
+      const now = performance.now();
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
       const target = reduce ? 1 : progress();
-      p += (target - p) * 0.12;
+      // frame-rate independent easing, snapping once close so it never feels like it lags
+      p += (target - p) * (1 - Math.exp(-dt * 14));
+      if (Math.abs(target - p) < 0.0005) p = target;
+      stage.style.setProperty("--hp", p.toFixed(4));
       draw();
       raf = requestAnimationFrame(loop);
     };
