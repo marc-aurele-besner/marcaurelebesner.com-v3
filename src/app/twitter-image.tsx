@@ -1,32 +1,12 @@
-import { ImageResponse } from "next/og";
-import { ogImageSize, siteConfig } from "@/config/site";
+import { ogImageSize } from "@/config/site";
+import { ogImageAlt, renderOgCard } from "@/utils/og-card";
 
 export const size = ogImageSize;
+
+export const alt = ogImageAlt;
 
 export const contentType = "image/png";
 
 export default async function TwitterImage() {
-  const title = `${siteConfig.name} — ${siteConfig.role}`;
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          height: "100%",
-          width: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #0a192f 0%, #09203f 100%)",
-          color: "#e6ecff",
-          fontSize: 72,
-          fontWeight: 800,
-          letterSpacing: -1.5,
-        }}
-      >
-        {title}
-      </div>
-    ),
-    size
-  );
+  return renderOgCard();
 }
