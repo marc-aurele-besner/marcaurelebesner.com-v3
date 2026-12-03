@@ -2372,9 +2372,9 @@ check-error@^2.1.1:
   integrity sha512-PAJdDJusoxnwm1VwW07VWwUN1sl7smmC3OKggvndJFadxxDRyFJBX/ggnu/KE4kQAB7a3Dp8f/YXC1FlUprWmA==
 
 chromatic@^18.12.1:
-  version "18.15.6"
-  resolved "https://registry.yarnpkg.com/chromatic/-/chromatic-18.15.6.tgz#61602275148b761aa5bd8ae328df3163a054c0a1"
-  integrity sha512-NK4AmtaT9G/LTtE3AKOZkYKQ2et655SruNStz+ZwMTbEhXm9D80G82Q5kbVFH+K9hicpYgkX0YK+ebjos40jhw==
+  version "18.15.5"
+  resolved "https://registry.yarnpkg.com/chromatic/-/chromatic-18.15.5.tgz#2de3774eb2e558f6921b6b9347c015d86d85220d"
+  integrity sha512-8BypdLI3svW1nVwtp8Q3JSZiZniwzJ45ste4UWdFdjCfnsFwSdPv7yn+zRSMiZyvuZzRlc3uhknilaO7ZqvmtQ==
   dependencies:
     semver "^7.3.5"
 
