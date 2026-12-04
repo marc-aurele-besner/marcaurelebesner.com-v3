@@ -4527,9 +4527,9 @@ stop-iteration-iterator@^1.1.0:
     internal-slot "^1.1.0"
 
 storybook@^11.0.0:
-  version "11.0.1"
-  resolved "https://registry.yarnpkg.com/storybook/-/storybook-11.0.1.tgz#d393409210ce369bb676b8407a4c9574c7e6dd26"
-  integrity sha512-QA5xKmWtVV3rEuz3DevLvSiluinVfEvOKhJZCXSg9D5/A/dkaegb2yPtS224mTKGafb7UfLUKp+iOvC2y9S6dg==
+  version "11.0.2"
+  resolved "https://registry.yarnpkg.com/storybook/-/storybook-11.0.2.tgz#657abb083d5679a71f6db77c027a0ef6b5a284c7"
+  integrity sha512-ds97oE8blz9HyWBpSxHe8e3jMMXKCbcOcYyypQ+pPno/jd1+iBaqIk7J9nc/NLtqPNO1XGvgFntBMIh5OJjcCQ==
   dependencies:
     "@storybook/global" "^5.0.0"
     "@storybook/icons" "^2.0.2"
