@@ -2,12 +2,20 @@
 
 import type { ProjectData } from "@/config/projects";
 import { useTheme } from "next-themes";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type Theme = "light" | "dark";
 
 export const clipPoster = (file: string, theme: Theme) => `/videos/${file}-${theme}-poster.jpg`;
+
+/**
+ * A `<video poster>` is fetched as-is, so route it through the Next image optimizer
+ * (AVIF/WebP, resized) instead of shipping the full JPEG for every clip.
+ */
+function optimizedPoster(file: string, theme: Theme): string {
+  return getImageProps({ src: clipPoster(file, theme), alt: "", width: 900, height: 535, sizes: "(max-width: 900px) 100vw, 60vw" }).props.src;
+}
 
 /** The image to show for a project in a given theme: the clip poster when there is a clip, else the still. */
 export function projectStill(project: ProjectData, theme: Theme): string {
@@ -81,7 +89,7 @@ export default function ProjectMedia({
       loop
       playsInline
       preload="none"
-      poster={clipPoster(clip.file, theme)}
+      poster={optimizedPoster(clip.file, theme)}
       width={900}
       height={535}
       aria-label={alt}
