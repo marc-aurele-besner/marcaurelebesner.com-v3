@@ -2,7 +2,6 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import EasterEggs from "../components/EasterEggs";
@@ -120,7 +119,6 @@ export default function RootLayout({
       {siteConfig.googleAnalyticsId && (
         <GoogleAnalytics gaId={siteConfig.googleAnalyticsId} />
       )}
-      <SpeedInsights />
     </html>
   );
 }
