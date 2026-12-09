@@ -21,6 +21,16 @@ const projectShots: Record<string, string[]> = {
     "Comparing creativity across GPT, Claude, Gemini and Mistral",
     "Closing call to action: stop asking for the most likely",
   ],
+  repovitals: [
+    "RepoVitals home page: vital signs for every repo",
+    "A sample checkup report in the terminal-style hero",
+    "Three layers shipped in order, starting with the checkup",
+  ],
+  bedtimewhitepaper: [
+    "Bedtime Whitepaper home page with tonight's story player",
+    "The library of twelve whitepapers retold as stories",
+    "The books: one picture book per project",
+  ],
   "circus-connect": [
     "CircusConnect home page: the open handbook of circus arts",
     "Trending tricks and discipline filters",
@@ -97,14 +107,21 @@ const projectShots: Record<string, string[]> = {
   ],
 };
 
+/** Projects whose screenshots were captured in both themes: <slug>-<light|dark>-<n>.webp. */
+const themedSlugs = new Set(["repovitals", "bedtimewhitepaper"]);
+
 export interface ProjectShot {
   src: string;
+  /** Dark-theme twin of `src`, when the project has one. */
+  darkSrc?: string;
   alt: string;
 }
 
 export function getProjectShots(slug: string): ProjectShot[] {
+  const themed = themedSlugs.has(slug);
   return (projectShots[slug] ?? []).map((alt, i) => ({
-    src: `/images/projects/shots/${slug}-${i + 1}.webp`,
+    src: `/images/projects/shots/${slug}${themed ? "-light" : ""}-${i + 1}.webp`,
+    ...(themed && { darkSrc: `/images/projects/shots/${slug}-dark-${i + 1}.webp` }),
     alt,
   }));
 }

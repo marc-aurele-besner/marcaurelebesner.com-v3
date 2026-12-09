@@ -162,6 +162,67 @@ export const projects: ProjectData[] = [
     },
   },
   {
+    slug: "repovitals",
+    title: "RepoVitals",
+    summary:
+      "Scores how well a repository is set up for AI coding agents.",
+    description:
+      "RepoVitals scans a GitHub repository and scores how well it is set up for AI coding agents: five categories, a score, and what to add, fix and delete. Static checks of public repos are free.",
+    highlights: [
+      "Five scored categories per repository",
+      "Sample reports for well-known open-source repos",
+      "Swap github.com for repovitals.dev in any repo URL",
+      "Static checks of public repos are free",
+    ],
+    imageSrc: "/images/projects/repovitals.webp",
+    imageAlt:
+      "RepoVitals home page: vital signs for every repo, with a repository scan form",
+    link: "https://repovitals.dev",
+    repoLink: "https://github.com/marc-aurele-besner/repovitals.dev",
+    badges: ["AI", "Developer Tools", "TypeScript", "Agents"],
+    projectType: "personal",
+    featured: false,
+    updatedAt: "2026-12",
+    card: {
+      tagline: "Vital signs for every repo, scored for coding agents",
+      year: "2026",
+      role: "Designer, engineer",
+      stack: "TypeScript, Next.js, AI",
+      plate: ["#e4eee4", "#0e1a12"],
+      clip: { file: "repovitals", webm: true },
+    },
+  },
+  {
+    slug: "bedtimewhitepaper",
+    title: "Bedtime Whitepaper",
+    summary:
+      "Crypto whitepapers retold as bedtime stories. Satire for adults.",
+    description:
+      "Bedtime Whitepaper retells crypto whitepapers as bedtime stories, with a read-along player, a library of twelve stories and a picture book per project. Satire for adults, nothing to buy.",
+    highlights: [
+      "Read-along story player",
+      "Library of twelve whitepapers with the real summary under each story",
+      "One picture book per project",
+      "Quote cards from any line",
+    ],
+    imageSrc: "/images/projects/bedtimewhitepaper.webp",
+    imageAlt:
+      "Bedtime Whitepaper home page with tonight's story player and a night-sky illustration",
+    link: "https://bedtimewhitepaper.com",
+    badges: ["Storytelling", "Web3", "TypeScript", "Satire"],
+    projectType: "personal",
+    featured: false,
+    updatedAt: "2026-12",
+    card: {
+      tagline: "Crypto whitepapers, read slowly at bedtime",
+      year: "2026",
+      role: "Designer, engineer",
+      stack: "TypeScript, Next.js",
+      plate: ["#f3ecdc", "#0f1730"],
+      clip: { file: "bedtimewhitepaper", webm: true },
+    },
+  },
+  {
     slug: "circus-connect",
     title: "CircusConnect",
     summary:
@@ -684,7 +745,7 @@ export function isProjectIndexable(project: ProjectData): boolean {
  * @returns the matching project, or `undefined` if none exists.
  */
 /** The projects in the home "Selected work" grid, in display order. Each one has a `card`. */
-export const selectedWorkSlugs = ["opendrift", "antler-labs", "vibeinprod", "circus-connect", "chaptrly", "channlize", "mymultisig", "fileonchain", "payxor", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "eternal-mint", "plantswap-finance", "collage-of-myself"] as const;
+export const selectedWorkSlugs = ["opendrift", "repovitals", "bedtimewhitepaper", "antler-labs", "vibeinprod", "circus-connect", "chaptrly", "channlize", "mymultisig", "fileonchain", "payxor", "skillable", "astral-block-explorer", "autonomys-auto-sdk", "ai3-info", "eternal-mint", "plantswap-finance", "collage-of-myself"] as const;
 
 export function getSelectedWork(): ProjectData[] {
   return selectedWorkSlugs.map((slug) => {
