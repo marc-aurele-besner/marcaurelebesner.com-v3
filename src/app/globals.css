@@ -1547,3 +1547,63 @@ html.party-mode body {
 .dark .theme-dark-only {
   display: block !important;
 }
+.csites {
+  padding-bottom: clamp(32px, 5vw, 72px);
+}
+.csites h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 20px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.csite {
+  margin-bottom: 40px;
+}
+.csite h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.csite p {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  color: var(--muted);
+}
+.csite-clip video,
+.csite-clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.csite-shots {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.csite-shots.theme-light-only {
+  display: grid;
+}
+.dark .csite-shots.theme-light-only {
+  display: none !important;
+}
+.dark .csite-shots.theme-dark-only {
+  display: grid !important;
+}
+.csite-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (max-width: 700px) {
+  .csite-shots {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,6 +11,8 @@ import { getProjectDetail } from "@/config/project-details";
 import ProjectDetails from "@/components/ProjectDetails";
 import ProjectGallery from "@/components/ProjectGallery";
 import { getProjectShots } from "@/config/project-shots";
+import ProjectSites from "@/components/ProjectSites";
+import { getProjectSites } from "@/config/project-sites";
 import { siteConfig } from "@/config/site";
 import { BackToWork, CaseStudyPlate, NextCaseLink } from "@/components/CaseStudyPlate";
 import { formatProjectType } from "@/utils/project-type";
@@ -178,6 +180,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         ))}
       </div>
       <ProjectDetails detail={getProjectDetail(slug)} />
+      <ProjectSites sites={getProjectSites(slug)} />
       <ProjectGallery shots={getProjectShots(slug)} name={name} />
       {next && (
         <NextCaseLink slug={next.slug} className="case-next">
