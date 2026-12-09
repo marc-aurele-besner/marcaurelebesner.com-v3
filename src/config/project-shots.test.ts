@@ -12,6 +12,7 @@ describe("project shots", () => {
         total++;
         expect(shot.alt.length, shot.src).toBeGreaterThan(10);
         expect(existsSync(join(process.cwd(), "public", shot.src)), shot.src).toBe(true);
+        if (shot.darkSrc) expect(existsSync(join(process.cwd(), "public", shot.darkSrc)), shot.darkSrc).toBe(true);
       }
     }
     expect(total).toBeGreaterThan(0);
