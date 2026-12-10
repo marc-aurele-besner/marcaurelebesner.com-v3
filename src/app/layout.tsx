@@ -1,27 +1,37 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
-import Backdrop from "../components/Backdrop";
-import ThemeProvider from "../components/ThemeProvider";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
-import dynamic from "next/dynamic";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import EasterEggs from "../components/EasterEggs";
+import MotionConfigProvider from "../components/MotionConfigProvider";
+import ThemeProvider from "../components/ThemeProvider";
+import "./globals.css";
 
-const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"));
-const Spotlight = dynamic(() => import("../components/Spotlight"));
-const Header = dynamic(() => import("../components/Header"));
-const Menu = dynamic(() => import("../components/Menu"));
-const EasterEggs = dynamic(() => import("../components/EasterEggs"));
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
+// Current Geist from Google Fonts, self-hosted by next/font at build time (no request to Google at runtime).
+const geistSans = Geist({
+  subsets: ["latin"],
   variable: "--font-geist-sans",
-  weight: "100 900",
+  // "optional" never swaps after first paint, so a late font on a slow network cannot shift the hero.
+  display: "optional",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
   variable: "--font-geist-mono",
-  weight: "100 900",
+  display: "optional",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -31,12 +41,35 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
-  alternates: { canonical: "/" },
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
+  applicationName: siteConfig.name,
+  referrer: "origin-when-cross-origin",
+  formatDetection: { telephone: false },
+  manifest: "/manifest.webmanifest",
   robots: { index: true, follow: true },
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  // Google Search Console and Bing Webmaster Tools verification.
+  // Set NEXT_PUBLIC_GSC_VERIFICATION and NEXT_PUBLIC_BING_VERIFICATION
+  // in the environment to publish the corresponding <meta> tags.
+  verification: {
+    ...(siteConfig.googleSiteVerification
+      ? { google: siteConfig.googleSiteVerification }
+      : {}),
+    ...(siteConfig.bingSiteVerification
+      ? { other: { "msvalidate.01": siteConfig.bingSiteVerification } }
+      : {}),
+  },
+  other: {
+    preconnect: ["https://vitals.vercel-insights.com", "https://vercel.live"],
   },
   openGraph: {
     url: "/",
@@ -53,7 +86,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: ["/twitter-image"],
   },
-  themeColor: "#0a192f",
 };
 
 export default function RootLayout({
@@ -63,32 +95,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-slate-800 dark:bg-darkBlue dark:text-grayTone relative overflow-x-hidden`}
-      >
+      <head>
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+      </head>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>
-          <EasterEggs />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--accent)] text-darkBlue px-3 py-2 rounded"
-          >
-            Skip to main content
-          </a>
-          <ScrollProgress />
-          {/* Background effects */}
-          <Backdrop />
-          <Spotlight />
-          <Header />
-          <div className="flex min-h-screen md:flex-row flex-col">
-            <aside className="md:w-72 bg-white/70 dark:bg-darkBlue/70 backdrop-blur border-r border-slate-200 dark:border-white/5 p-8 fixed h-full hidden md:block">
-              <Menu />
-            </aside>
-            <main id="main-content" className="flex-1 overflow-y-auto py-16 md:ml-72 px-4 sm:px-6 lg:px-8">
+          <MotionConfigProvider>
+            <EasterEggs />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--ink)] text-[var(--bg)] px-3 py-2 rounded"
+            >
+              Skip to main content
+            </a>
+            <SiteHeader />
+            <main id="main-content" className="band">
               {children}
             </main>
-          </div>
+            <SiteFooter />
+          </MotionConfigProvider>
         </ThemeProvider>
       </body>
+      {siteConfig.googleAnalyticsId && (
+        <GoogleAnalytics gaId={siteConfig.googleAnalyticsId} />
+      )}
     </html>
   );
 }

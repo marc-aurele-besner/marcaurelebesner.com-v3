@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring, useReducedMotion } from "framer-motion";
 
-export default function SecretScene(): JSX.Element {
+export default function SecretScene() {
   const prefersReducedMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement | null>(null);
 
@@ -17,8 +17,7 @@ export default function SecretScene(): JSX.Element {
   const smoothRotateY = useSpring(rotateY, { stiffness: 150, damping: 20, mass: 0.5 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    const rect = cardRef.current!.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
     pointerX.set(x);
@@ -89,9 +88,6 @@ export default function SecretScene(): JSX.Element {
 
   return (
     <div className="relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 secret-aurora" />
-      <div aria-hidden className="absolute inset-0 secret-grid" />
-
       <div className="relative mx-auto max-w-4xl px-4 pt-24 pb-20 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
@@ -149,7 +145,7 @@ export default function SecretScene(): JSX.Element {
           transition={{ delay: 0.35, duration: 0.5 }}
           className="mt-10 flex items-center justify-center gap-4"
         >
-          <Link href="/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--accent)] text-darkBlue font-semibold hover:opacity-90 transition-opacity">
+          <Link href="/" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-primary bg-[var(--accent-fill)] text-[var(--bg)] font-semibold">
             Take me back <span aria-hidden>↩</span>
           </Link>
           <button

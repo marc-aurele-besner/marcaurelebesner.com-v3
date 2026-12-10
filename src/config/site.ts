@@ -1,25 +1,115 @@
+import { type IconType } from "react-icons";
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaTwitter,
+} from "react-icons/fa";
+
+export const ogImageSize = {
+  width: 1200,
+  height: 630,
+};
+
+// Single source of truth for the section nav in the site header.
+export const navItems = [
+  { href: "#work", label: "Work", id: "work" },
+  { href: "#experience", label: "Experience", id: "experience" },
+  { href: "#contact", label: "Contact", id: "contact" },
+] as const;
+
+export type NavItem = typeof navItems[number];
+export type SectionId = NavItem["id"];
+export const DEFAULT_SECTIONS: readonly SectionId[] = navItems.map((item) => item.id);
+
 export const siteConfig = {
-  name: "Marc‑Aurele Besner",
-  role: "Web3 Full‑Stack Engineer",
+  name: "Marc-Aurèle Besner",
+  role: "Senior AI & Web3 Engineer",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://marcaurelebesner.com",
+  googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID,
+  googleSiteVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+  bingSiteVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION,
   twitterHandle: "@marcaureleb",
   description:
-    "Web3 full‑stack engineer building blockchain apps, smart contracts, and open‑source tools. Advises early‑stage teams on product, engineering, and smart contracts.",
+    "Senior AI & Web3 engineer building smart contracts, AI agents, infrastructure, and developer tools. Advises early‑stage teams on product, engineering, and architecture.",
   keywords: [
     "Web3",
-    "Full‑Stack",
-    "Blockchain",
+    "AI",
+    "AI Agents",
     "Smart Contracts",
     "Solidity",
+    "Blockchain",
+    "DevTooling",
+    "SDK",
     "TypeScript",
     "Next.js",
     "React",
     "Ethereum",
-    "Crypto",
+    "DeFi",
+    "Decentralized Infrastructure",
     "Advisory",
     "Advisor",
-    "Mentorship",
   ],
+  // Surfaces the canonical Person schema in one place. Consumers
+  // (homepage JSON-LD, Person mentions elsewhere) read from this object.
+  person: {
+    /** Path under /public of a real portrait; falls back to the social card until one is added. */
+    image: undefined as string | undefined,
+    /** Public contact email, if one should be published in the Person schema. */
+    email: undefined as string | undefined,
+    /** Schools or programs, for the Person `alumniOf` property. */
+    alumniOf: [] as string[],
+    knowsAbout: [
+      "Web3",
+      "Smart Contracts",
+      "Solidity",
+      "AI Agents",
+      "Decentralized Infrastructure",
+      "DevTooling",
+      "SDK Design",
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Ethereum",
+      "DeFi",
+      "IPLD",
+      "Polkadot.js",
+    ],
+    hasOccupation: [
+      {
+        role: "Senior AI & Web3 Engineer",
+        occupation: "Independent Engineer & Advisor",
+      },
+    ],
+  },
+  /** Montreal; drives the live clock in the header and the contact receipt. */
+  timeZone: "America/Toronto",
+  city: "Montreal",
+  hero: {
+    statementLead: "Building AI products that hold up in production,",
+    statementRest: "shaped by years of shipping Web3 systems where a bug costs real money.",
+    facts: [
+      { label: "Currently", value: "Principal Product Engineer, Antler Labs" },
+      { label: "Previously", value: "Autonomys, Oamo, Gluwa" },
+      { label: "Focus", value: "AI products, developer platforms" },
+      { label: "Based in", value: "Montreal, working remotely" },
+    ],
+  },
+  about: {
+    lead: "I take AI products from prototype to something a team can trust in production.",
+    leadMuted:
+      "Before AI, I spent five years on smart contracts, SDKs and indexers, which is where I learned to build systems other people can verify and build on.",
+    capabilities: [
+      { label: "AI", value: "LLM tools, agent evidence, MCP servers, AI code audits" },
+      { label: "Platforms", value: "SDKs, APIs, indexers, explorers, MetaMask Snaps" },
+      { label: "Web3", value: "Smart contracts, staking, DAOs, payments, on-chain storage" },
+    ],
+  },
+  contact: {
+    responseTime: "Replies within two business days",
+    cta: "Get in touch",
+    topics: ["An AI product", "An AI code audit", "Advisory", "Web3 work", "Something else"],
+  },
   links: {
     github: "https://github.com/marc-aurele-besner",
     linkedin: "https://www.linkedin.com/in/marc-aurele-besner/",
@@ -29,3 +119,43 @@ export const siteConfig = {
 };
 
 export type SiteConfig = typeof siteConfig;
+
+// Single source of truth for social platforms (consumed by Menu and Contact).
+export const socialLinks = [
+  {
+    platform: "github",
+    href: siteConfig.links.github,
+    label: "GitHub",
+    title: "GitHub",
+    icon: FaGithub,
+  },
+  {
+    platform: "linkedin",
+    href: siteConfig.links.linkedin,
+    label: "LinkedIn",
+    title: "LinkedIn",
+    icon: FaLinkedin,
+  },
+  {
+    platform: "twitter",
+    href: siteConfig.links.twitter,
+    label: "Twitter",
+    title: "Twitter/X",
+    icon: FaTwitter,
+  },
+  {
+    platform: "instagram",
+    href: siteConfig.links.instagram,
+    label: "Instagram",
+    title: "Instagram",
+    icon: FaInstagram,
+  },
+] as const satisfies ReadonlyArray<{
+  platform: string;
+  href: string;
+  label: string;
+  title: string;
+  icon: IconType;
+}>;
+
+export type SocialPlatform = (typeof socialLinks)[number]["platform"];

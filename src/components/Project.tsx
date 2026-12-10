@@ -1,67 +1,92 @@
-import { ProjectData } from "@/constants/projects";
+"use client";
+
+import { ProjectData } from "@/config/projects";
+import { DEFAULT_BLUR_DATA_URL } from "@/utils/blur";
+import { formatProjectType } from "@/utils/project-type";
+import { trackProjectDetails, trackProjectLink } from "@/utils/analytics";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { FC } from "react";
 import Badge from "./Badge";
-import { motion } from "framer-motion";
 import GlassCard from "./GlassCard";
 
 export const Project: FC<ProjectData> = ({
+  slug,
   title,
-  description,
+  summary,
   imageSrc,
   imageAlt,
   link,
   repoLink,
   badges,
   projectType,
-}) => (
+}) => {
+  const reduceMotion = useReducedMotion();
+  return (
   <motion.article
-    className="group mt-6"
-    initial={{ opacity: 0, y: 12 }}
+    className="group"
+    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.4, ease: "easeOut" }}
   >
-    <GlassCard className="flex flex-col md:flex-row items-center p-6">
+    <GlassCard className="flex flex-col lg:flex-row items-start p-6 lg:p-8 hover:scale-[1.01] transition-transform duration-300">
       {/* Shine overlay */}
-      <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
         <div className="absolute inset-0 rounded-xl bg-[linear-gradient(120deg,transparent_0%,rgba(0,0,0,0.04)_30%,transparent_60%)] dark:bg-[linear-gradient(120deg,transparent_0%,rgba(255,255,255,0.06)_30%,transparent_60%)]" />
       </div>
 
-      <a href={link} target="_blank" rel="noopener noreferrer" className="w-full md:w-1/3">
-        <div className="flex flex-col items-center">
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            className="w-full max-w-xs sm:max-w-sm md:max-w-full rounded-lg mb-2 md:mb-0 md:mr-6 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-            width={300}
-            height={300}
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
+      <Link
+        href={`/projects/${slug}`}
+        onClick={() => trackProjectDetails(title, slug)}
+        className="w-full lg:w-2/5 flex-shrink-0 mb-6 lg:mb-0 lg:mr-8"
+      >
+        <div className="flex flex-col items-start">
+          <div className="relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800/50">
+            <Image
+              src={imageSrc}
+              alt={imageAlt}
+              placeholder="blur"
+              blurDataURL={DEFAULT_BLUR_DATA_URL}
+              className="w-full rounded-lg transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              width={400}
+              height={300}
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </div>
           <span
-            className={`inline-block px-3 py-1 text-xs sm:text-sm font-semibold rounded-full border mt-2 transition-colors duration-300 ${
-              projectType === "personal"
-                ? "border-[var(--accent-weak)] text-[var(--accent)] bg-transparent hover:bg-[var(--accent-bg-weak)]"
-                : "border-[var(--accent-weak)] text-[var(--accent)] bg-transparent hover:bg-[var(--accent-bg-weak)]"
-            }`}
-            aria-label={`Project type: ${projectType === "personal" ? "Personal Project" : "Work Project"}`}
+            className="inline-block px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-full border mt-3 transition-all duration-300 border-[var(--accent-weak)] text-[var(--accent)] bg-transparent hover:bg-[var(--accent-bg-weak)] hover:border-[var(--accent)]"
+            aria-label={`Project type: ${formatProjectType(projectType)}`}
           >
-            {projectType === "personal" ? "Personal Project" : "Work Project"}
+            {formatProjectType(projectType)}
           </span>
         </div>
-      </a>
-      <div className="flex-1 md:ml-4 mt-4 md:mt-0 w-full">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white/95">{title}</h3>
-          <div className="flex items-center gap-4">
+      </Link>
+      <div className="flex-1 w-full">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
+          <Link
+            href={`/projects/${slug}`}
+            onClick={() => trackProjectDetails(title, slug)}
+          >
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white/95 group-hover:text-[var(--accent)] transition-colors duration-300">
+              {title}
+            </h3>
+          </Link>
+          <div className="flex items-center gap-4 flex-shrink-0">
             {repoLink && (
               <a
                 href={repoLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:brightness-110 transition-colors duration-200 flex items-center gap-1"
+                onClick={() => trackProjectLink(title, "repository", repoLink)}
+                className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium text-sm sm:text-base"
               >
-                Repository <span className="text-sm">↗</span>
+                Repository{" "}
+                <span className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             )}
             {link && (
@@ -69,20 +94,42 @@ export const Project: FC<ProjectData> = ({
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:brightness-110 transition-colors duration-200 flex items-center gap-1"
+                onClick={() => trackProjectLink(title, "website", link)}
+                className="text-[var(--accent)] link-sweep py-1 flex items-center gap-1.5 font-medium text-sm sm:text-base"
               >
-                Website <span className="text-sm">↗</span>
+                Website{" "}
+                <span className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             )}
           </div>
         </div>
-        <p className="text-sm sm:text-lg mt-2 text-slate-700 dark:text-gray-200/90">{description}</p>
-        <div className="flex flex-wrap gap-2 mt-3">
-          {badges.map((badge) => (
+        <p className="text-base sm:text-lg mt-3 text-slate-700 dark:text-gray-200/90 leading-relaxed">
+          {summary}
+        </p>
+        <div className="flex flex-wrap gap-2 mt-4">
+          {badges.slice(0, 5).map((badge) => (
             <Badge key={badge} text={badge} />
           ))}
+          {badges.length > 5 && (
+            <span className="text-sm text-slate-500 dark:text-grayTone self-center">
+              +{badges.length - 5} more
+            </span>
+          )}
         </div>
+        <Link
+          href={`/projects/${slug}`}
+          onClick={() => trackProjectDetails(title, slug)}
+          className="inline-flex items-center gap-1.5 mt-4 text-[var(--accent)] link-sweep py-1 font-medium text-sm"
+        >
+          View details{" "}
+          <span className="btn-arrow text-sm">
+            &rarr;
+          </span>
+        </Link>
       </div>
     </GlassCard>
   </motion.article>
-);
+  );
+};

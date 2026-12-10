@@ -1,4 +1,4 @@
-# Marc‑Aurele Besner — Portfolio (v3)
+# Marc-Aurèle Besner — Portfolio (v3)
 
 A fast, accessible personal site built with Next.js 15, React 19 RC, Tailwind CSS, and Framer Motion. It showcases About, Experience, Projects, and Contact sections with dark mode, animated sections, strong SEO, and a strict Content Security Policy.
 
@@ -10,6 +10,7 @@ Live: https://marcaurelebesner.com
 - Tailwind CSS
 - Framer Motion
 - next-themes (dark mode)
+- Resend (email API for contact form)
 
 ## Quick Start
 Prerequisites: Node.js 18.18+ (or 20+ recommended) and your preferred package manager.
@@ -35,8 +36,12 @@ yarn start
 Open http://localhost:3000 to view the site.
 
 ## Configuration
-- Environment variables
+- Environment variables (copy `.env.example` to `.env.local` and fill in the values)
   - `NEXT_PUBLIC_SITE_URL` (optional): Public site URL used for metadata. Defaults to `https://marcaurelebesner.com`.
+  - `NEXT_PUBLIC_GA_ID` (optional): Google Analytics 4 measurement ID (e.g., `G-XXXXXXXXXX`). If not provided, Google Analytics will not be loaded.
+  - `RESEND_API_KEY` (required): Resend API key for contact form emails. Get yours at [resend.com](https://resend.com).
+  - `RESEND_FROM_EMAIL` (recommended): Email address to send from, on a domain verified in Resend. Defaults to `onboarding@resend.dev`, which Resend only allows to send to your own Resend account email, so set this in production.
+  - `RESEND_TO_EMAIL` (optional): Email address to receive contact form submissions. Defaults to `contact@marcaurelebesner.com`.
 - Content & SEO
   - Edit `src/config/site.ts` to update name, role, description, links, and SEO keywords.
   - Edit `src/constants/projects.ts` to change the projects list.
@@ -72,7 +77,11 @@ src/
 ## Deployment
 - Recommended: Vercel
   1) Create a new project in Vercel and import this repo
-  2) (Optional) Add `NEXT_PUBLIC_SITE_URL`
+  2) Add environment variables:
+     - `RESEND_API_KEY` (required for contact form)
+     - `RESEND_FROM_EMAIL` (recommended, must be a verified domain in Resend)
+     - `RESEND_TO_EMAIL` (optional)
+     - `NEXT_PUBLIC_SITE_URL` (optional)
   3) Deploy. Vercel will run `next build` automatically.
 
 Self‑hosting: `yarn build && yarn start` (ensure Node 18.18+).
@@ -84,7 +93,7 @@ Self‑hosting: `yarn build && yarn start` (ensure Node 18.18+).
 - Smooth scrolling and dark mode support
 
 ## License
-MIT © 2024 Marc‑Aurele Besner
+MIT © 2024 Marc-Aurèle Besner
 
 ## Storybook
 
