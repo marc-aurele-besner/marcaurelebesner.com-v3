@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import SecretScene from "@/components/SecretScene";
+import NextDynamic from "next/dynamic";
 
 export const dynamic = "force-static";
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: { canonical: "/secret" },
 };
+
+// Code-split the heavy animated scene into its own chunk.
+const SecretScene = NextDynamic(() => import("@/components/SecretScene"));
 
 export default function SecretPage() {
   return (

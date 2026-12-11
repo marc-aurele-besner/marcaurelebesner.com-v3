@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   experimental: {
+    optimizePackageImports: ["framer-motion", "react-icons"],
     // typescript-eslint 8.68.0 only supports the TypeScript <=6.1.0 API, and
     // we alias `typescript` to @typescript/typescript6 so it can keep working
     // until TS 7 support lands. Next.js 16 defaults `useTypeScriptCli` to true,

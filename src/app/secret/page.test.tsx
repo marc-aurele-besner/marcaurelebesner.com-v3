@@ -12,10 +12,11 @@ describe("SecretPage", () => {
     });
   });
 
-  it("should render correctly", () => {
+  it("should render correctly", async () => {
     render(<SecretPage />);
 
-    expect(screen.getByText("MockSecretScene")).toBeInTheDocument();
+    // SecretScene is loaded through next/dynamic, so it appears asynchronously.
+    expect(await screen.findByText("MockSecretScene")).toBeInTheDocument();
     expect(
       screen.getByText("This page is off the main path. Thanks for finding it.")
     ).toBeInTheDocument();
