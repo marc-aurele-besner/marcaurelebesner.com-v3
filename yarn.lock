@@ -3491,9 +3491,9 @@ js-yaml@^4.3.2:
     argparse "^2.0.1"
 
 jsdom@^31.0.0:
-  version "31.1.0"
-  resolved "https://registry.yarnpkg.com/jsdom/-/jsdom-31.1.0.tgz#362eb927dad46352f4a6abc978f2f25b9f866023"
-  integrity sha512-as/5l6LvvkNodvftPSSdEC3S5kcM5SUi6YV9fl7DnXaAEninZ/qtTfqRu8t7y/KAafQSzdqoCf0YjucP7UHEvA==
+  version "31.2.0"
+  resolved "https://registry.yarnpkg.com/jsdom/-/jsdom-31.2.0.tgz#d02a884fa86477a8592a21a834124f075283b6c8"
+  integrity sha512-caXr7Roz//+6iDEMOs+qZr0Fs9CPMx2AErFoDQmmGA14mM4iefbbcikeY5odc8OtlqLaObaB/5P1nlgNzkh9RA==
   dependencies:
     "@exodus/bytes" "^1.16.0"
     bcp-47 "^3.0.1"
@@ -4685,17 +4685,17 @@ tinyrainbow@^3.2.0:
   resolved "https://registry.yarnpkg.com/tinyrainbow/-/tinyrainbow-3.2.0.tgz#f62df4fda24415b353c08b9c38934b4b13877655"
   integrity sha512-LgO3D9yZJjApUiuUfl9iFAwrtaX4+lok3wJIqttGoKCHlWUqHqbQpnxCf82L8FjgKsh4iGo78hqJwgL8F6To2A==
 
-tldts-core@^7.6.6:
-  version "7.6.6"
-  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz#90bcf0168fe33db45403c580a19ea779b61f5a71"
-  integrity sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==
+tldts-core@^7.6.7:
+  version "7.6.7"
+  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.7.tgz#c7dd64dba2e29013364d6298a52e9e2e1173fb38"
+  integrity sha512-XKwBJNIoQbr1fSjG8c5XMlmRX4MEuSRSqKfwf/F7sfhRVAWR/azbpUdPJCnKo2c3T9bemDgCKPqAAH30Lr9k2A==
 
 tldts@^7.0.5:
-  version "7.6.6"
-  resolved "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz#3c5b891de6950380f7fb0a89f70300436c4cee7d"
-  integrity sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==
+  version "7.6.7"
+  resolved "https://registry.yarnpkg.com/tldts/-/tldts-7.6.7.tgz#37dea3119944c82b5571b44eff035f76ae11411f"
+  integrity sha512-NXpO45vQGNakb48p6aosE8msUBe6DxBZQd3bRObCe5EXCYwRRrQLWQ26/cwaQbvMHvh6dsZn/c2QEzeBjPDRhw==
   dependencies:
-    tldts-core "^7.6.6"
+    tldts-core "^7.6.7"
 
 to-regex-range@^5.0.1:
   version "5.0.1"
@@ -4710,9 +4710,9 @@ totalist@^3.0.0:
   integrity sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==
 
 tough-cookie@^6.1.0:
-  version "6.1.0"
-  resolved "https://registry.yarnpkg.com/tough-cookie/-/tough-cookie-6.1.0.tgz#eafa6e331d2b948cdd73d75ee1190cb5a8f0df0d"
-  integrity sha512-FTxc8u8Kl2tz0Lat1u8ksvcy8bwHRyEMawwTWybo51JqaC6O7SvfuhAKg+Ld6VqyIe2QRJBzY9HA7y2WyFRT2w==
+  version "6.1.1"
+  resolved "https://registry.yarnpkg.com/tough-cookie/-/tough-cookie-6.1.1.tgz#0a1274c37f7a46fcc5ababe3293ea767e12d80cd"
+  integrity sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==
   dependencies:
     tldts "^7.0.5"
 
