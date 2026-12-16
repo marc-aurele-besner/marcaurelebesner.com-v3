@@ -17,3 +17,7 @@ The portfolio already has self-referencing canonicals, a generated sitemap with 
 The baseline crawl used the 30 live sitemap URLs and parsed server HTML with no JavaScript. Only 17 sitemap URLs were reachable from the homepage. Production answered direct requests to missing graph nodes, including the four portfolio hubs. The contact page had no H1. The Board pages inherited the homepage share URL.
 
 Measurement available for this pass consists of served HTML, HTTP responses and source configuration. Traffic, indexed counts, search queries, verified crawler logs and field performance were unavailable.
+
+## Production-build checks
+
+Run `yarn build`, start the build with `yarn start --port 4317`, and run `node scripts/check-discoverability.mjs http://localhost:4317`. CI uses the same check. It compares the HTML link graph against the sitemap and tests titles, descriptions, canonical and share tags, headings, JSON-LD, robots and Markdown responses. Public project Markdown lives at `/projects/[slug]/markdown`. Its HTTP canonical points to the case study. Indexable portfolio routes belong in `intents.json` when added or intentionally retired.

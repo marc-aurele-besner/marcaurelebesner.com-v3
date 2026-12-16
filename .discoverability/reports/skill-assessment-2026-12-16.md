@@ -13,7 +13,7 @@ December 16, 2026. The evidence comes from the public HTML crawl, sitemap, confi
 | metadata-optimization | Implement | Contact lost its H1 and Board’s three share URLs point to home. |
 | structured-data | Implement | Project pages conflate portfolio articles with external software. Role and author references need consistent identifiers. |
 | core-web-vitals | Defer | No field data for a traffic-weighted audit. |
-| rendering-optimization | Covered | The public portfolio renders its headings, case-study text and navigation as HTML. |
+| rendering-optimization | Implemented | 17 of 25 indexable detail pages placed their content in hidden streaming fragments. The production build now delivers all detail H1s inside the main HTML. |
 | entity-pages | Covered | All 20 projects and 8 roles already have detail routes. |
 | faq-pages | Skip | Advisory and contact questions fit their existing pages. |
 | glossary-pages | Skip | Technical terms describe case studies, with insufficient independent definitions for a glossary. |
@@ -42,7 +42,7 @@ December 16, 2026. The evidence comes from the public HTML crawl, sitemap, confi
 | citation-optimization | Defer | Source links exist. Verify specific outcome claims with the author before adding citations. |
 | information-gain | Covered in part | Flow diagrams, screenshots and implementation details are already published. |
 | ai-crawler-access | Covered in part | Robots allows named search and retrieval agents. Verified production crawler logs were unavailable. |
-| machine-readable-content | Implement | The full export omits newer case-study fields and the HTML declares the site index as an alternate on every page. |
+| machine-readable-content | Implemented | 17 case studies now advertise page-specific Markdown. The full export includes the newer case-study fields. |
 | llms-txt | Implement through exports | Existing generated files provide a distribution channel for consistent profile and project facts. |
 | internal-linking | Implement through crawlability | Missing links to four task-relevant portfolio destinations. |
 | topic-clusters | Covered | Work and career are small, distinct hubs. |
