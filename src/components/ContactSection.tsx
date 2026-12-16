@@ -22,7 +22,13 @@ type Receipt = { hash: string; time: string; name: string };
  * breaks into points that fold into a block and snap onto a small chain, and a receipt
  * shows a SHA-256 of what was sent.
  */
-export default function ContactSection({ defaultOpen = false }: { defaultOpen?: boolean }) {
+export default function ContactSection({
+  defaultOpen = false,
+  heading: Heading = "h2",
+}: {
+  defaultOpen?: boolean;
+  heading?: "h1" | "h2";
+}) {
   const { contact } = siteConfig;
   const [open, setOpen] = useState(defaultOpen);
   const [values, setValues] = useState({ name: "", email: "", topic: contact.topics[0] as string, message: "" });
@@ -97,7 +103,7 @@ export default function ContactSection({ defaultOpen = false }: { defaultOpen?: 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="sechead">
-        <h2 id="contact-title">Contact</h2>
+        <Heading id="contact-title">Contact</Heading>
         <span>{contact.responseTime}</span>
       </div>
       <a

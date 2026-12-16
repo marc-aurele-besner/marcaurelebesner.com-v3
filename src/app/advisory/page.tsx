@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import {
   JsonLdScript,
   breadcrumbListJsonLd,
-  professionalServiceJsonLd,
+  advisoryServicesJsonLd,
 } from "@/utils/jsonld";
 import type { Metadata } from "next";
 
@@ -85,24 +85,10 @@ const faqs = [
 ];
 
 export default function AdvisoryPage() {
-  const serviceJsonLd = professionalServiceJsonLd(advisoryServices);
+  const serviceJsonLd = advisoryServicesJsonLd(advisoryServices);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "ProfessionalService",
-        name: `${siteConfig.name} — Web3 & AI Advisory`,
-        description:
-          "Smart contract architecture, SDK and DevTooling, product and engineering strategy, and team augmentation for early-stage Web3 and AI teams.",
-        url: `${siteConfig.url}/advisory`,
-        provider: {
-          "@type": "Person",
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
-        areaServed: "Worldwide",
-        serviceType: "Web3 Advisory",
-      },
       breadcrumbListJsonLd([
         { name: "Home", item: siteConfig.url },
         { name: "Advisory", item: `${siteConfig.url}/advisory` },

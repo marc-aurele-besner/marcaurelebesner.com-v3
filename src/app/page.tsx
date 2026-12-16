@@ -18,7 +18,10 @@ function yearRange(years: string[]): string {
 }
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": [{ url: "/llms-full.txt", title: "Portfolio in Markdown" }] },
+  },
 };
 
 export default function HomePage() {

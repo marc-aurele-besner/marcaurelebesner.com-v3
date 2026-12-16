@@ -1,12 +1,12 @@
 import BoardDocPage from "@/components/BoardDocPage";
-import type { Metadata } from "next";
 import Link from "next/link";
+import { boardMetadata } from "./metadata";
 
-export const metadata: Metadata = {
-  title: "Board",
-  description: "Board is a personal command center that runs on its owner's computer.",
-  alternates: { canonical: "/board" },
-};
+export const metadata = boardMetadata(
+  "Board",
+  "Board is a personal command center that runs on its owner's computer.",
+  "/board",
+);
 
 export default function BoardPage() {
   return (

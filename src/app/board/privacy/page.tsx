@@ -1,11 +1,11 @@
 import BoardDocPage from "@/components/BoardDocPage";
-import type { Metadata } from "next";
+import { boardMetadata } from "../metadata";
 
-export const metadata: Metadata = {
-  title: "Board privacy policy",
-  description: "What the Board app does with the Google data of its owner.",
-  alternates: { canonical: "/board/privacy" },
-};
+export const metadata = boardMetadata(
+  "Board privacy policy",
+  "What the Board app does with the Google data of its owner.",
+  "/board/privacy",
+);
 
 export default function BoardPrivacyPage() {
   return (

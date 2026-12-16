@@ -31,7 +31,7 @@ export const siteConfig = {
   bingSiteVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION,
   twitterHandle: "@marcaureleb",
   description:
-    "Senior AI & Web3 engineer building smart contracts, AI agents, infrastructure, and developer tools. Advises early‑stage teams on product, engineering, and architecture.",
+    "Marc-Aurèle Besner is a Montreal-based AI and Web3 engineer building AI products, developer tools, and smart contracts. View his work and advisory services.",
   keywords: [
     "Web3",
     "AI",

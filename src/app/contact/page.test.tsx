@@ -2,8 +2,7 @@ import { render, screen } from "@testing-library/react";
 import ContactPage, { metadata } from "./page";
 import { siteConfig } from "@/config/site";
 
-// Mock the Contact component
-vi.mock("@/components/ContactSection", () => ({ default: () => <div>MockContactComponent</div> }));
+vi.mock("@/app/actions/contact", () => ({ sendContactEmail: vi.fn() }));
 
 describe("ContactPage", () => {
   it("should have correct metadata", () => {
@@ -44,8 +43,9 @@ describe("ContactPage", () => {
     );
   });
 
-  it("should render the mocked Contact component", () => {
+  it("renders a page heading and opens the form", () => {
     render(<ContactPage />);
-    expect(screen.getByText("MockContactComponent")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Contact" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send message" })).toBeVisible();
   });
 });

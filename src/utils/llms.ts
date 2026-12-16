@@ -1,29 +1,17 @@
 import { advisoryServices } from "@/config/advisory";
 import { type ExperienceData, experiences } from "@/config/experience";
+import { getProjectDetail } from "@/config/project-details";
+import { getProjectShots } from "@/config/project-shots";
 import {
   type ProjectData,
+  displayName,
+  getProjectStory,
   isProjectIndexable,
   projects,
 } from "@/config/projects";
 import { siteConfig } from "@/config/site";
-
-/**
- * Builders for `/llms.txt` and `/llms-full.txt` (https://llmstxt.org).
- *
- * Both files are generated from the same config the pages and sitemap
- * read, so the summary AI assistants see never drifts from the site.
- * Only the short "About" copy is hand-written.
- */
-
-const ABOUT = `${siteConfig.name} is a ${siteConfig.role} based in Canada with 5+ years of experience shipping Web3 products, smart contracts, SDKs, block explorers, and AI agents. He advises early-stage teams on product, engineering, and smart-contract architecture.`;
-
-const SPECIALTIES = [
-  "Smart contracts (Solidity, EVM, security, gas optimization, upgrade patterns)",
-  "AI agents and AI-assisted developer tooling",
-  "Decentralized infrastructure (IPLD, Substrate, Polkadot.js, Ceramic, Lit Protocol)",
-  "SDK and developer-tooling design",
-  "TypeScript / Next.js / React application development",
-];
+import { formatLocation } from "@/utils/location";
+import { formatProjectType } from "@/utils/project-type";
 
 const PROFILES = [
   ["GitHub", siteConfig.links.github],
@@ -48,6 +36,7 @@ function currentRoles(): string {
 }
 
 function header(): string[] {
+  const roles = currentRoles();
   return [
     `# ${siteConfig.name}`,
     "",
@@ -55,12 +44,12 @@ function header(): string[] {
     "",
     "## About",
     "",
-    ABOUT,
-    ...(currentRoles() ? ["", currentRoles()] : []),
+    `${siteConfig.name} is a ${siteConfig.role} based in ${siteConfig.city}, Canada, working remotely.`,
+    ...(roles ? ["", roles] : []),
     "",
     "## Specialties",
     "",
-    ...SPECIALTIES.map((item) => `- ${item}`),
+    ...siteConfig.about.capabilities.map(({ label, value }) => `- ${label}: ${value}`),
   ];
 }
 
@@ -73,8 +62,8 @@ function footer(): string[] {
     "## Contact",
     "",
     `- Form: ${url("/contact")}`,
-    "- Response time: within 2 business days",
-    "- Engagement models: hourly, retainer, project-based",
+    `- ${siteConfig.contact.responseTime}`,
+    `- Engagements: see [Advisory](${url("/advisory")})`,
   ];
 }
 
@@ -107,7 +96,7 @@ export function buildLlmsTxt(): string {
     "",
     ...indexedProjects().map(
       (project) =>
-        `- [${project.title}](${url(`/projects/${project.slug}`)}): ${project.summary}`,
+        `- [${project.title}](${url(`/projects/${project.slug}`)}): ${project.summary} [Markdown](${url(`/projects/${project.slug}/markdown`)})`,
     ),
     "",
     ...footer(),
@@ -120,7 +109,7 @@ function experienceSection(exp: ExperienceData): string[] {
     `### ${exp.title} at ${exp.company}`,
     "",
     `- Dates: ${dateRange(exp)}`,
-    `- Location: ${exp.location} (${exp.type})`,
+    `- Location: ${formatLocation(exp.location, exp.type)}`,
     ...(exp.companyUrl ? [`- Company: ${exp.companyUrl}`] : []),
     `- Page: ${url(`/experience/${exp.slug}`)}`,
     ...(exp.positions && exp.positions.length > 1
@@ -139,29 +128,65 @@ function experienceSection(exp: ExperienceData): string[] {
   ];
 }
 
-function projectSection(project: ProjectData): string[] {
-  const caseStudy: Array<[string, string | undefined]> = [
-    ["Problem", project.problem],
-    ["Role", project.role],
-    ["Outcome", project.outcome],
-  ];
+function projectSection(project: ProjectData, heading: "#" | "###"): string[] {
+  const page = url(`/projects/${project.slug}`);
+  const detail = getProjectDetail(project.slug);
+  const shots = getProjectShots(project.slug);
+  const sectionHeading = `${heading}#`;
+  const tech = project.card?.stack ?? project.badges.slice(0, 3).join(", ");
+  const story = getProjectStory(project);
   return [
-    `### ${project.title}`,
+    `${heading} ${displayName(project)}`,
     "",
-    `- Page: ${url(`/projects/${project.slug}`)}`,
-    ...(project.link ? [`- Live: ${project.link}`] : []),
-    ...(project.repoLink ? [`- Source: ${project.repoLink}`] : []),
-    `- Type: ${project.projectType}`,
-    `- Stack: ${project.badges.join(", ")}`,
+    project.summary,
     "",
-    project.description,
-    ...caseStudy.flatMap(([label, text]) =>
-      text ? ["", `**${label}:** ${text}`] : [],
-    ),
-    ...(project.highlights?.length
+    `- Portfolio case study: ${page}`,
+    `- Last updated: ${project.updatedAt}`,
+    `- Year: ${project.card?.year ?? project.updatedAt.slice(0, 4)}`,
+    `- Role: ${project.card?.role ?? formatProjectType(project.projectType)}`,
+    `- Stack: ${tech}`,
+    ...(project.link ? [`- Project: ${project.link}`] : []),
+    ...(project.repoLink && project.repoLink !== project.link ? [`- Source: ${project.repoLink}`] : []),
+    ...(heading === "###" && !story.some(({ text }) => text === project.description)
+      ? ["", project.description]
+      : []),
+    ...story.flatMap(({ heading: name, text }) => [
+      "", `${sectionHeading} ${name}`, "", text,
+    ]),
+    ...(heading === "###" && project.highlights?.length
       ? ["", ...project.highlights.map((item) => `- ${item}`)]
       : []),
+    ...(detail?.stats?.length
+      ? ["", `${sectionHeading} Figures`, "", ...detail.stats.map(({ value, label }) => `- ${value} ${label}`)]
+      : []),
+    ...(detail?.flow?.length
+      ? ["", `${sectionHeading} ${detail.flowTitle ?? "How it works"}`, "",
+        ...detail.flow.map(({ title, text }, index) => `${index + 1}. ${title}${text ? `: ${text}` : ""}`)]
+      : []),
+    ...(detail?.features?.length
+      ? ["", `${sectionHeading} What's inside`, "", ...detail.features.map(({ title, text }) => `- ${title}: ${text}`)]
+      : []),
+    ...(detail?.design?.palette.length
+      ? ["", `${sectionHeading} Design tokens`, "",
+        ...detail.design.palette.map(({ name, hex, role }) => `- ${name}: \`${hex}\`${role ? ` (${role})` : ""}`),
+        ...(detail.design.fonts ?? []).map((font) => `- ${font}`),
+        ...(detail.design.notes ?? []).map((note) => `- ${note}`)]
+      : []),
+    ...(detail?.packages?.items.length
+      ? ["", `${sectionHeading} ${detail.packages.title ?? "npm packages"}`, "",
+        ...detail.packages.items.map(({ name, version, text, href }) =>
+          `- ${href ? `[${name}](${href})` : name}${version ? ` (${version})` : ""}: ${text}`,
+        )]
+      : []),
+    ...(detail?.status ? ["", detail.status] : []),
+    ...(shots.length
+      ? ["", `${sectionHeading} Screenshots`, "", ...shots.map(({ src, alt }) => `- [${alt}](${url(src)})`)]
+      : []),
   ];
+}
+
+export function buildProjectMarkdown(project: ProjectData): string {
+  return `${projectSection(project, "#").join("\n")}\n`;
 }
 
 /** Full profile: every role, project, and service as one Markdown file. */
@@ -175,7 +200,7 @@ export function buildLlmsFullTxt(): string {
     "## Projects",
     "",
     ...indexedProjects().flatMap((project) => [
-      ...projectSection(project),
+      ...projectSection(project, "###"),
       "",
     ]),
     "## Advisory services",
