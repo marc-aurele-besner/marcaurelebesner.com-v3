@@ -43,7 +43,7 @@ describe("HomePage", () => {
     expect(person).toBeDefined();
     expect(person.name).toBe(siteConfig.name);
     expect(person.jobTitle).toBe(siteConfig.role);
-    expect(person.image).toBe(`${siteConfig.url}/opengraph-image`);
+    expect(person.image).toBeUndefined();
     expect(person.knowsAbout).toEqual(
       expect.arrayContaining([
         "Web3",
@@ -60,8 +60,8 @@ describe("HomePage", () => {
       (n: { "@type": string }) => n["@type"] === "OrganizationRole",
     );
     expect(orgRoles.length).toBeGreaterThan(0);
-    expect(orgRoles[0].organization["@type"]).toBe("Organization");
-    expect(orgRoles[0].member.name).toBe(siteConfig.name);
+    expect(orgRoles[0]["@reverse"].member["@type"]).toBe("Organization");
+    expect(orgRoles[0].member["@id"]).toBe(person["@id"]);
   });
 
   it("should mark the homepage as a ProfilePage of the Person on a WebSite", () => {

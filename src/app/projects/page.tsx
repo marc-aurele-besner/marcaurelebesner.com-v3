@@ -1,23 +1,25 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import GlassCard from "@/components/GlassCard";
 import { Project } from "@/components/Project";
-import { projects } from "@/config/projects";
+import { isProjectIndexable, projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 import { DEFAULT_BLUR_DATA_URL } from "@/utils/blur";
 import {
   JsonLdScript,
   breadcrumbListJsonLd,
-  softwareApplicationJsonLd,
+  portfolioCollectionJsonLd,
 } from "@/utils/jsonld";
 import { formatProjectType } from "@/utils/project-type";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
+const description =
+  "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner. Solidity smart contracts, SDKs, block explorers, and AI agents.";
+
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner. Solidity smart contracts, SDKs, block explorers, and AI agents.",
+  description,
   keywords: [
     "Web3 Projects",
     "Smart Contract Projects",
@@ -47,31 +49,27 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "CollectionPage",
-        name: `${siteConfig.name} — Projects`,
-        description:
-          "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner.",
-        url: `${siteConfig.url}/projects`,
-        author: {
-          "@type": "Person",
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
-      },
+      portfolioCollectionJsonLd(
+        "/projects",
+        `${siteConfig.name} — Projects`,
+        description,
+        [...featured, ...rest].filter(isProjectIndexable).map((project) => ({
+          name: project.title,
+          path: `/projects/${project.slug}`,
+        })),
+      ),
       breadcrumbListJsonLd([
         { name: "Home", item: siteConfig.url },
         { name: "Projects", item: `${siteConfig.url}/projects` },
       ]),
-      ...projects.map((p) => softwareApplicationJsonLd(p, p.slug)),
     ],
   };
-
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
 
   return (
     <div className="wrap py-8">

@@ -17,7 +17,7 @@ import { formatProjectType } from "@/utils/project-type";
 import {
   JsonLdScript,
   breadcrumbListJsonLd,
-  softwareApplicationJsonLd,
+  caseStudyJsonLd,
 } from "@/utils/jsonld";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -117,11 +117,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   ].filter((section): section is { heading: string; text: string } => Boolean(section.text));
   if (caseStudySections.length === 0) caseStudySections.push({ heading: "Overview", text: project.description });
 
-  // JSON-LD structured data for software application
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      softwareApplicationJsonLd(project, slug),
+      caseStudyJsonLd(project),
       breadcrumbListJsonLd([
         { name: "Home", item: siteConfig.url },
         { name: "Projects", item: `${siteConfig.url}/projects` },
@@ -163,6 +162,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <dd>
               <a className="u" href={link} target="_blank" rel="noopener noreferrer">
                 {hostOf(link)} ↗
+              </a>
+            </dd>
+          </div>
+        )}
+        {project.repoLink && project.repoLink !== link && (
+          <div>
+            <dt>Source</dt>
+            <dd>
+              <a className="u" href={project.repoLink} target="_blank" rel="noopener noreferrer">
+                Source repository ↗
               </a>
             </dd>
           </div>

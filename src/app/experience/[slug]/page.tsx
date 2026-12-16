@@ -13,6 +13,7 @@ import {
   JsonLdScript,
   breadcrumbListJsonLd,
   organizationRoleJsonLd,
+  experiencePageJsonLd,
 } from "@/utils/jsonld";
 
 interface ExperiencePageProps {
@@ -88,6 +89,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      experiencePageJsonLd(experience),
       organizationRoleJsonLd(experience),
       breadcrumbListJsonLd([
         { name: "Home", item: siteConfig.url },

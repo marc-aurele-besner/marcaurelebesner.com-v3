@@ -57,7 +57,7 @@ describe("ExperiencePage", () => {
     }
   });
 
-  it("emits a JSON-LD CollectionPage + per-role OrganizationRole", () => {
+  it("lists the role pages in the collection graph", () => {
     render(<ExperiencePage />);
     const script = screen.getByTestId("json-ld") as HTMLScriptElement;
     const json = JSON.parse(script.innerHTML);
@@ -65,9 +65,8 @@ describe("ExperiencePage", () => {
       (n: { "@type": string }) => n["@type"] === "CollectionPage",
     );
     expect(collection.url).toBe(`${siteConfig.url}/experience`);
-    const roles = json["@graph"].filter(
-      (n: { "@type": string }) => n["@type"] === "OrganizationRole",
-    );
-    expect(roles.length).toBe(experiences.length);
+    expect(collection.mainEntity["@type"]).toBe("ItemList");
+    expect(collection.mainEntity.itemListElement.map((entry: { url: string }) => entry.url).sort())
+      .toEqual(experiences.map((exp) => `${siteConfig.url}/experience/${exp.slug}`).sort());
   });
 });
