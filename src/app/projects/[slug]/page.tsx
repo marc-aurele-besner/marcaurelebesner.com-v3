@@ -2,6 +2,7 @@ import {
   projects,
   displayName,
   getProjectBySlug,
+  getProjectStory,
   getAdjacentProjects,
   isProjectIndexable,
   selectedWorkSlugs,
@@ -61,6 +62,9 @@ export async function generateMetadata({
     ],
     alternates: {
       canonical: url,
+      ...(isProjectIndexable(project) && {
+        types: { "text/markdown": [{ url: `${url}/markdown`, title: `${title} case study` }] },
+      }),
     },
     ...(isProjectIndexable(project)
       ? {}
@@ -109,13 +113,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const subtitle = card?.tagline ?? project.summary.replace(/\.$/, "");
   const link = project.link ?? project.repoLink;
 
-  // Optional case-study fields; sections without content are skipped.
-  const caseStudySections = [
-    { heading: "The problem", text: project.problem },
-    { heading: "My role", text: project.role },
-    { heading: "What shipped", text: project.outcome },
-  ].filter((section): section is { heading: string; text: string } => Boolean(section.text));
-  if (caseStudySections.length === 0) caseStudySections.push({ heading: "Overview", text: project.description });
+  const caseStudySections = getProjectStory(project);
 
   // JSON-LD structured data for software application
   const jsonLd = {

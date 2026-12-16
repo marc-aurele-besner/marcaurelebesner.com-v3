@@ -155,6 +155,9 @@ describe("Project Page", () => {
       expect(metadata.title).toBe("Project 1");
       expect(metadata.description).toBe("Summary of Proj 1");
       expect(metadata.keywords).toContain("Personal Project");
+      expect(metadata.alternates?.types?.["text/markdown"]).toEqual([
+        { url: "/projects/proj-1/markdown", title: "Project 1 case study" },
+      ]);
     });
 
     it("should not set robots for indexable projects", async () => {
@@ -165,6 +168,7 @@ describe("Project Page", () => {
     it("should mark noindex projects as noindex, follow", async () => {
       const metadata = await generateMetadata({ params: Promise.resolve({ slug: "proj-3" }) });
       expect(metadata.robots).toEqual({ index: false, follow: true });
+      expect(metadata.alternates?.types).toBeUndefined();
     });
 
     it("should include work project keyword for non-personal projects", async () => {

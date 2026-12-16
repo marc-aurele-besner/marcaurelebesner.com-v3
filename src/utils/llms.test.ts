@@ -1,7 +1,7 @@
 import { experiences } from "@/config/experience";
 import { isProjectIndexable, projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
-import { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
+import { buildLlmsFullTxt, buildLlmsTxt, buildProjectMarkdown } from "./llms";
 
 describe("buildLlmsTxt", () => {
   const txt = buildLlmsTxt();
@@ -21,8 +21,11 @@ describe("buildLlmsTxt", () => {
   it("links indexable projects only", () => {
     for (const project of projects) {
       const link = `${siteConfig.url}/projects/${project.slug})`;
+      const markdownLink = `${siteConfig.url}/projects/${project.slug}/markdown)`;
       if (isProjectIndexable(project)) expect(txt).toContain(link);
       else expect(txt).not.toContain(link);
+      if (isProjectIndexable(project)) expect(txt).toContain(markdownLink);
+      else expect(txt).not.toContain(markdownLink);
     }
   });
 
@@ -35,6 +38,19 @@ describe("buildLlmsTxt", () => {
 
   it("points at the full file", () => {
     expect(txt).toContain(`${siteConfig.url}/llms-full.txt`);
+  });
+});
+
+describe("buildProjectMarkdown", () => {
+  it("includes the canonical URL, story, implementation details and screenshot references", () => {
+    const project = projects.find((entry) => entry.slug === "opendrift")!;
+    const text = buildProjectMarkdown(project);
+
+    expect(text).toMatch(/^# OpenDrift\n/);
+    expect(text).toContain(`Portfolio case study: ${siteConfig.url}/projects/opendrift`);
+    expect(text).toContain(project.outcome);
+    expect(text).toContain("1. One prompt goes in");
+    expect(text).toContain(`${siteConfig.url}/images/projects/shots/opendrift-1.webp`);
   });
 });
 
