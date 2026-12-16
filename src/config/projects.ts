@@ -760,6 +760,17 @@ export function displayName(project: ProjectData): string {
   return project.card?.name ?? project.title;
 }
 
+/** The story sections shown in the portfolio case study and its Markdown version. */
+export function getProjectStory(project: ProjectData): { heading: string; text: string }[] {
+  const sections = [
+    { heading: "The problem", text: project.problem },
+    { heading: "My role", text: project.role },
+    { heading: "What shipped", text: project.outcome },
+  ].filter((section): section is { heading: string; text: string } => Boolean(section.text));
+
+  return sections.length > 0 ? sections : [{ heading: "Overview", text: project.description }];
+}
+
 export function getProjectBySlug(slug: string): ProjectData | undefined {
   return projects.find((p) => p.slug === slug);
 }

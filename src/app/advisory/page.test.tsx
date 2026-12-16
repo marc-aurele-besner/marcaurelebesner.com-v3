@@ -46,22 +46,21 @@ describe("AdvisoryPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("emits ProfessionalService + Service + FAQPage JSON-LD", () => {
+  it("emits Service and FAQPage JSON-LD for the visible advisory content", () => {
     render(<AdvisoryPage />);
     const script = screen.getByTestId("json-ld") as HTMLScriptElement;
     const json = JSON.parse(script.innerHTML);
     const types = json["@graph"].map((n: { "@type": string }) => n["@type"]);
     expect(types).toEqual(
       expect.arrayContaining([
-        "ProfessionalService",
         "Service",
         "FAQPage",
         "BreadcrumbList",
       ]),
     );
-    const pro = json["@graph"].find(
-      (n: { "@type": string }) => n["@type"] === "ProfessionalService",
+    const service = json["@graph"].find(
+      (n: { "@type": string }) => n["@type"] === "Service",
     );
-    expect(pro.url).toBe(`${siteConfig.url}/advisory`);
+    expect(service.provider["@id"]).toBe(`${siteConfig.url}/#person`);
   });
 });

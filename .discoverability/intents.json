@@ -1,0 +1,398 @@
+[
+  {
+    "url": "https://marcaurelebesner.com/",
+    "intent": "Who is Marc-Aurèle Besner and what does he build?",
+    "intentType": "navigational",
+    "pageType": "profile",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/site.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects",
+    "intent": "Browse Marc-Aurèle Besner’s engineering portfolio",
+    "intentType": "navigational",
+    "pageType": "project-collection",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience",
+    "intent": "Review Marc-Aurèle Besner’s career timeline",
+    "intentType": "navigational",
+    "pageType": "experience-collection",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/advisory",
+    "intent": "What advisory services does Marc-Aurèle Besner offer?",
+    "intentType": "commercial",
+    "pageType": "advisory",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/advisory.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/contact",
+    "intent": "How can I contact Marc-Aurèle Besner about working together?",
+    "intentType": "transactional",
+    "pageType": "contact",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/site.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/antler-labs",
+    "intent": "How did Marc-Aurèle Besner contribute to Antler Labs?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/vibeinprod",
+    "intent": "How did Marc-Aurèle Besner contribute to VibeInProd?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/opendrift",
+    "intent": "How did Marc-Aurèle Besner contribute to OpenDrift?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/repovitals",
+    "intent": "How did Marc-Aurèle Besner contribute to RepoVitals?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/bedtimewhitepaper",
+    "intent": "How did Marc-Aurèle Besner contribute to Bedtime Whitepaper?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/circus-connect",
+    "intent": "How did Marc-Aurèle Besner contribute to CircusConnect?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/mymultisig",
+    "intent": "How did Marc-Aurèle Besner contribute to MyMultisig?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/chaptrly",
+    "intent": "How did Marc-Aurèle Besner contribute to Chaptrly?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/channlize",
+    "intent": "How did Marc-Aurèle Besner contribute to Channlize?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/skillable",
+    "intent": "How did Marc-Aurèle Besner contribute to Skillable?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/payxor",
+    "intent": "How did Marc-Aurèle Besner contribute to PayXor?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/eternal-mint",
+    "intent": "How did Marc-Aurèle Besner contribute to EternalMint?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/ai3-info",
+    "intent": "How did Marc-Aurèle Besner contribute to AI3.info?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/astral-block-explorer",
+    "intent": "How did Marc-Aurèle Besner contribute to Astral Block Explorer?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/fileonchain",
+    "intent": "How did Marc-Aurèle Besner contribute to FileOnChain?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/autonomys-auto-sdk",
+    "intent": "How did Marc-Aurèle Besner contribute to Autonomys Auto-SDK?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/oamo",
+    "intent": "How did Marc-Aurèle Besner contribute to Oamo App?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/collage-of-myself",
+    "intent": "How did Marc-Aurèle Besner contribute to CollageOfMyself?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "noindex"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/plantswap-finance",
+    "intent": "How did Marc-Aurèle Besner contribute to PlantSwap Finance?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "noindex"
+  },
+  {
+    "url": "https://marcaurelebesner.com/projects/golf-alpine",
+    "intent": "How did Marc-Aurèle Besner contribute to Golf Alpine?",
+    "intentType": "informational",
+    "pageType": "case-study",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/projects.ts"
+    ],
+    "status": "noindex"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/antler-labs",
+    "intent": "What did Marc-Aurèle Besner do as Principal Product Engineer at Antler Labs?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/autonomys",
+    "intent": "What did Marc-Aurèle Besner do as Lead Product Engineer at Autonomys Network?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/oamo",
+    "intent": "What did Marc-Aurèle Besner do as Full-Stack Web3 Software Engineer at Oamo?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/gluwa",
+    "intent": "What did Marc-Aurèle Besner do as Smart Contract Engineer at Gluwa?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/indigo",
+    "intent": "What did Marc-Aurèle Besner do as Blockchain Programming Instructor at Indigo Blockchain School?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/self-directed",
+    "intent": "What did Marc-Aurèle Besner do as Self-Directed Projects at Independent?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/payfacto",
+    "intent": "What did Marc-Aurèle Besner do as Technical Support Specialist at PayFacto?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/experience/youtube",
+    "intent": "What did Marc-Aurèle Besner do as Content Creator at YouTube?",
+    "intentType": "informational",
+    "pageType": "role",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/config/experience.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/board",
+    "intent": "What is Marc-Aurèle Besner’s Board app?",
+    "intentType": "informational",
+    "pageType": "app-information",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/app/board/page.tsx"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/board/privacy",
+    "intent": "How does Board handle its owner’s data?",
+    "intentType": "informational",
+    "pageType": "privacy",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/app/board/privacy/page.tsx"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/board/terms",
+    "intent": "What terms apply to Board?",
+    "intentType": "informational",
+    "pageType": "terms",
+    "skill": "website-discoverability",
+    "sources": [
+      "src/app/board/terms/page.tsx"
+    ],
+    "status": "live"
+  }
+]

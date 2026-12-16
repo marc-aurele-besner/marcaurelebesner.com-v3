@@ -204,8 +204,9 @@ describe("Experience Page", () => {
       );
       expect(orgRole).toBeDefined();
       expect(orgRole.roleName).toBe("Engineer");
-      expect(orgRole.organization["@type"]).toBe("Organization");
-      expect(orgRole.organization.name).toBe("Company A");
+      expect(orgRole["@reverse"].member).toMatchObject({ "@type": "Organization", name: "Company A" });
+      const page = json["@graph"].find((n: { "@type": string }) => n["@type"] === "WebPage");
+      expect(page.mainEntity["@id"]).toBe(orgRole["@id"]);
       expect(orgRole.startDate).toBe("2020-01");
       expect(orgRole.endDate).toBe("2020-12");
       const breadcrumb = json["@graph"].find(

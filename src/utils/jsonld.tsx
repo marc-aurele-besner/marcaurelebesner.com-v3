@@ -1,6 +1,8 @@
 import { type ExperienceData, experiences } from "@/config/experience";
-import type { ProjectData } from "@/config/projects";
+import { displayName, type ProjectData } from "@/config/projects";
+import { getProjectShots } from "@/config/project-shots";
 import { siteConfig } from "@/config/site";
+import { toIsoMonthOrYear } from "@/utils/date";
 
 /**
  * Centralized JSON-LD helpers.
@@ -43,14 +45,12 @@ const profileUrls = (): string[] => [
   siteConfig.links.instagram,
 ];
 
-/** Developer-facing projects (SDKs, libraries, CLIs) are not web apps. */
-function isDeveloperTool(project: ProjectData): boolean {
-  const badges = project.badges.map((b) => b.toLowerCase());
-  if (["sdk", "developer tools", "open source"].some((b) => badges.includes(b))) {
-    return true;
-  }
-  return /^https:\/\/(www\.)?(github\.com|npmjs\.com)\//.test(project.link ?? "");
-}
+const personReference = () => ({
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: siteConfig.name,
+  url: siteConfig.url,
+});
 
 function person(): JsonLdNode {
   return {
@@ -60,10 +60,9 @@ function person(): JsonLdNode {
     url: siteConfig.url,
     jobTitle: siteConfig.role,
     description: siteConfig.description,
-    // A real portrait when configured, otherwise the social card.
-    image: siteConfig.person.image
-      ? `${siteConfig.url}${siteConfig.person.image}`
-      : `${siteConfig.url}/opengraph-image`,
+    ...(siteConfig.person.image && {
+      image: `${siteConfig.url}${siteConfig.person.image}`,
+    }),
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.city,
@@ -130,62 +129,65 @@ export function breadcrumbListJsonLd(
   };
 }
 
-/**
- * Convert a "Apr 2024" / "2022" label to ISO-8601 month / year. Returns
- * `null` for unparseable input. Used to populate `startDate` and
- * `endDate` on OrganizationRole entries.
- */
-function toIsoOrNull(label: string): string | null {
-  const trimmed = label.trim();
-  if (!trimmed) return null;
-  if (/^\d{4}$/.test(trimmed)) return trimmed;
-  const match = /^([A-Za-z]+)\s+(\d{4})$/.exec(trimmed);
-  if (!match) return null;
-  const monthNumber: Record<string, string> = {
-    Jan: "01",
-    Feb: "02",
-    Mar: "03",
-    Apr: "04",
-    May: "05",
-    Jun: "06",
-    Jul: "07",
-    Aug: "08",
-    Sep: "09",
-    Oct: "10",
-    Nov: "11",
-    Dec: "12",
+export function organizationRoleJsonLd(exp: ExperienceData): JsonLdNode {
+  const startDate = toIsoMonthOrYear(exp.startDate);
+  const endDate = toIsoMonthOrYear(exp.endDate);
+  const url = `${siteConfig.url}/experience/${exp.slug}`;
+
+  return {
+    "@type": exp.companyUrl ? "OrganizationRole" : "Role",
+    "@id": `${url}#role`,
+    url,
+    roleName: exp.title,
+    description: exp.description,
+    ...(startDate && { startDate }),
+    ...(endDate && { endDate }),
+    ...(exp.companyUrl && {
+      member: personReference(),
+      "@reverse": {
+        member: { "@type": "Organization", name: exp.company, url: exp.companyUrl },
+      },
+    }),
   };
-  const month = monthNumber[match[1] as keyof typeof monthNumber];
-  if (!month) return null;
-  return `${match[2]}-${month}`;
 }
 
-/**
- * OrganizationRole for a single experience entry, with a nested
- * Organization describing the employer. This is the schema.org
- * recommended way to represent a position on a CV.
- */
-export function organizationRoleJsonLd(exp: ExperienceData): JsonLdNode {
-  const start = toIsoOrNull(exp.startDate);
-  const end = toIsoOrNull(exp.endDate);
+export function experiencePageJsonLd(exp: ExperienceData): JsonLdNode {
+  const url = `${siteConfig.url}/experience/${exp.slug}`;
   return {
-    "@type": "OrganizationRole",
-    roleName: exp.title,
-    ...(start ? { startDate: start } : {}),
-    // Current roles ("Present") have no end date; omit it rather than
-    // serializing `null`.
-    ...(end ? { endDate: end } : {}),
-    description: exp.description,
-    skills: exp.skills.join(", "),
-    member: {
-      "@type": "Person",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    organization: {
-      "@type": "Organization",
-      name: exp.company,
-      url: exp.companyUrl,
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: `${exp.title} at ${exp.company}`,
+    description: exp.summary,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: personReference(),
+    mainEntity: { "@id": `${url}#role` },
+  };
+}
+
+export function portfolioCollectionJsonLd(
+  path: "/projects" | "/experience",
+  name: string,
+  description: string,
+  entries: ReadonlyArray<{ name: string; path: string }>,
+): JsonLdNode {
+  const url = `${siteConfig.url}${path}`;
+  return {
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    author: personReference(),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: entries.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: entry.name,
+        url: `${siteConfig.url}${entry.path}`,
+      })),
     },
   };
 }
@@ -202,7 +204,6 @@ export function websiteJsonLd(): JsonLdNode {
     name: siteConfig.name,
     description: siteConfig.description,
     inLanguage: "en",
-    sameAs: profileUrls(),
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
   };
@@ -243,30 +244,26 @@ export function workHistoryJsonLd(
   };
 }
 
-/**
- * SoftwareApplication schema for a project entry.
- */
-export function softwareApplicationJsonLd(
-  project: ProjectData,
-  slug: string,
-): JsonLdNode {
+/** A portfolio case study, with optional links to the product and its source. */
+export function caseStudyJsonLd(project: ProjectData): JsonLdNode {
+  const url = `${siteConfig.url}/projects/${project.slug}`;
+  const images = getProjectShots(project.slug).map((shot) => `${siteConfig.url}${shot.src}`);
+  const references = [...new Set(
+    [project.link, project.repoLink].filter((href): href is string => Boolean(href)),
+  )];
+
   return {
-    "@type": "SoftwareApplication",
-    name: project.title,
-    description: project.description,
-    image: `${siteConfig.url}${project.imageSrc}`,
-    url: project.link ?? `${siteConfig.url}/projects/${slug}`,
-    author: {
-      "@type": "Person",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    ...(isDeveloperTool(project)
-      ? { applicationCategory: "DeveloperApplication", operatingSystem: "Any" }
-      : { applicationCategory: "WebApplication", operatingSystem: "Web" }),
-    dateModified: project.updatedAt,
-    ...(project.repoLink ? { codeRepository: project.repoLink } : {}),
-    keywords: project.badges.join(", "),
+    "@type": "Article",
+    "@id": `${url}#case-study`,
+    url,
+    mainEntityOfPage: url,
+    isPartOf: { "@id": `${siteConfig.url}/projects` },
+    name: displayName(project),
+    headline: displayName(project),
+    description: project.summary,
+    author: personReference(),
+    ...(images.length > 0 && { image: images }),
+    ...(references.length > 0 && { citation: references }),
   };
 }
 
@@ -278,7 +275,7 @@ export interface AdvisoryService {
   description: string;
 }
 
-export function professionalServiceJsonLd(
+export function advisoryServicesJsonLd(
   services: ReadonlyArray<AdvisoryService>,
 ): JsonLdGraph {
   return {
@@ -287,12 +284,8 @@ export function professionalServiceJsonLd(
       "@type": "Service",
       name: service.name,
       description: service.description,
-      provider: {
-        "@type": "Person",
-        name: siteConfig.name,
-        url: siteConfig.url,
-      },
-      serviceType: "Web3 Advisory",
+      provider: personReference(),
+      serviceType: "Web3 and AI advisory",
       areaServed: "Worldwide",
     })),
   };
@@ -307,10 +300,9 @@ export function contactPageJsonLd(url: string): JsonLdNode {
     url,
     name: `Contact ${siteConfig.name}`,
     description: `Get in touch with ${siteConfig.name} for collaboration, Web3 projects, blockchain consulting, or career opportunities.`,
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: {
-      "@type": "Person",
-      name: siteConfig.name,
-      url: siteConfig.url,
+      ...personReference(),
       contactPoint: [
         {
           "@type": "ContactPoint",
@@ -336,7 +328,7 @@ export function JsonLdScript({
     <script
       type="application/ld+json"
       {...rest}
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

@@ -1,12 +1,12 @@
 import BoardDocPage from "@/components/BoardDocPage";
-import type { Metadata } from "next";
 import Link from "next/link";
+import { boardMetadata } from "../metadata";
 
-export const metadata: Metadata = {
-  title: "Board terms of service",
-  description: "Terms for the Board app.",
-  alternates: { canonical: "/board/terms" },
-};
+export const metadata = boardMetadata(
+  "Board terms of service",
+  "Terms for Board, a personal app that runs on its owner's computer.",
+  "/board/terms",
+);
 
 export default function BoardTermsPage() {
   return (

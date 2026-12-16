@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { type ExperienceData, experiences } from "@/config/experience";
 import { projects } from "@/config/projects";
+import { siteConfig } from "@/config/site";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   breadcrumbListJsonLd,
   contactPageJsonLd,
   organizationRoleJsonLd,
   personJsonLd,
-  professionalServiceJsonLd,
-  softwareApplicationJsonLd,
+  advisoryServicesJsonLd,
+  caseStudyJsonLd,
+  JsonLdScript,
+  PERSON_ID,
   workHistoryJsonLd,
 } from "./jsonld";
 
@@ -28,24 +33,28 @@ const baseExperience: ExperienceData = {
   isWeb3: false,
 };
 
-describe("softwareApplicationJsonLd", () => {
-  it.each(["vibeinprod", "payxor"])(
-    "does not publish a free Offer for the priced project %s",
-    (slug) => {
-      const project = projects.find((p) => p.slug === slug);
-      expect(project).toBeDefined();
-      if (!project) return;
-      const node = softwareApplicationJsonLd(project, slug);
-      expect(node).not.toHaveProperty("offers");
-      expect(JSON.stringify(node)).not.toContain('"price":"0"');
-    },
-  );
+describe("caseStudyJsonLd", () => {
+  it("identifies the portfolio article and cites the product and repository separately", () => {
+    const project = projects.find((entry) => entry.slug === "repovitals")!;
+    const url = `${siteConfig.url}/projects/${project.slug}`;
 
-  it("does not attach a default Offer to any project", () => {
-    for (const project of projects) {
-      const node = softwareApplicationJsonLd(project, project.slug);
-      expect(node).not.toHaveProperty("offers");
-    }
+    expect(caseStudyJsonLd(project)).toMatchObject({
+      "@type": "Article",
+      "@id": `${url}#case-study`,
+      url,
+      mainEntityOfPage: url,
+      author: { "@id": PERSON_ID },
+      citation: [project.link, project.repoLink],
+      image: expect.arrayContaining([
+        expect.stringMatching(/\/images\/projects\/shots\/repovitals-light-1\.webp$/),
+      ]),
+    });
+  });
+
+  it("deduplicates a repository that is also the project link", () => {
+    const repo = "https://github.com/example/project";
+    expect(caseStudyJsonLd({ ...projects[0], link: repo, repoLink: repo }).citation)
+      .toEqual([repo]);
   });
 });
 
@@ -72,7 +81,7 @@ describe("@context placement", () => {
   it("is declared on the graph root only, never on @graph nodes", () => {
     const graphs = [
       workHistoryJsonLd(experiences),
-      professionalServiceJsonLd([
+      advisoryServicesJsonLd([
         { name: "Advisory", description: "Advice." },
       ]),
     ];
@@ -88,7 +97,7 @@ describe("@context placement", () => {
     const nodes = [
       organizationRoleJsonLd(baseExperience),
       breadcrumbListJsonLd([{ name: "Home", item: "https://example.com" }]),
-      softwareApplicationJsonLd(projects[0], projects[0].slug),
+      caseStudyJsonLd(projects[0]),
       contactPageJsonLd("https://example.com/contact"),
     ];
     for (const node of nodes) {
@@ -118,25 +127,13 @@ describe("organizationRoleJsonLd", () => {
   });
 });
 
-describe("softwareApplicationJsonLd category", () => {
-  it("marks SDKs and repo-hosted tools as developer applications", () => {
-    for (const slug of ["autonomys-auto-sdk", "skillable"]) {
-      const project = projects.find((p) => p.slug === slug);
-      expect(project).toBeDefined();
-      if (!project) continue;
-      const node = softwareApplicationJsonLd(project, slug);
-      expect(node.applicationCategory).toBe("DeveloperApplication");
-      expect(node.operatingSystem).toBe("Any");
-    }
-  });
-
-  it("keeps hosted products as web applications and exposes dateModified", () => {
-    const project = projects.find((p) => p.slug === "payxor");
-    expect(project).toBeDefined();
-    if (!project) return;
-    const node = softwareApplicationJsonLd(project, project.slug);
-    expect(node.applicationCategory).toBe("WebApplication");
-    expect(node.dateModified).toBe(project.updatedAt);
+describe("JsonLdScript", () => {
+  it("preserves the serialized text without letting it end the script tag", () => {
+    const data = { description: "</script><p>Example</p>" };
+    const html = renderToStaticMarkup(createElement(JsonLdScript, { data }));
+    const json = html.slice(html.indexOf(">") + 1, html.lastIndexOf("</script>"));
+    expect(json).not.toContain("<");
+    expect(JSON.parse(json)).toEqual(data);
   });
 });
 

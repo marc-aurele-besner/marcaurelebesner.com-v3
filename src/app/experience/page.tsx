@@ -5,14 +5,16 @@ import { siteConfig } from "@/config/site";
 import {
   JsonLdScript,
   breadcrumbListJsonLd,
-  organizationRoleJsonLd,
+  portfolioCollectionJsonLd,
 } from "@/utils/jsonld";
 import type { Metadata } from "next";
 
+const description =
+  "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles across Autonomys, Oamo, Gluwa, and more.";
+
 export const metadata: Metadata = {
   title: "Experience",
-  description:
-    "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles across Autonomys, Oamo, Gluwa, and more.",
+  description,
   keywords: [
     "Web3 Experience",
     "Smart Contract Engineer Experience",
@@ -41,31 +43,27 @@ export const metadata: Metadata = {
 };
 
 export default function ExperiencePage() {
+  const web3 = experiences.filter((exp) => exp.isWeb3);
+  const other = experiences.filter((exp) => !exp.isWeb3);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "CollectionPage",
-        name: `${siteConfig.name} — Experience`,
-        description:
-          "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles.",
-        url: `${siteConfig.url}/experience`,
-        author: {
-          "@type": "Person",
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
-      },
+      portfolioCollectionJsonLd(
+        "/experience",
+        `${siteConfig.name} — Experience`,
+        description,
+        [...web3, ...other].map((exp) => ({
+          name: `${exp.title} at ${exp.company}`,
+          path: `/experience/${exp.slug}`,
+        })),
+      ),
       breadcrumbListJsonLd([
         { name: "Home", item: siteConfig.url },
         { name: "Experience", item: `${siteConfig.url}/experience` },
       ]),
-      ...experiences.map(organizationRoleJsonLd),
     ],
   };
-
-  const web3 = experiences.filter((exp) => exp.isWeb3);
-  const other = experiences.filter((exp) => !exp.isWeb3);
 
   return (
     <div className="wrap py-8">

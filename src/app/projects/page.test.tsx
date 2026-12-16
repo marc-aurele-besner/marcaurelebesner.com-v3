@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import ProjectsPage from "./page";
-import { projects } from "@/config/projects";
+import { isProjectIndexable, projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 
 vi.mock("next/link", () => ({
@@ -70,7 +70,7 @@ describe("ProjectsPage", () => {
     }
   });
 
-  it("emits a JSON-LD CollectionPage + per-project SoftwareApplication", () => {
+  it("lists the indexable portfolio pages in the collection graph", () => {
     render(<ProjectsPage />);
     const script = screen.getByTestId("json-ld") as HTMLScriptElement;
     const json = JSON.parse(script.innerHTML);
@@ -78,9 +78,11 @@ describe("ProjectsPage", () => {
       (n: { "@type": string }) => n["@type"] === "CollectionPage",
     );
     expect(collection.url).toBe(`${siteConfig.url}/projects`);
-    const apps = json["@graph"].filter(
-      (n: { "@type": string }) => n["@type"] === "SoftwareApplication",
+    expect(collection.mainEntity["@type"]).toBe("ItemList");
+    const urls = collection.mainEntity.itemListElement.map(
+      (entry: { url: string }) => entry.url,
     );
-    expect(apps.length).toBe(projects.length);
+    expect(urls.sort()).toEqual(projects.filter(isProjectIndexable)
+      .map((project) => `${siteConfig.url}/projects/${project.slug}`).sort());
   });
 });
