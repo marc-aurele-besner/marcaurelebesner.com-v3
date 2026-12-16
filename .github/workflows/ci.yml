@@ -29,3 +29,14 @@ jobs:
 
       - name: Tests
         run: yarn test
+
+      - name: Build production site
+        run: yarn build
+
+      - name: Check rendered discoverability
+        run: |
+          yarn start --port 4317 &
+          site_pid=$!
+          trap 'kill "$site_pid" 2>/dev/null || true' EXIT
+          timeout 30s bash -c 'until curl --silent --fail http://localhost:4317/ --output /dev/null; do sleep 1; done'
+          node scripts/check-discoverability.mjs http://localhost:4317
