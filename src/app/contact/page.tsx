@@ -88,7 +88,7 @@ export default function ContactPage() {
           { label: "Contact" },
         ]}
       />
-      <ContactSection defaultOpen />
+      <ContactSection defaultOpen heading="h1" />
 
       <section aria-labelledby="contact-faq" className="story" style={{ paddingTop: 0 }}>
         <h2 id="contact-faq">Frequently asked questions</h2>
