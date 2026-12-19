@@ -1,5 +1,7 @@
 # Marc-Aurèle Besner — Portfolio (v3)
 
+[![RepoVitals](https://repovitals.dev/b/marc-aurele-besner/marcaurelebesner.com-v3.svg)](https://repovitals.dev/r/marc-aurele-besner/marcaurelebesner.com-v3)
+
 A fast, accessible personal site built with Next.js 15, React 19 RC, Tailwind CSS, and Framer Motion. It showcases About, Experience, Projects, and Contact sections with dark mode, animated sections, strong SEO, and a strict Content Security Policy.
 
 Live: https://marcaurelebesner.com
