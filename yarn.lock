@@ -4264,9 +4264,9 @@ regexp.prototype.flags@^1.5.4:
     set-function-name "^2.0.2"
 
 resend@^6.10.0:
-  version "6.47.0"
-  resolved "https://registry.yarnpkg.com/resend/-/resend-6.47.0.tgz#154251602d8ca415619bdbcd524b173601e7e3f9"
-  integrity sha512-/q7htWn8LinnhiMea2J08OUGBGEl/POCiwJ6V6qVu4Wqu1QQcEImcgWTiBCArHb/B1ek217fK1PsEht2PIAMGA==
+  version "6.50.0"
+  resolved "https://registry.yarnpkg.com/resend/-/resend-6.50.0.tgz#29652f2819c3715c9fc9a6c61324ab729876b942"
+  integrity sha512-OU2ya9CVdbvWgZ4LkdI7B+joIsRp1CtS/auMSPxiDp05yQJrHH+f3IjkFIILc4DKaztrA/XMbS9dKYbC2kc1iw==
   dependencies:
     postal-mime "2.7.6"
     standardwebhooks "1.1.1"
