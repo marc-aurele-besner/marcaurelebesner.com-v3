@@ -53,6 +53,8 @@ export const siteConfig = {
   // Surfaces the canonical Person schema in one place. Consumers
   // (homepage JSON-LD, Person mentions elsewhere) read from this object.
   person: {
+    /** Other spellings of the name, for the Person `alternateName` property. */
+    alternateName: ["Marc-Aurele Besner", "Marc Aurele Besner", "marc-aurele-besner"],
     /** Path under /public of a real portrait; falls back to the social card until one is added. */
     image: undefined as string | undefined,
     /** Public contact email, if one should be published in the Person schema. */
@@ -64,6 +66,8 @@ export const siteConfig = {
       "Smart Contracts",
       "Solidity",
       "AI Agents",
+      "Model Context Protocol",
+      "AI Coding Agents",
       "Decentralized Infrastructure",
       "DevTooling",
       "SDK Design",

@@ -18,7 +18,7 @@ const description =
   "Web3, AI, and developer-tooling projects by Marc-Aurèle Besner. Solidity smart contracts, SDKs, block explorers, and AI agents.";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "AI, Web3 and developer tool projects",
   description,
   keywords: [
     "Web3 Projects",

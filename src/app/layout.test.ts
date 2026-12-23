@@ -59,7 +59,16 @@ describe("Layout Metadata", () => {
     expect(metadata.referrer).toBe("origin-when-cross-origin");
     expect(metadata.formatDetection).toEqual({ telephone: false });
     expect(metadata.manifest).toBe("/manifest.webmanifest");
-    expect(metadata.robots).toEqual({ index: true, follow: true });
+    expect(metadata.robots).toEqual({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    });
     expect(metadata.icons).toEqual({
       icon: [
         { url: "/favicon.ico", sizes: "48x48" },

@@ -21,7 +21,7 @@ describe("project details", () => {
     const d = getProjectDetail("payxor");
     expect(d?.design?.palette.length).toBeGreaterThan(0);
     expect(d?.packages?.items.map((p) => p.name)).toContain("@payxor/sdk");
-    expect(getProjectDetail("skillable")?.stats?.[0]).toEqual({ value: "80", label: "Agent Skills" });
+    expect(getProjectDetail("skillable")?.stats?.[0]).toEqual({ value: "160", label: "Agent Skills" });
   });
 
   it("looks up by slug", () => {

@@ -57,6 +57,7 @@ function person(): JsonLdNode {
     "@type": "Person",
     "@id": PERSON_ID,
     name: siteConfig.name,
+    alternateName: siteConfig.person.alternateName,
     url: siteConfig.url,
     jobTitle: siteConfig.role,
     description: siteConfig.description,

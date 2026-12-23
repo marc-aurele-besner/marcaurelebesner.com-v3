@@ -9,7 +9,7 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Advisory",
+  title: "AI and Web3 engineering advisory",
   description:
     "Web3 and AI advisory with Marc-Aurèle Besner: smart contract architecture, SDKs and DevTooling, and engineering strategy. Hourly, retainer, or project-based.",
   keywords: [

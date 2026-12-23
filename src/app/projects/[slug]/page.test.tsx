@@ -153,7 +153,7 @@ describe("Project Page", () => {
     it("should return correct metadata for a found project", async () => {
       const metadata = await generateMetadata({ params: Promise.resolve({ slug: "proj-1" }) });
       expect(metadata.title).toBe("Project 1");
-      expect(metadata.description).toBe("Summary of Proj 1");
+      expect(metadata.description).toBe("Summary of Proj 1 A case study by Mock Name.");
       expect(metadata.keywords).toContain("Personal Project");
       expect(metadata.alternates?.types?.["text/markdown"]).toEqual([
         { url: "/projects/proj-1/markdown", title: "Project 1 case study" },

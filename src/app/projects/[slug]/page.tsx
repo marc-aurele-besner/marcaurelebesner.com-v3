@@ -45,12 +45,15 @@ export async function generateMetadata({
     };
   }
 
-  const title = project.title;
-  const description = project.summary;
+  const title = project.seoTitle ?? project.title;
+  // Keep the <title> within 70 characters: drop the site-name suffix when it would overflow.
+  const pageTitle =
+    `${title} | ${siteConfig.name}`.length > 70 ? { absolute: title } : title;
+  const description = `${project.summary} A case study by ${siteConfig.name}.`;
   const url = `/projects/${slug}`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     keywords: [
       project.title,
@@ -63,7 +66,7 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       ...(isProjectIndexable(project) && {
-        types: { "text/markdown": [{ url: `${url}/markdown`, title: `${title} case study` }] },
+        types: { "text/markdown": [{ url: `${url}/markdown`, title: `${project.title} case study` }] },
       }),
     },
     ...(isProjectIndexable(project)
