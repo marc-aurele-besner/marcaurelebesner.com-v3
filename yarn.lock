@@ -214,9 +214,9 @@
     keyv "^5.6.0"
 
 "@chromatic-com/storybook@^5.0.0":
-  version "5.6.1"
-  resolved "https://registry.yarnpkg.com/@chromatic-com/storybook/-/storybook-5.6.1.tgz#82070b72f090dc21e9d9f36ed57ce380889e72a3"
-  integrity sha512-5MspKOlhebkAqpPLdqGm9SdOeg0icyv96mVq8CtjpqCqKmVV5o+WTxidcSyXcgN6UKSxYqEF2V8fDy9mUu1F7A==
+  version "5.6.2"
+  resolved "https://registry.yarnpkg.com/@chromatic-com/storybook/-/storybook-5.6.2.tgz#8a805a7634fa8ce91bd4674838f2ac373a2fdffe"
+  integrity sha512-ACdfGCBxZlrwtK4MWNbpyLorpxlG/R7mDLUSZHwr64MHlkFSJQfgcpemoSiMEJg26kTexTJN+QkAIpIBwl6A8w==
   dependencies:
     "@neoconfetti/react" "^1.0.0"
     chromatic "^18.12.1"
@@ -2260,9 +2260,9 @@ character-entities@^2.0.2:
   integrity sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==
 
 chromatic@^18.12.1:
-  version "18.15.5"
-  resolved "https://registry.yarnpkg.com/chromatic/-/chromatic-18.15.5.tgz#2de3774eb2e558f6921b6b9347c015d86d85220d"
-  integrity sha512-8BypdLI3svW1nVwtp8Q3JSZiZniwzJ45ste4UWdFdjCfnsFwSdPv7yn+zRSMiZyvuZzRlc3uhknilaO7ZqvmtQ==
+  version "18.19.1"
+  resolved "https://registry.yarnpkg.com/chromatic/-/chromatic-18.19.1.tgz#ad803be6da9c87a412002923f36a2736c316f853"
+  integrity sha512-ejQXqLqce09Wb1SagdT9/lKKD1nntX2g6Y8ZonBl9y8RftjOTgP22lYmQLHJU0dYssGLWt+PjymlQIM4khAIqw==
   dependencies:
     semver "^7.3.5"
 
