@@ -27,7 +27,9 @@ async function requireOk(path) {
 async function documentAt(path, contentType = "text/html") {
   const response = await requireOk(path);
   assert.ok(response.headers.get("content-type")?.startsWith(contentType), `${path} should serve ${contentType}`);
-  const { window } = new JSDOM(await response.text(), { contentType });
+  const { window } = new JSDOM(await response.text(), {
+    contentType: contentType.endsWith("+xml") ? "application/xml" : contentType,
+  });
   return { window, response };
 }
 
@@ -80,7 +82,7 @@ for (const url of urls) {
   }
 
   pages.set(url, [...doc.querySelectorAll("a[href]")].map((link) => new URL(link.getAttribute("href"), url)));
-  if (/^\/projects\/[^/]+$/.test(pathname)) {
+  if (/^\/(?:projects|writing)\/[^/]+$/.test(pathname)) {
     const alternate = doc.querySelector('link[rel="alternate"][type="text/markdown"]');
     const alternateUrl = `${url}/markdown`;
     assert.equal(alternate?.href, alternateUrl, `${pathname} should advertise its own Markdown alternate`);
@@ -118,13 +120,22 @@ for (const { url } of gated) {
   window.close();
 }
 
+const { window: feedWindow } = await documentAt("/feed.xml", "application/rss+xml");
+const feedLinks = [...feedWindow.document.querySelectorAll("item > link")].map((link) => normalize(link.textContent));
+feedWindow.close();
+assert.deepEqual(
+  feedLinks.toSorted(),
+  urls.filter((url) => /^\/writing\/[^/]+$/.test(new URL(url).pathname)).toSorted(),
+  "the feed should list every note",
+);
+
 for (const path of ["/llms.txt", "/llms-full.txt"]) {
   const file = await requireOk(path);
   assert.match(file.headers.get("content-type") ?? "", /^text\/markdown\b/i);
   assert.equal(file.headers.get("x-robots-tag"), "noindex");
   const markdown = await file.text();
-  const projectLinks = urls.filter((url) => /^\/projects\/[^/]+$/.test(new URL(url).pathname));
-  for (const url of projectLinks) {
+  const contentLinks = urls.filter((url) => /^\/(?:projects|writing|expertise)\/[^/]+$/.test(new URL(url).pathname));
+  for (const url of contentLinks) {
     assert.ok(markdown.includes(url), `${path} is missing ${url}`);
   }
 }

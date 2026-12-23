@@ -1,6 +1,24 @@
 # Portfolio discoverability roadmap
 
-December 16, 2026. Implementation pass. Impact estimates use the public crawl and repository data.
+## December 23, 2026: content pass
+
+The December 16 pass fixed crawling, rendering, schema and regression checks, and all of it is merged and live. The remaining gap was content: every detail page targeted a product or employer name, so nothing matched a search from someone who did not already know it. Scores run from 1 to 3. Demand is reasoned from the data, because no query export is available.
+
+| Order | Skill | Evidence and scope | Potential | Confidence | Effort | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Metadata optimization | 17 indexable case studies and 3 hubs had a bare name as their title | 3 | 2 | 1 | Implemented |
+| 2 | Content decay | Skillable count, VibeInProd offer name and FileOnChain repository were out of date | 2 | 3 | 1 | Implemented |
+| 3 | Attribute pages | 5 topics with 3 to 5 case studies each | 3 | 2 | 2 | Implemented as `/expertise` |
+| 4 | Information gain | 3 notes based on published code, with sources | 3 | 2 | 2 | Implemented as `/writing` |
+| 5 | Entity pages | npm packages and repositories had no page | 2 | 2 | 1 | Implemented as `/open-source` |
+| 6 | Internal linking, feeds, llms.txt | Connect the 11 new URLs to case studies, roles, advisory and the footer | 2 | 3 | 1 | Implemented |
+| 7 | Discoverability regression | Cover notes, Markdown and the feed in the CI check | 2 | 3 | 1 | Implemented |
+
+This changes two December 16 decisions. Attribute pages were skipped because stack tags alone cannot support a page; the topics are written pages with a minimum of three case studies. Feeds were deferred because nothing was published on a schedule; the notes are dated.
+
+## December 16, 2026: implementation pass
+
+ Impact estimates use the public crawl and repository data.
 
 | Order | Skill | Evidence and scope | Potential | Effort | Risk | Status |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -394,5 +394,126 @@
       "src/app/board/terms/page.tsx"
     ],
     "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise",
+    "intent": "What kinds of engineering work does Marc-Aurèle Besner do?",
+    "intentType": "commercial",
+    "pageType": "expertise-collection",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/mcp-servers",
+    "intent": "Find an engineer who has built and published MCP servers",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/smart-contracts",
+    "intent": "Find a Solidity engineer with multisig, payment and staking work",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/ai-coding-agents",
+    "intent": "Find tools and help for making a repository work with AI coding agents",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/typescript-sdks",
+    "intent": "Find an engineer who designs and publishes TypeScript SDKs",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/blockchain-data",
+    "intent": "Find an engineer for blockchain indexers, explorers and on-chain storage",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing",
+    "intent": "Browse technical notes by Marc-Aurèle Besner",
+    "intentType": "navigational",
+    "pageType": "writing-collection",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/mcp-server-wallet-safety",
+    "intent": "How do I let an AI agent use a wallet through MCP safely?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/eip-1271-signature-replay",
+    "intent": "Why can EIP-1271 signatures be replayed across wallets, and how is it prevented?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/eip-712-signed-quotes",
+    "intent": "How do I stop a buyer from changing the price of an on-chain payment?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/open-source",
+    "intent": "Which npm packages and repositories has Marc-Aurèle Besner published?",
+    "intentType": "navigational",
+    "pageType": "open-source-collection",
+    "skill": "entity-pages",
+    "sources": [
+      "src/config/open-source.ts"
+    ],
+    "status": "live"
   }
 ]
