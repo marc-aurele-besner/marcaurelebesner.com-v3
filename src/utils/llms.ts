@@ -1,5 +1,6 @@
 import { advisoryServices } from "@/config/advisory";
 import { type ExperienceData, experiences } from "@/config/experience";
+import { type NoteBlock, type NoteData, notes } from "@/config/notes";
 import { getProjectDetail } from "@/config/project-details";
 import { getProjectShots } from "@/config/project-shots";
 import {
@@ -10,6 +11,7 @@ import {
   projects,
 } from "@/config/projects";
 import { siteConfig } from "@/config/site";
+import { type TopicData, topics } from "@/config/topics";
 import { formatLocation } from "@/utils/location";
 import { formatProjectType } from "@/utils/project-type";
 
@@ -71,6 +73,53 @@ function indexedProjects(): ProjectData[] {
   return projects.filter(isProjectIndexable);
 }
 
+/** Turn site-relative Markdown links into absolute ones, so they work outside the site. */
+const absoluteLinks = (value: string) => value.replace(/\]\(\//g, `](${siteConfig.url}/`);
+
+function noteBlock(block: NoteBlock): string {
+  switch (block.type) {
+    case "text":
+      return absoluteLinks(block.text);
+    case "list":
+      return block.items.map((item) => `- ${absoluteLinks(item)}`).join("\n");
+    case "code":
+      return `\`\`\`${block.language}\n${block.code}\n\`\`\``;
+    case "table":
+      return [block.head, block.head.map(() => "---"), ...block.rows]
+        .map((cells) => `| ${cells.map(absoluteLinks).join(" | ")} |`)
+        .join("\n");
+  }
+}
+
+/** One technical note as a standalone Markdown document. */
+export function buildNoteMarkdown(note: NoteData): string {
+  const parts = [
+    `# ${note.title}`,
+    note.summary,
+    `By ${siteConfig.name}. Published ${note.published}, updated ${note.updated}. Canonical: ${url(`/writing/${note.slug}`)}`,
+    ...note.sections.flatMap((section) => [`## ${section.heading}`, ...section.blocks.map(noteBlock)]),
+    "## Sources",
+    note.sources.map(({ label, href }) => `- [${label}](${href})`).join("\n"),
+  ];
+  return `${parts.join("\n\n")}\n`;
+}
+
+function topicSection(topic: TopicData): string[] {
+  return [
+    `### ${topic.name}`,
+    "",
+    topic.intro,
+    "",
+    `- Page: ${url(`/expertise/${topic.slug}`)}`,
+    ...topic.sections.flatMap((section) => [
+      "", `#### ${section.heading}`,
+      ...section.paragraphs.flatMap((paragraph) => ["", absoluteLinks(paragraph)]),
+      ...(section.points ? ["", ...section.points.map((point) => `- ${absoluteLinks(point)}`)] : []),
+    ]),
+    ...topic.faqs.flatMap((faq) => ["", `#### ${faq.question}`, "", faq.answer]),
+  ];
+}
+
 /** Short index: who, what, and links to every indexable page. */
 export function buildLlmsTxt(): string {
   const lines = [
@@ -81,9 +130,23 @@ export function buildLlmsTxt(): string {
     `- [Home](${url("/")}): overview and recent work`,
     `- [Projects](${url("/projects")}): full list of Web3, AI, and tooling projects`,
     `- [Experience](${url("/experience")}): career timeline with detailed role descriptions`,
+    `- [Expertise](${url("/expertise")}): areas of work with the projects behind them`,
+    `- [Writing](${url("/writing")}): technical notes, also as an [RSS feed](${url("/feed.xml")})`,
+    `- [Open source](${url("/open-source")}): npm packages and repositories`,
     `- [Advisory](${url("/advisory")}): services, engagement models, and FAQs`,
     `- [Contact](${url("/contact")}): form, response time, and FAQs`,
-    `- [Full profile for LLMs](${url("/llms-full.txt")}): every role and project in one Markdown file`,
+    `- [Full profile for LLMs](${url("/llms-full.txt")}): every role, project and area of expertise in one Markdown file`,
+    "",
+    "## Expertise",
+    "",
+    ...topics.map((topic) => `- [${topic.name}](${url(`/expertise/${topic.slug}`)}): ${topic.description}`),
+    "",
+    "## Writing",
+    "",
+    ...notes.map(
+      (note) =>
+        `- [${note.title}](${url(`/writing/${note.slug}`)}): ${note.description} [Markdown](${url(`/writing/${note.slug}/markdown`)})`,
+    ),
     "",
     "## Experience",
     "",
@@ -203,6 +266,13 @@ export function buildLlmsFullTxt(): string {
       ...projectSection(project, "###"),
       "",
     ]),
+    "## Expertise",
+    "",
+    ...topics.flatMap((topic) => [...topicSection(topic), ""]),
+    "## Writing",
+    "",
+    ...notes.map((note) => `- [${note.title}](${url(`/writing/${note.slug}/markdown`)}): ${note.summary}`),
+    "",
     "## Advisory services",
     "",
     ...advisoryServices.map(

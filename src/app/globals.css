@@ -1366,6 +1366,154 @@ html.party-mode body {
     height: auto;
   }
 }
+/* expertise, writing and open source pages */
+.doc {
+  padding-block: clamp(28px, 4vw, 56px) clamp(56px, 8vw, 120px);
+}
+.doc-trail {
+  font-size: 14px;
+  color: var(--muted);
+}
+.doc h1 {
+  font-weight: 500;
+  font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 28px 0 0;
+  max-width: 16em;
+  text-wrap: balance;
+}
+.doc-intro {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  margin: 20px 0 0;
+  max-width: 38em;
+}
+.doc-meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 16px 0 0;
+}
+.doc > .doc-section:first-of-type,
+.doc article {
+  margin-top: clamp(36px, 5vw, 72px);
+}
+.doc article + .doc-section {
+  margin-top: 0;
+}
+.doc-section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px 24px;
+  border-top: 1px solid var(--line);
+  padding-block: 20px clamp(32px, 4vw, 56px);
+}
+.doc-section h2 {
+  grid-column: 1 / 5;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+}
+.doc-body {
+  grid-column: 5 / 12;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.doc-body > :first-child {
+  margin-top: 0;
+}
+.doc-body p {
+  margin: 0 0 16px;
+  max-width: 42em;
+}
+.doc-body h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.doc-body ul:not(.doc-links) {
+  list-style: disc;
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+  max-width: 42em;
+}
+.doc-body li + li {
+  margin-top: 8px;
+}
+.doc-body a,
+.doc-intro a,
+.doc-meta a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+.doc-body a:hover,
+.doc-intro a:hover,
+.doc-meta a:hover {
+  text-decoration-color: currentColor;
+}
+.doc code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.doc-body pre {
+  margin: 0 0 20px;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.doc-body pre code {
+  overflow-wrap: normal;
+}
+.doc-table {
+  overflow-x: auto;
+  margin: 0 0 20px;
+}
+.doc-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.doc-table :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.doc-table th {
+  font-weight: 500;
+  color: var(--muted);
+}
+.doc-links {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.doc-links small {
+  margin-left: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.doc-links p {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+.doc-links li + li {
+  margin-top: 14px;
+}
+@media (max-width: 820px) {
+  .doc-section :is(h2, .doc-body),
+  .doc-section h2 {
+    grid-column: 1 / -1;
+  }
+}
 .case-next {
   display: block;
   border-top: 1px solid var(--line);

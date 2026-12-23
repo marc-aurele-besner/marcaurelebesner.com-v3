@@ -11,6 +11,9 @@ export default function SiteFooter() {
         <nav aria-label="Portfolio pages">
           <Link className="u" href="/projects">All projects</Link>
           <Link className="u" href="/experience">Full experience</Link>
+          <Link className="u" href="/expertise">Expertise</Link>
+          <Link className="u" href="/writing">Writing</Link>
+          <Link className="u" href="/open-source">Open source</Link>
           <Link className="u" href="/advisory">Advisory</Link>
           <Link className="u" href="/contact">Contact</Link>
         </nav>

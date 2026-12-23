@@ -1,7 +1,9 @@
 import sitemap, { HUB_UPDATED_AT } from "./sitemap";
 import { siteConfig } from "@/config/site";
 import { experiences } from "@/config/experience";
+import { notes } from "@/config/notes";
 import { projects } from "@/config/projects";
+import { topics } from "@/config/topics";
 
 describe("sitemap", () => {
   it("should return the correct sitemap configuration", () => {
@@ -12,6 +14,11 @@ describe("sitemap", () => {
       `${siteConfig.url}/experience`,
       `${siteConfig.url}/advisory`,
       `${siteConfig.url}/contact`,
+      `${siteConfig.url}/expertise`,
+      `${siteConfig.url}/writing`,
+      `${siteConfig.url}/open-source`,
+      ...topics.map((topic) => `${siteConfig.url}/expertise/${topic.slug}`),
+      ...notes.map((note) => `${siteConfig.url}/writing/${note.slug}`),
       ...experiences.map((exp) => `${siteConfig.url}/experience/${exp.slug}`),
       ...projects
         .filter((project) => !project.noindex)
@@ -95,7 +102,7 @@ describe("sitemap", () => {
     }
   });
 
-  it("should not grow beyond 30 URLs", () => {
-    expect(sitemap().length).toBeLessThanOrEqual(30);
+  it("should not grow beyond 45 URLs", () => {
+    expect(sitemap().length).toBeLessThanOrEqual(45);
   });
 });

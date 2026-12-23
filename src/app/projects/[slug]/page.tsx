@@ -11,6 +11,9 @@ import {
 import { getProjectDetail } from "@/config/project-details";
 import ProjectDetails from "@/components/ProjectDetails";
 import ProjectGallery from "@/components/ProjectGallery";
+import RelatedReading from "@/components/RelatedReading";
+import { getNotesForProject } from "@/config/notes";
+import { getTopicsForProject } from "@/config/topics";
 import { getProjectShots } from "@/config/project-shots";
 import { siteConfig } from "@/config/site";
 import { BackToWork, CaseStudyPlate, NextCaseLink } from "@/components/CaseStudyPlate";
@@ -189,6 +192,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
       <ProjectDetails detail={getProjectDetail(slug)} />
       <ProjectGallery shots={getProjectShots(slug)} name={name} />
+      <RelatedReading topics={getTopicsForProject(slug)} notes={getNotesForProject(slug)} />
       {next && (
         <NextCaseLink slug={next.slug} className="case-next">
           <small>Next project</small>

@@ -1,5 +1,6 @@
 import { type ExperienceData, experiences } from "@/config/experience";
 import { displayName, type ProjectData } from "@/config/projects";
+import type { NoteData } from "@/config/notes";
 import { getProjectShots } from "@/config/project-shots";
 import { siteConfig } from "@/config/site";
 import { toIsoMonthOrYear } from "@/utils/date";
@@ -167,7 +168,7 @@ export function experiencePageJsonLd(exp: ExperienceData): JsonLdNode {
 }
 
 export function portfolioCollectionJsonLd(
-  path: "/projects" | "/experience",
+  path: `/${string}`,
   name: string,
   description: string,
   entries: ReadonlyArray<{ name: string; path: string }>,
@@ -265,6 +266,44 @@ export function caseStudyJsonLd(project: ProjectData): JsonLdNode {
     author: personReference(),
     ...(images.length > 0 && { image: images }),
     ...(references.length > 0 && { citation: references }),
+  };
+}
+
+/** A technical note, dated and tied to the site's author and its sources. */
+export function noteJsonLd(note: NoteData): JsonLdNode {
+  const url = `${siteConfig.url}/writing/${note.slug}`;
+  return {
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: url,
+    isPartOf: { "@id": WEBSITE_ID },
+    headline: note.title,
+    description: note.description,
+    inLanguage: "en",
+    datePublished: note.published,
+    dateModified: note.updated,
+    image: `${siteConfig.url}/opengraph-image`,
+    author: personReference(),
+    publisher: personReference(),
+    citation: note.sources.map((source) => source.href),
+  };
+}
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+/** FAQPage node. Only use it for questions that are visible on the page. */
+export function faqPageJsonLd(faqs: ReadonlyArray<FaqEntry>): JsonLdNode {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
   };
 }
 
