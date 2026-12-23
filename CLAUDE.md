@@ -38,6 +38,12 @@ Content is centralized in config files, not hardcoded in components:
 - `src/config/projects.ts` - Project data with `ProjectData` interface (slug, title, summary, badges, featured flag). Projects in the home grid also have a `card` (tagline, year, role, stack, plate colours, optional clip) and are listed in `selectedWorkSlugs`
 - `src/config/experience.ts` - Work experience with `ExperienceData` interface (slug, title, company, skills, isWeb3 flag). The optional `listing` holds the shorter copy shown on the home page
 
+- `src/config/topics.ts` - Expertise pages. Each topic lists the projects and roles that back it; add one only when at least three indexable case studies support it
+- `src/config/notes.ts` - Technical notes for `/writing`, the RSS feed and their Markdown versions. Cite sources, and change `updated` only when the content changes
+- `src/config/open-source.ts` - Repositories for `/open-source`; npm packages come from `project-details.ts`
+
+Copy in `topics.ts` and `notes.ts` is inline Markdown (`code` and `[links](/path)`), rendered by `InlineText`.
+
 ### Page Structure
 
 The home page (`src/app/page.tsx`) renders: `Hero` (pinned, with the WebGL `PointField`) → `WorkGrid` (#work) → `ExperienceList` (#experience) → `ContactSection` (#contact). Data comes from the config files.
@@ -45,6 +51,10 @@ The home page (`src/app/page.tsx`) renders: `Hero` (pinned, with the WebGL `Poin
 Dynamic routes:
 - `/projects/[slug]` - Case-study pages generated from `projects.ts`; the plate animates between the grid and the case study (`utils/plateFlip.ts`)
 - `/experience/[slug]` - Experience detail pages generated from `experience.ts`
+- `/expertise/[slug]` - Topic pages generated from `topics.ts`
+- `/writing/[slug]` - Notes generated from `notes.ts`, with `/writing/[slug]/markdown` and `/feed.xml`
+
+These pages and `/open-source` share the `DocPage` layout (`.doc` classes in `globals.css`). A new indexable route also needs an entry in `.discoverability/intents.json`, which CI checks against the sitemap.
 
 Project clips live in `public/videos/<file>-<light|dark>.mp4` (+ `.webm`, `-poster.jpg`); `ProjectMedia` always shows the one matching the theme.
 

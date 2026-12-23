@@ -5,6 +5,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import DateRange from "@/components/DateRange";
 import ExperiencePositions from "@/components/ExperiencePositions";
 import GlassCard from "@/components/GlassCard";
+import RelatedReading from "@/components/RelatedReading";
+import { getTopicsForRole } from "@/config/topics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { locationRepeatsType, workTypeLabel } from "@/utils/location";
@@ -196,6 +198,10 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
           </div>
         </div>
       </GlassCard>
+
+      <div className="mt-10">
+        <RelatedReading topics={getTopicsForRole(slug)} />
+      </div>
 
       <nav className="flex justify-between mt-8 gap-4" aria-label="Experience navigation">
         {prevExperience ? (

@@ -1,6 +1,8 @@
 export interface ProjectData {
   slug: string;
   title: string;
+  /** Search title: the name plus what the project is. Falls back to `title`. */
+  seoTitle?: string;
   summary: string;
   description: string;
   highlights?: string[];
@@ -57,6 +59,7 @@ export const projects: ProjectData[] = [
   {
     slug: "antler-labs",
     title: "Antler Labs",
+    seoTitle: "Antler Labs: product engineering studio for AI and developer tools",
     summary:
       "Independent product engineering studio building software across AI, infrastructure and developer tools.",
     description:
@@ -91,6 +94,7 @@ export const projects: ProjectData[] = [
   {
     slug: "vibeinprod",
     title: "VibeInProd",
+    seoTitle: "VibeInProd: AI code audits and codebase stabilization",
     summary:
       "AI codebase stabilization service for seed to Series A startups scaling beyond prototype.",
     description:
@@ -107,7 +111,7 @@ export const projects: ProjectData[] = [
     role:
       "I run the service: clients work directly with me on the audit and the cleanup. I also built the vibeinprod.com site.",
     outcome:
-      "Three offers are live: a free Mini Cleanup Report on the top five AI-code risks, an AI Code Audit Sprint that ends in a prioritized roadmap, and a Stabilization Week of hands-on cleanup.",
+      "Three offers are live: a free Code Health Report on the top five AI-code risks, an AI Code Audit Sprint that ends in a prioritized roadmap, and a Stabilization Week of hands-on cleanup.",
     imageSrc: "/images/projects/vibeinprod.png",
     imageAlt:
       "VibeInProd — AI codebase stabilization dashboard for startups scaling beyond prototype",
@@ -115,7 +119,7 @@ export const projects: ProjectData[] = [
     badges: ["TypeScript", "Next.js", "React", "AI", "Consulting"],
     projectType: "personal",
     featured: true,
-    updatedAt: "2025-09",
+    updatedAt: "2026-12",
     card: {
       tagline: "Stabilizing AI-written codebases for startups past the prototype",
       year: "2025",
@@ -128,6 +132,7 @@ export const projects: ProjectData[] = [
   {
     slug: "opendrift",
     title: "OpenDrift",
+    seoTitle: "OpenDrift: ranked LLM answers with Verbalized Sampling",
     summary:
       "AI tool revealing the full spectrum of possible LLM responses using Verbalized Sampling.",
     description:
@@ -164,6 +169,7 @@ export const projects: ProjectData[] = [
   {
     slug: "repovitals",
     title: "RepoVitals",
+    seoTitle: "RepoVitals: score a repository for AI coding agents",
     summary:
       "Scores how well a repository is set up for AI coding agents.",
     description:
@@ -195,6 +201,7 @@ export const projects: ProjectData[] = [
   {
     slug: "bedtimewhitepaper",
     title: "Bedtime Whitepaper",
+    seoTitle: "Bedtime Whitepaper: crypto whitepapers as bedtime stories",
     summary:
       "Crypto whitepapers retold as bedtime stories. Satire for adults.",
     description:
@@ -225,6 +232,7 @@ export const projects: ProjectData[] = [
   {
     slug: "circus-connect",
     title: "CircusConnect",
+    seoTitle: "CircusConnect: open knowledge base for circus arts",
     summary:
       "Open, community-driven knowledge base and directory for circus arts.",
     description:
@@ -261,6 +269,7 @@ export const projects: ProjectData[] = [
   {
     slug: "mymultisig",
     title: "MyMultisig",
+    seoTitle: "MyMultisig: open-source EVM multisig wallet",
     summary: "Create and manage multisig wallets with a simple interface.",
     description:
       "A simple web app that allows you to create and manage multisig wallets.",
@@ -295,6 +304,7 @@ export const projects: ProjectData[] = [
   {
     slug: "chaptrly",
     title: "Chaptrly",
+    seoTitle: "Chaptrly: AI book writing and formatting for Amazon KDP",
     summary:
       "AI-powered book production: from idea to KDP-ready manuscript.",
     description:
@@ -330,6 +340,7 @@ export const projects: ProjectData[] = [
   {
     slug: "channlize",
     title: "Channlize",
+    seoTitle: "Channlize: website chat and support answered in Slack",
     summary:
       "Slack-native customer support: website chat and contact forms answered in Slack threads.",
     description:
@@ -364,12 +375,13 @@ export const projects: ProjectData[] = [
   {
     slug: "skillable",
     title: "Skillable",
+    seoTitle: "Skillable: open-source skills for AI coding agents",
     summary:
       "Open-source library of Agent Skills for Claude Code, Cursor, Codex, and GitHub Copilot.",
     description:
       "Skillable is a free, MIT-licensed collection of SKILL.md playbooks that teach AI coding agents repeatable developer workflows: sweeping dependency PRs, fixing failing CI, shipping GitHub issues, expert code review, persona testing, SEO, and wireframes. Installable with the skills CLI.",
     highlights: [
-      "Dozens of open Agent Skills in plain markdown",
+      "160 open Agent Skills in plain markdown",
       "Works with Claude Code, Cursor, Codex, and Copilot",
       "Changes delivered as branches and pull requests",
       "Read-only expert, persona, and panel reviews",
@@ -387,7 +399,7 @@ export const projects: ProjectData[] = [
     badges: ["Python", "AI Agents", "Open Source", "Developer Tools"],
     projectType: "personal",
     featured: true,
-    updatedAt: "2025-04",
+    updatedAt: "2026-12",
     card: {
       tagline: "Open-source skills for AI coding agents",
       year: "2025",
@@ -399,6 +411,7 @@ export const projects: ProjectData[] = [
   {
     slug: "payxor",
     title: "PayXor",
+    seoTitle: "PayXor: stablecoin payments with EIP-712 signed quotes",
     summary:
       "Reusable on-chain payment and entitlement system for EVM-based Web3 applications.",
     description:
@@ -435,6 +448,7 @@ export const projects: ProjectData[] = [
   {
     slug: "eternal-mint",
     title: "EternalMint",
+    seoTitle: "EternalMint: NFTs with on-chain image and metadata",
     summary:
       "Mint NFTs with permanent on-chain storage: no IPFS dependency, no disappearing art.",
     description:
@@ -471,6 +485,7 @@ export const projects: ProjectData[] = [
   {
     slug: "ai3-info",
     title: "AI3.info",
+    seoTitle: "AI3.info: live Autonomys network stats in 3D",
     summary:
       "Real-time blockchain analytics through an immersive 3D interface powered by Auto SDK.",
     description:
@@ -512,6 +527,7 @@ export const projects: ProjectData[] = [
   {
     slug: "astral-block-explorer",
     title: "Astral Block Explorer",
+    seoTitle: "Astral: block explorer and indexers for Autonomys",
     summary:
       "Production block explorer with staking, operator management, and wallet integrations.",
     description:
@@ -548,6 +564,7 @@ export const projects: ProjectData[] = [
   {
     slug: "fileonchain",
     title: "FileOnChain",
+    seoTitle: "FileOnChain: verifiable evidence for files and AI agent runs",
     summary:
       "Seal any file or AI-agent run into portable evidence anyone can verify. Open protocol, local verifier, hash-only by default.",
     description:
@@ -569,11 +586,11 @@ export const projects: ProjectData[] = [
     imageAlt:
       "FileOnChain — seal any file or AI-agent run into portable evidence anyone can verify",
     link: "https://fileonchain.org/",
-    repoLink: "https://github.com/marc-aurele-besner/consensus-hackathon-2024",
+    repoLink: "https://github.com/FileOnchain/fileonchain-org",
     badges: ["TypeScript", "Polkadot.js", "IPLD", "Blockchain"],
     projectType: "personal",
     featured: true,
-    updatedAt: "2024-05",
+    updatedAt: "2026-12",
     card: {
       tagline: "Verifiable evidence for files and AI-agent runs",
       year: "2024",
@@ -586,6 +603,7 @@ export const projects: ProjectData[] = [
   {
     slug: "autonomys-auto-sdk",
     title: "Autonomys Auto-SDK",
+    seoTitle: "Autonomys Auto-SDK: TypeScript SDK for blockchain apps",
     summary:
       "TypeScript SDK powering most apps on Autonomys. Beginner-friendly, production-ready.",
     description:
@@ -623,6 +641,7 @@ export const projects: ProjectData[] = [
   {
     slug: "oamo",
     title: "Oamo App",
+    seoTitle: "Oamo: Web3 app with wallet sign-in and decentralized identity",
     summary:
       "Full-stack Web3 platform with wallet auth, smart contracts, and decentralized identity.",
     description:

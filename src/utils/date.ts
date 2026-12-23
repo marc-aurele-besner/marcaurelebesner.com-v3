@@ -58,6 +58,12 @@ export function toIsoMonthOrYear(label: string): string | null {
   return `${year}-${monthNumber}`;
 }
 
+/** Format an ISO-8601 day ("2026-12-23") as "Dec 23, 2026", without time zone shifts. */
+export function formatDay(day: string): string {
+  const [year, month, date] = day.split("-").map(Number);
+  return `${MONTHS[month - 1]} ${date}, ${year}`;
+}
+
 /**
  * "Present" label used for ongoing engagements. Exposed so components can
  * use the same constant in markup and tests.

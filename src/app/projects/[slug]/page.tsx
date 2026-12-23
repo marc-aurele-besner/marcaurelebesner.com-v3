@@ -11,6 +11,9 @@ import {
 import { getProjectDetail } from "@/config/project-details";
 import ProjectDetails from "@/components/ProjectDetails";
 import ProjectGallery from "@/components/ProjectGallery";
+import RelatedReading from "@/components/RelatedReading";
+import { getNotesForProject } from "@/config/notes";
+import { getTopicsForProject } from "@/config/topics";
 import { getProjectShots } from "@/config/project-shots";
 import { siteConfig } from "@/config/site";
 import { BackToWork, CaseStudyPlate, NextCaseLink } from "@/components/CaseStudyPlate";
@@ -45,12 +48,15 @@ export async function generateMetadata({
     };
   }
 
-  const title = project.title;
-  const description = project.summary;
+  const title = project.seoTitle ?? project.title;
+  // Keep the <title> within 70 characters: drop the site-name suffix when it would overflow.
+  const pageTitle =
+    `${title} | ${siteConfig.name}`.length > 70 ? { absolute: title } : title;
+  const description = `${project.summary} A case study by ${siteConfig.name}.`;
   const url = `/projects/${slug}`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     keywords: [
       project.title,
@@ -63,7 +69,7 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       ...(isProjectIndexable(project) && {
-        types: { "text/markdown": [{ url: `${url}/markdown`, title: `${title} case study` }] },
+        types: { "text/markdown": [{ url: `${url}/markdown`, title: `${project.title} case study` }] },
       }),
     },
     ...(isProjectIndexable(project)
@@ -186,6 +192,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
       <ProjectDetails detail={getProjectDetail(slug)} />
       <ProjectGallery shots={getProjectShots(slug)} name={name} />
+      <RelatedReading topics={getTopicsForProject(slug)} notes={getNotesForProject(slug)} />
       {next && (
         <NextCaseLink slug={next.slug} className="case-next">
           <small>Next project</small>

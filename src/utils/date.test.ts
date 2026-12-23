@@ -3,6 +3,7 @@ import {
   toIsoMonthOrYear,
   isPresentLabel,
   getMonthAbbreviations,
+  formatDay,
 } from "./date";
 
 describe("toIsoMonthOrYear", () => {
@@ -25,6 +26,13 @@ describe("toIsoMonthOrYear", () => {
 
   it("returns null for an unknown month abbreviation", () => {
     expect(toIsoMonthOrYear("Foo 2024")).toBeNull();
+  });
+});
+
+describe("formatDay", () => {
+  it("formats an ISO day", () => {
+    expect(formatDay("2026-12-23")).toBe("Dec 23, 2026");
+    expect(formatDay("2026-01-05")).toBe("Jan 5, 2026");
   });
 });
 

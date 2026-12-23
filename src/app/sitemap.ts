@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { experiences } from "@/config/experience";
+import { notes, notesUpdatedAt } from "@/config/notes";
+import { openSourceUpdatedAt } from "@/config/open-source";
 import { isProjectIndexable, projects } from "@/config/projects";
+import { topics } from "@/config/topics";
 
 /**
  * Parse an ISO-8601 month string (YYYY-MM) into a Date. Falls back to
@@ -21,7 +24,7 @@ function parseMonth(value: string, fallback: Date = new Date()): Date {
  * stays stable across deploys that do not touch content.
  */
 export const HUB_UPDATED_AT = {
-  advisory: "2026-07",
+  advisory: "2026-12",
   contact: "2026-07",
 } as const;
 
@@ -83,6 +86,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const noteDate = (day: string) => new Date(`${day}T00:00:00Z`);
+  const contentPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/expertise`,
+      lastModified: latestMonth(topics.map((topic) => topic.updatedAt)),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...topics.map((topic) => ({
+      url: `${baseUrl}/expertise/${topic.slug}`,
+      lastModified: parseMonth(topic.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${baseUrl}/writing`,
+      lastModified: noteDate(notesUpdatedAt),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...notes.map((note) => ({
+      url: `${baseUrl}/writing/${note.slug}`,
+      lastModified: noteDate(note.updated),
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${baseUrl}/open-source`,
+      lastModified: parseMonth(openSourceUpdatedAt),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+  ];
+
   // Experience pages — use the per-entry updatedAt for accurate freshness.
   const experiencePages: MetadataRoute.Sitemap = experiences.map((exp) => ({
     url: `${baseUrl}/experience/${exp.slug}`,
@@ -102,5 +139,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  return [...staticPages, ...experiencePages, ...projectPages];
+  return [...staticPages, ...contentPages, ...experiencePages, ...projectPages];
 }

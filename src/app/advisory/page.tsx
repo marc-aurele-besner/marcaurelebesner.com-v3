@@ -7,9 +7,10 @@ import {
   advisoryServicesJsonLd,
 } from "@/utils/jsonld";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Advisory",
+  title: "AI and Web3 engineering advisory",
   description:
     "Web3 and AI advisory with Marc-Aurèle Besner: smart contract architecture, SDKs and DevTooling, and engineering strategy. Hourly, retainer, or project-based.",
   keywords: [
@@ -153,6 +154,14 @@ export default function AdvisoryPage() {
               <p className="text-sm text-slate-600 dark:text-grayTone leading-relaxed">
                 {service.description}
               </p>
+              {service.topic && (
+                <Link
+                  href={`/expertise/${service.topic}`}
+                  className="link-sweep inline-block mt-3 py-1 text-sm font-medium text-[var(--accent)]"
+                >
+                  See related work<span className="sr-only">: {service.name}</span>
+                </Link>
+              )}
             </li>
           ))}
         </ul>

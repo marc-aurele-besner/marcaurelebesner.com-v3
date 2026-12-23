@@ -13,7 +13,7 @@ const description =
   "Career timeline of Marc-Aurèle Besner — Web3, AI, and developer-tooling roles across Autonomys, Oamo, Gluwa, and more.";
 
 export const metadata: Metadata = {
-  title: "Experience",
+  title: "AI and Web3 engineering experience",
   description,
   keywords: [
     "Web3 Experience",
