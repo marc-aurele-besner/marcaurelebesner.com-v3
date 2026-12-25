@@ -29,6 +29,67 @@ export interface TopicData {
 /** Areas of work, each backed by shipped projects, published packages or roles. */
 export const topics: TopicData[] = [
   {
+    slug: "ai-product-engineering",
+    name: "AI product engineering",
+    seoTitle: "AI product engineering: LLM products I have shipped",
+    description:
+      "AI products built by Marc-Aurèle Besner: ranked LLM answers, multi-step book writing and signed evidence of agent runs, with the design choices behind them.",
+    intro:
+      "I build products on top of language models and take them from prototype to production. OpenDrift, Chaptrly and FileOnChain each deal with a different weakness of AI output: sameness, quality over a long text, and trust.",
+    updatedAt: "2026-12",
+    sections: [
+      {
+        heading: "More than one answer",
+        paragraphs: [
+          "A model gives its most typical answer by default. [OpenDrift](/projects/opendrift) asks for several answers with an estimated probability for each, and ranks them from conventional to unusual. The method is called Verbalized Sampling, and the product's blog explains [how it works](https://opendrift.app/blog/how-verbalized-sampling-works).",
+          "Models do not always follow an output format, so the SDK includes fallbacks for replies that ignore it. The function that sends the request is a parameter, which lets the same code run against the OpenDrift API or a provider you call yourself.",
+        ],
+      },
+      {
+        heading: "Long work, in reviewed steps",
+        paragraphs: [
+          "One prompt cannot write a good book. [Chaptrly](/projects/chaptrly) splits the job into an outline, chapters, eight review passes and an export formatted for Amazon KDP.",
+          "The author chooses how much the AI does, and every change is kept in an edit history. The same structure suits other long tasks: small steps, a check after each one, and a person who can step in.",
+        ],
+      },
+      {
+        heading: "Evidence of what an agent did",
+        paragraphs: [
+          "When an agent produces a report or a deployment, someone may later need to know what ran and whether the result was changed. [FileOnChain](/projects/fileonchain) records an agent run as a signed evidence file that anyone can check locally.",
+          "Prompts and tool data are stored as hashes by default, so the record can be shared without exposing them. The [agent evidence page](https://fileonchain.org/agent-evidence) describes the format.",
+        ],
+      },
+      {
+        heading: "Questions to ask before launch",
+        paragraphs: ["A short checklist for any product built on a language model:"],
+        points: [
+          "What happens when the model ignores the format, times out or refuses?",
+          "Who pays for each request, and what stops one user from running up the bill?",
+          "Which actions need a person to approve them?",
+          "Can the team change the model without rewriting the product?",
+        ],
+      },
+    ],
+    work: [
+      { slug: "opendrift", text: "Ranked answers from many models, as an app, an SDK and an API." },
+      { slug: "chaptrly", text: "A book pipeline with outlines, chapters, reviews and export." },
+      { slug: "fileonchain", text: "Signed, portable evidence of AI agent runs." },
+    ],
+    roles: ["antler-labs"],
+    faqs: [
+      {
+        question: "What does an AI product engineer do?",
+        answer:
+          "Builds the whole product around a model: the interface, the prompts and parsing, error handling, cost limits, storage and deployment. Training models is usually a different job.",
+      },
+      {
+        question: "Can you help with an AI prototype that already exists?",
+        answer:
+          "Yes. I work on AI products from prototype to production, either as an advisor or hands-on. If the main problem is code written by AI tools, VibeInProd is the service I run for that.",
+      },
+    ],
+  },
+  {
     slug: "mcp-servers",
     name: "MCP servers",
     seoTitle: "MCP server development: servers I have built",
@@ -110,11 +171,18 @@ export const topics: TopicData[] = [
       {
         heading: "Testing and tooling",
         paragraphs: [
-          "The MyMultisig contracts are tested with both Hardhat and Foundry, and I used the two together at Gluwa. I also maintain two open-source tools for that workflow.",
+          "The MyMultisig contracts are tested with both Hardhat and Foundry, and I used the two together at Gluwa. The setup is described in [using Hardhat and Foundry in the same repository](/writing/hardhat-and-foundry-together). I also maintain two open-source tools for that workflow.",
         ],
         points: [
           "[hardhat-awesome-cli](https://github.com/marc-aurele-besner/hardhat-awesome-cli) is an interactive command line for running Hardhat tests, scripts and deployments.",
           "[foundry-test-utility](https://github.com/marc-aurele-besner/foundry-test-utility) is a set of test helpers for Foundry.",
+        ],
+      },
+      {
+        heading: "Addresses and account abstraction",
+        paragraphs: [
+          "MyMultisig wallets can be created with CREATE2, so a wallet can have [the same address on several chains](/writing/create2-multisig-address) and the app can show it before deployment.",
+          "The extended wallet also accepts ERC-4337 operations. Public bundlers restrict what a wallet may read, which affects [multisigs owned by other contracts](/writing/erc-4337-multisig-contract-owners).",
         ],
       },
     ],
@@ -145,7 +213,7 @@ export const topics: TopicData[] = [
     description:
       "How Marc-Aurèle Besner makes repositories work with Claude Code, Cursor, Codex and Copilot: open-source skills, repository scoring and audits of AI-written code.",
     intro:
-      "I build tools that make AI coding agents more reliable: a library of 160 reusable skills, a scanner that scores how ready a repository is, and a service that cleans up AI-written code.",
+      "I build tools that make AI coding agents more reliable: a library of 161 reusable skills, a scanner that scores how ready a repository is, and a service that cleans up AI-written code.",
     updatedAt: "2026-12",
     sections: [
       {
@@ -153,6 +221,7 @@ export const topics: TopicData[] = [
         paragraphs: [
           "An agent does not know how a team triages dependency updates or what \"fix CI\" means in its repository. [Skillable](/projects/skillable) packages those routines as `SKILL.md` files that Claude Code, Cursor, Codex and GitHub Copilot can load.",
           "Changes arrive as a branch and a pull request, so a person still reviews them. The expert and persona reviews are read-only.",
+          "Every installed skill also takes up context. I measured that cost in [what 161 Agent Skills cost in context](/writing/agent-skills-context-cost).",
         ],
       },
       {
@@ -175,7 +244,7 @@ export const topics: TopicData[] = [
       },
     ],
     work: [
-      { slug: "skillable", text: "160 open-source Agent Skills, installed with one command." },
+      { slug: "skillable", text: "161 open-source Agent Skills, installed with one command." },
       { slug: "repovitals", text: "Scores a repository for coding agents and lists the fixes." },
       { slug: "vibeinprod", text: "Audits and stabilizes AI-written codebases." },
     ],
@@ -246,6 +315,66 @@ export const topics: TopicData[] = [
         question: "Can you build an SDK for an existing API?",
         answer:
           "Yes. SDK and developer tooling work is one of my advisory services, either as a review of an existing package or as hands-on development.",
+      },
+    ],
+  },
+  {
+    slug: "nextjs-development",
+    name: "Next.js and React applications",
+    seoTitle: "Next.js and React development: apps in production",
+    description:
+      "Next.js and React work by Marc-Aurèle Besner: a block explorer moved from a single-page app, 3D dashboards, a React chat SDK and search-friendly rendering.",
+    intro:
+      "I use Next.js and React for most of the products I ship, from the Autonomys Network block explorer to small 3D dashboards. This page also covers server-rendered HTML, which is what search engines, AI agents and slow phones receive first.",
+    updatedAt: "2026-12",
+    sections: [
+      {
+        heading: "From a single-page app to Next.js",
+        paragraphs: [
+          "At Autonomys I owned the migration of the [Astral block explorer](/projects/astral-block-explorer) from a React single-page app to Next.js. It read indexed chain data through GraphQL with Apollo Client.",
+        ],
+      },
+      {
+        heading: "3D that still works as a page",
+        paragraphs: [
+          "[AI3.info](/projects/ai3-info) shows live network figures in a React Three Fiber scene. The same figures are in the page as plain HTML, so the site works without WebGL and can be read by a crawler.",
+        ],
+      },
+      {
+        heading: "React as a product",
+        paragraphs: [
+          "[Channlize](/projects/channlize) ships as a React package that adds a chat widget to a website. A separate core client keeps React out of servers and scripts that do not need it.",
+        ],
+      },
+      {
+        heading: "Pages that can be read without JavaScript",
+        paragraphs: [
+          "This site is a Next.js App Router project, and its [source is public](https://github.com/marc-aurele-besner/marcaurelebesner.com-v3). I wrote down what I learned from making it readable to search engines and AI agents:",
+        ],
+        points: [
+          "[How `loading.tsx` can hide static content](/writing/nextjs-loading-hidden-html), with measurements from two builds.",
+          "[SEO regression tests in CI](/writing/seo-regression-tests-nextjs) that check the final HTML of every page.",
+          "[llms.txt and Markdown pages](/writing/nextjs-llms-txt-markdown) generated from the same data as the site.",
+        ],
+      },
+    ],
+    work: [
+      { slug: "astral-block-explorer", text: "A production explorer moved from a React single-page app to Next.js." },
+      { slug: "ai3-info", text: "Live network figures in 3D, with an HTML version." },
+      { slug: "circus-connect", text: "A community knowledge base in English and French." },
+      { slug: "channlize", text: "A React SDK and the product behind it." },
+    ],
+    roles: ["antler-labs", "autonomys", "oamo"],
+    faqs: [
+      {
+        question: "Is a static Next.js page always readable without JavaScript?",
+        answer:
+          "No. A loading.tsx file or a Suspense boundary can leave the content in a hidden element until JavaScript runs, even on a page generated at build time. Check the raw HTML of your longest pages.",
+      },
+      {
+        question: "Can you move a React single-page app to Next.js?",
+        answer:
+          "Yes. I did this for the Astral block explorer at Autonomys, and I take on similar work as an advisor or hands-on engineer.",
       },
     ],
   },

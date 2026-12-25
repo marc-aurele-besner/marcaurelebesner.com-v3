@@ -5,7 +5,7 @@ import { JsonLdScript, breadcrumbListJsonLd, portfolioCollectionJsonLd } from "@
 import { pageMetadata } from "@/utils/page-metadata";
 
 const description =
-  "What Marc-Aurèle Besner builds, with the evidence: MCP servers, Solidity contracts, tools for AI coding agents, TypeScript SDKs and blockchain indexers.";
+  "What Marc-Aurèle Besner builds, with the evidence: AI products, MCP servers, Solidity contracts, coding-agent tools, TypeScript SDKs, indexers and Next.js apps.";
 
 export const metadata = pageMetadata({
   title: "Engineering expertise: AI, SDKs and Web3",
@@ -34,7 +34,7 @@ export default function ExpertisePage() {
     <DocPage
       trail={[{ label: "Home", href: "/" }, { label: "Expertise" }]}
       title="Expertise"
-      intro="Five areas I work in. Each page lists the projects, packages and roles behind it, so you can check the work instead of taking my word for it."
+      intro="Seven areas I work in. Each page lists the projects, packages and roles behind it, so you can check the work instead of taking my word for it."
     >
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
       <DocSection heading="Areas">

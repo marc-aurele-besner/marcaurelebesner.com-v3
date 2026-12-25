@@ -381,7 +381,7 @@ export const projects: ProjectData[] = [
     description:
       "Skillable is a free, MIT-licensed collection of SKILL.md playbooks that teach AI coding agents repeatable developer workflows: sweeping dependency PRs, fixing failing CI, shipping GitHub issues, expert code review, persona testing, SEO, and wireframes. Installable with the skills CLI.",
     highlights: [
-      "160 open Agent Skills in plain markdown",
+      "161 open Agent Skills in plain markdown",
       "Works with Claude Code, Cursor, Codex, and Copilot",
       "Changes delivered as branches and pull requests",
       "Read-only expert, persona, and panel reviews",

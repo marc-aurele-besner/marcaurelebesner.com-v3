@@ -24,7 +24,7 @@ const repo = (name: string) => `https://github.com/marc-aurele-besner/${name}`;
 const packageProjects = ["mymultisig", "payxor", "channlize", "opendrift", "autonomys-auto-sdk"];
 
 const repositories: OpenSourceItem[] = [
-  { name: "skillable", href: repo("skillable"), text: "160 Agent Skills for Claude Code, Cursor, Codex and GitHub Copilot." },
+  { name: "skillable", href: repo("skillable"), text: "161 Agent Skills for Claude Code, Cursor, Codex and GitHub Copilot." },
   { name: "prompts", href: repo("prompts"), text: "A collection of AI prompts for giving a model the right context." },
   { name: "hardhat-awesome-cli", href: repo("hardhat-awesome-cli"), text: "An interactive command line for Hardhat tests, scripts and deployments." },
   { name: "foundry-test-utility", href: repo("foundry-test-utility"), text: "Test helpers for Foundry projects." },

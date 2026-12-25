@@ -24,7 +24,7 @@ export function buildFeed(): string {
   <channel>
     <title>${escapeXml(siteConfig.name)}: writing</title>
     <link>${siteConfig.url}/writing</link>
-    <description>Technical notes on AI agents, smart contracts and developer tools.</description>
+    <description>Technical notes on AI agents, smart contracts, Next.js and developer tools.</description>
     <language>en</language>
     <lastBuildDate>${rfc822(notesUpdatedAt)}</lastBuildDate>
     <atom:link href="${siteConfig.url}/feed.xml" rel="self" type="application/rss+xml"/>
