@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: TopicPageProps): Promise<Meta
     title: topic.seoTitle,
     description: topic.description,
     path: `/expertise/${topic.slug}`,
+    ownImage: true,
   });
 }
 

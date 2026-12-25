@@ -1,6 +1,6 @@
 import { DocLinks, DocPage, DocSection } from "@/components/DocPage";
 import InlineText from "@/components/InlineText";
-import { type NoteBlock, getNoteBySlug, notes } from "@/config/notes";
+import { type NoteBlock, getNoteBySlug, getRelatedNotes, notes } from "@/config/notes";
 import { displayName, getProjectBySlug } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 import { getTopicBySlug } from "@/config/topics";
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
     description: note.description,
     path,
     article: note,
+    ownImage: true,
     types: { "text/markdown": [{ url: `${path}/markdown`, title: note.title }] },
   });
 }
@@ -56,7 +57,7 @@ function Block({ block }: { block: NoteBlock }) {
             <tbody>
               {block.rows.map((row) => (
                 <tr key={row[0]}>
-                  {row.map((cell) => <td key={cell}><InlineText text={cell} /></td>)}
+                  {row.map((cell, column) => <td key={column}><InlineText text={cell} /></td>)}
                 </tr>
               ))}
             </tbody>
@@ -74,6 +75,11 @@ export default async function NotePage({ params }: NotePageProps) {
   }
 
   const related = [
+    ...getRelatedNotes(note).map(({ slug, title, description }) => ({
+      href: `/writing/${slug}`,
+      label: title,
+      text: description,
+    })),
     ...note.projects.flatMap((slug) => {
       const project = getProjectBySlug(slug);
       return project
@@ -108,7 +114,7 @@ export default async function NotePage({ params }: NotePageProps) {
       intro={note.summary}
       meta={
         <>
-          By <Link href="/">{siteConfig.name}</Link>, published{" "}
+          By <Link href="/about">{siteConfig.name}</Link>, published{" "}
           <time dateTime={note.published}>{formatDay(note.published)}</time>
           {note.updated !== note.published && (
             <>, updated <time dateTime={note.updated}>{formatDay(note.updated)}</time></>

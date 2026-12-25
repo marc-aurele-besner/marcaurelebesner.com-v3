@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { buildFeed } from "@/utils/feed";
 import NotePage, { generateMetadata, generateStaticParams } from "./[slug]/page";
 import { GET } from "./[slug]/markdown/route";
+import HomeNotes from "@/components/HomeNotes";
 import WritingPage from "./page";
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
@@ -15,6 +16,12 @@ describe("writing", () => {
       expect(screen.getByRole("link", { name: note.title })).toHaveAttribute("href", `/writing/${note.slug}`);
     }
     expect(generateStaticParams()).toHaveLength(notes.length);
+  });
+
+  it("shows the latest notes on the home page and links to the rest", () => {
+    render(<HomeNotes />);
+    expect(screen.getByRole("link", { name: notes[0].title })).toHaveAttribute("href", `/writing/${notes[0].slug}`);
+    expect(screen.getByRole("link", { name: `All ${notes.length} notes` })).toHaveAttribute("href", "/writing");
   });
 
   it("renders a note with its answer, date, code, table and sources", async () => {

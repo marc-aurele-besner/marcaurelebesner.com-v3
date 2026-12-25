@@ -24,6 +24,7 @@ function parseMonth(value: string, fallback: Date = new Date()): Date {
  * stays stable across deploys that do not touch content.
  */
 export const HUB_UPDATED_AT = {
+  about: "2026-12",
   advisory: "2026-12",
   contact: "2026-07",
 } as const;
@@ -44,11 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const experienceUpdatedAt = latestMonth(experiences.map((e) => e.updatedAt));
   const advisoryUpdatedAt = parseMonth(HUB_UPDATED_AT.advisory);
   const contactUpdatedAt = parseMonth(HUB_UPDATED_AT.contact);
+  const noteDate = (day: string) => new Date(`${day}T00:00:00Z`);
   const homeUpdatedAt = new Date(
     Math.max(
       projectsUpdatedAt.getTime(),
       experienceUpdatedAt.getTime(),
       advisoryUpdatedAt.getTime(),
+      noteDate(notesUpdatedAt).getTime(),
     ),
   );
 
@@ -86,8 +89,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const noteDate = (day: string) => new Date(`${day}T00:00:00Z`);
   const contentPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/about`,
+      lastModified: latestMonth([HUB_UPDATED_AT.about, ...experiences.map((e) => e.updatedAt)]),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     {
       url: `${baseUrl}/expertise`,
       lastModified: latestMonth(topics.map((topic) => topic.updatedAt)),

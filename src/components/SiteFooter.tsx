@@ -9,6 +9,7 @@ export default function SiteFooter() {
           © {new Date().getFullYear()} {siteConfig.name}
         </span>
         <nav aria-label="Portfolio pages">
+          <Link className="u" href="/about">About</Link>
           <Link className="u" href="/projects">All projects</Link>
           <Link className="u" href="/experience">Full experience</Link>
           <Link className="u" href="/expertise">Expertise</Link>

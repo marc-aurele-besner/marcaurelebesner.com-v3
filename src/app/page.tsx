@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactSection from "@/components/ContactSection";
 import ExperienceList from "@/components/ExperienceList";
+import HomeNotes from "@/components/HomeNotes";
 import Hero from "@/components/Hero";
 import WorkGrid from "@/components/WorkGrid";
 import { experiences } from "@/config/experience";
@@ -38,6 +39,7 @@ export default function HomePage() {
           leadMuted={siteConfig.about.leadMuted}
           capabilities={siteConfig.about.capabilities}
         />
+        <HomeNotes />
         <ContactSection />
       </div>
     </>

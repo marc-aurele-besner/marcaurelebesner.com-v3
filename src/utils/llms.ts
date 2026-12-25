@@ -128,6 +128,7 @@ export function buildLlmsTxt(): string {
     "## Key pages",
     "",
     `- [Home](${url("/")}): overview and recent work`,
+    `- [About](${url("/about")}): biography, name, roles and official profiles`,
     `- [Projects](${url("/projects")}): full list of Web3, AI, and tooling projects`,
     `- [Experience](${url("/experience")}): career timeline with detailed role descriptions`,
     `- [Expertise](${url("/expertise")}): areas of work with the projects behind them`,

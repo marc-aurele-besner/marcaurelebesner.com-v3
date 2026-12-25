@@ -1508,6 +1508,64 @@ html.party-mode body {
 .doc-links li + li {
   margin-top: 14px;
 }
+.doc-facts {
+  margin: 0;
+}
+.doc-facts div {
+  display: grid;
+  grid-template-columns: minmax(9em, 1fr) 3fr;
+  gap: 4px 24px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.doc-facts div:first-child {
+  padding-top: 0;
+}
+.doc-facts dt {
+  color: var(--muted);
+}
+.doc-facts dd {
+  margin: 0;
+}
+.doc-body blockquote {
+  margin: 0 0 16px;
+  max-width: 42em;
+}
+.home-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 clamp(64px, 9vw, 140px);
+}
+.home-notes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.home-notes li:first-child {
+  border-top: 0;
+}
+.home-notes time {
+  flex: none;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .home-notes li,
+  .doc-facts div {
+    display: block;
+  }
+  .home-notes time {
+    display: block;
+    margin-top: 4px;
+  }
+}
 @media (max-width: 820px) {
   .doc-section :is(h2, .doc-body),
   .doc-section h2 {
