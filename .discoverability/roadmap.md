@@ -1,5 +1,21 @@
 # Portfolio discoverability roadmap
 
+## December 25, 2026: brand and depth pass
+
+The December 23 pages are merged and live. Two gaps were left: nothing on the site defined the person as an entity, and three notes were too few to be found for much. Scores run from 1 to 3 and are reasoned from the data, because no query export is available.
+
+| Order | Skill | Evidence and scope | Potential | Confidence | Effort | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Entity disambiguation | A search for the name returned no page about the person; no About page existed | 3 | 2 | 1 | Implemented as `/about` |
+| 2 | Information gain, original research | 7 notes from public code and new measurements | 3 | 2 | 2 | Implemented in `/writing` |
+| 3 | Attribute pages | The home page leads with AI products, and most projects use Next.js, but neither had a topic page | 2 | 2 | 1 | Implemented in `/expertise` |
+| 4 | Internal linking | The home page body had no link to the notes; notes did not link to each other | 2 | 3 | 1 | Implemented |
+| 5 | Image SEO | Notes and topics shared one generic social card | 1 | 3 | 1 | Implemented |
+| 6 | Structured data | Person had no main page or award; case studies had no date | 1 | 3 | 1 | Implemented |
+| 7 | Content decay | Skillable has 161 skills; the site said 160 | 1 | 3 | 1 | Implemented |
+
+Rejected after checking the product sites: a note on Verbalized Sampling (opendrift.app has one) and a note on audit trails for AI agents (fileonchain.org has a page and guides). They would compete with pages that should rank for those questions.
+
 ## December 23, 2026: content pass
 
 The December 16 pass fixed crawling, rendering, schema and regression checks, and all of it is merged and live. The remaining gap was content: every detail page targeted a product or employer name, so nothing matched a search from someone who did not already know it. Scores run from 1 to 3. Demand is reasoned from the data, because no query export is available.

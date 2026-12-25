@@ -74,6 +74,7 @@ for (const url of urls) {
   const headings = doc.querySelectorAll("main h1");
   assert.equal(headings.length, 1, `${pathname} should have one main H1`);
   assert.ok(headings[0].textContent.trim(), `${pathname} should have H1 text`);
+  assert.equal(headings[0].closest("[hidden]"), null, `${pathname} hides its H1 until JavaScript runs`);
 
   const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')];
   assert.ok(ld.length > 0, `${pathname} is missing JSON-LD`);

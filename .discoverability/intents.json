@@ -1,7 +1,7 @@
 [
   {
     "url": "https://marcaurelebesner.com/",
-    "intent": "Who is Marc-Aurèle Besner and what does he build?",
+    "intent": "Marc-Aurèle Besner’s official website and selected work",
     "intentType": "navigational",
     "pageType": "profile",
     "skill": "website-discoverability",
@@ -468,7 +468,7 @@
     "pageType": "writing-collection",
     "skill": "information-gain",
     "sources": [
-      "src/config/notes.ts"
+      "src/config/notes/index.ts"
     ],
     "status": "live"
   },
@@ -479,7 +479,7 @@
     "pageType": "technical-note",
     "skill": "information-gain",
     "sources": [
-      "src/config/notes.ts"
+      "src/config/notes/mcp-server-wallet-safety.ts"
     ],
     "status": "live"
   },
@@ -490,7 +490,7 @@
     "pageType": "technical-note",
     "skill": "information-gain",
     "sources": [
-      "src/config/notes.ts"
+      "src/config/notes/eip-1271-signature-replay.ts"
     ],
     "status": "live"
   },
@@ -501,7 +501,7 @@
     "pageType": "technical-note",
     "skill": "information-gain",
     "sources": [
-      "src/config/notes.ts"
+      "src/config/notes/eip-712-signed-quotes.ts"
     ],
     "status": "live"
   },
@@ -513,6 +513,116 @@
     "skill": "entity-pages",
     "sources": [
       "src/config/open-source.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/about",
+    "intent": "Who is Marc-Aurèle Besner: biography, facts and official profiles",
+    "intentType": "navigational",
+    "pageType": "about",
+    "skill": "entity-disambiguation",
+    "sources": [
+      "src/config/about.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/ai-product-engineering",
+    "intent": "Engineer who builds production products on top of LLMs",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/expertise/nextjs-development",
+    "intent": "Next.js and React developer with production examples",
+    "intentType": "commercial",
+    "pageType": "expertise",
+    "skill": "attribute-pages",
+    "sources": [
+      "src/config/topics.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/nextjs-loading-hidden-html",
+    "intent": "Why does Next.js loading.tsx hide content without JavaScript?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/nextjs-loading-hidden-html.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/agent-skills-context-cost",
+    "intent": "How much context do Agent Skills use, and how to write their descriptions?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/agent-skills-context-cost.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/seo-regression-tests-nextjs",
+    "intent": "How to test SEO regressions of a Next.js site in CI?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/seo-regression-tests-nextjs.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/nextjs-llms-txt-markdown",
+    "intent": "How to add llms.txt and Markdown pages to the Next.js App Router?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/nextjs-llms-txt-markdown.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/create2-multisig-address",
+    "intent": "How to get the same multisig address on every EVM chain with CREATE2?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/create2-multisig-address.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/erc-4337-multisig-contract-owners",
+    "intent": "Why do ERC-4337 bundlers reject multisig votes from contract owners?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/erc-4337-multisig-contract-owners.ts"
+    ],
+    "status": "live"
+  },
+  {
+    "url": "https://marcaurelebesner.com/writing/hardhat-and-foundry-together",
+    "intent": "How to use Hardhat and Foundry in the same repository?",
+    "intentType": "informational",
+    "pageType": "technical-note",
+    "skill": "information-gain",
+    "sources": [
+      "src/config/notes/hardhat-and-foundry-together.ts"
     ],
     "status": "live"
   }
