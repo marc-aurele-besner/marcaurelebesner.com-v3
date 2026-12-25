@@ -59,6 +59,9 @@ export const siteConfig = {
     image: undefined as string | undefined,
     /** Public contact email, if one should be published in the Person schema. */
     email: undefined as string | undefined,
+    /** Official profiles for the Person `sameAs` property that are not shown as social links. */
+    otherProfiles: ["https://www.npmjs.com/~marcaurelebesner"],
+    awards: ["2nd place, Polkadot track, Consensus 2024 Hackathon (FileOnChain)"],
     /** Schools or programs, for the Person `alumniOf` property. */
     alumniOf: [] as string[],
     knowsAbout: [

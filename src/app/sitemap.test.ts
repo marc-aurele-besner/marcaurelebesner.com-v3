@@ -1,7 +1,7 @@
 import sitemap, { HUB_UPDATED_AT } from "./sitemap";
 import { siteConfig } from "@/config/site";
 import { experiences } from "@/config/experience";
-import { notes } from "@/config/notes";
+import { notes, notesUpdatedAt } from "@/config/notes";
 import { projects } from "@/config/projects";
 import { topics } from "@/config/topics";
 
@@ -10,6 +10,7 @@ describe("sitemap", () => {
     const result = sitemap();
     const expectedUrls = [
       `${siteConfig.url}/`,
+      `${siteConfig.url}/about`,
       `${siteConfig.url}/projects`,
       `${siteConfig.url}/experience`,
       `${siteConfig.url}/advisory`,
@@ -86,7 +87,12 @@ describe("sitemap", () => {
     );
     expect(byUrl.get(`${siteConfig.url}/`)?.lastModified).toEqual(
       new Date(
-        Math.max(projectsTime, experienceTime, month(HUB_UPDATED_AT.advisory)),
+        Math.max(
+          projectsTime,
+          experienceTime,
+          month(HUB_UPDATED_AT.advisory),
+          Date.parse(notesUpdatedAt),
+        ),
       ),
     );
   });
@@ -102,7 +108,7 @@ describe("sitemap", () => {
     }
   });
 
-  it("should not grow beyond 45 URLs", () => {
-    expect(sitemap().length).toBeLessThanOrEqual(45);
+  it("should not grow beyond 60 URLs", () => {
+    expect(sitemap().length).toBeLessThanOrEqual(60);
   });
 });

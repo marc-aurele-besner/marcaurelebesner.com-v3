@@ -6,10 +6,10 @@ import { JsonLdScript, breadcrumbListJsonLd, portfolioCollectionJsonLd } from "@
 import { pageMetadata } from "@/utils/page-metadata";
 
 const description =
-  "Technical notes by Marc-Aurèle Besner on MCP servers, smart contract signatures and on-chain payments, each based on published code.";
+  "Technical notes by Marc-Aurèle Besner on AI agents, smart contract wallets and Next.js, each based on published code or measurements.";
 
 export const metadata = pageMetadata({
-  title: "Technical notes on AI agents and smart contracts",
+  title: "Technical notes: AI agents, smart contracts, Next.js",
   description,
   path: "/writing",
   types: { "application/rss+xml": [{ url: "/feed.xml", title: `${siteConfig.name}: writing` }] },

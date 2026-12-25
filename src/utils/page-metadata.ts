@@ -8,12 +8,15 @@ export function pageMetadata({
   path,
   article,
   types,
+  ownImage,
 }: {
   title: string;
   description: string;
   path: string;
   article?: { published: string; updated: string };
   types?: NonNullable<Metadata["alternates"]>["types"];
+  /** Set when the route has its own opengraph-image and twitter-image files. */
+  ownImage?: boolean;
 }): Metadata {
   const fullTitle = `${title} | ${siteConfig.name}`;
   return {
@@ -26,7 +29,7 @@ export function pageMetadata({
       description,
       url: path,
       siteName: siteConfig.name,
-      images: ["/opengraph-image"],
+      ...(!ownImage && { images: ["/opengraph-image"] }),
       ...(article
         ? {
             type: "article" as const,
@@ -41,7 +44,7 @@ export function pageMetadata({
       title: fullTitle,
       description,
       creator: siteConfig.twitterHandle,
-      images: ["/twitter-image"],
+      ...(!ownImage && { images: ["/twitter-image"] }),
     },
   };
 }

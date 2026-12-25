@@ -57,6 +57,24 @@ export function settlingFieldDots(): Dot[] {
   return dots;
 }
 
+/** The M monogram, top left on every card. */
+function Mark() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      width="44"
+      height="44"
+      style={{ position: "absolute", left: 64, top: 64 }}
+    >
+      <path
+        fill={INK}
+        fillRule="evenodd"
+        d="M6 4 H58 V60 H6 Z M18 46 V18 H24 L32 32 L40 18 H46 V46 H40 V30 L32 42 L24 30 V46 Z"
+      />
+    </svg>
+  );
+}
+
 export function renderOgCard() {
   const dots = settlingFieldDots();
   return new ImageResponse(
@@ -86,18 +104,7 @@ export function renderOgCard() {
             }}
           />
         ))}
-        <svg
-          viewBox="0 0 64 64"
-          width="44"
-          height="44"
-          style={{ position: "absolute", left: 64, top: 64 }}
-        >
-          <path
-            fill={INK}
-            fillRule="evenodd"
-            d="M6 4 H58 V60 H6 Z M18 46 V18 H24 L32 32 L40 18 H46 V46 H40 V30 L32 42 L24 30 V46 Z"
-          />
-        </svg>
+        <Mark />
         <div
           style={{
             position: "absolute",
@@ -137,5 +144,54 @@ export function renderOgCard() {
       </div>
     ),
     ogImageSize
+  );
+}
+
+/** Card for a note or an expertise page: the title is the picture. */
+export function renderTitleCard(eyebrow: string, title: string) {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          position: "relative",
+          padding: 64,
+          background: BG,
+          color: INK,
+        }}
+      >
+        <Mark />
+        <div style={{ position: "absolute", right: 64, top: 70, fontSize: 24, color: MUTED }}>{eyebrow}</div>
+        <div
+          style={{
+            display: "flex",
+            maxWidth: 1040,
+            fontSize: title.length > 48 ? 68 : 84,
+            fontWeight: 500,
+            lineHeight: 1.04,
+            letterSpacing: "-0.045em",
+          }}
+        >
+          {title}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            marginTop: 56,
+            fontSize: 24,
+            color: MUTED,
+          }}
+        >
+          <span>{siteConfig.name}</span>
+          <span>{new URL(siteConfig.url).host}</span>
+        </div>
+      </div>
+    ),
+    ogImageSize,
   );
 }

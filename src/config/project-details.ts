@@ -169,7 +169,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   skillable: {
     stats: [
-      { value: "160", label: "Agent Skills" },
+      { value: "161", label: "Agent Skills" },
       { value: "MIT", label: "license" },
       { value: "5", label: "agents supported" },
       { value: "1", label: "command to install" },

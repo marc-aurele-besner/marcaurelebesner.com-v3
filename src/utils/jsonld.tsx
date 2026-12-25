@@ -44,6 +44,7 @@ const profileUrls = (): string[] => [
   siteConfig.links.linkedin,
   siteConfig.links.twitter,
   siteConfig.links.instagram,
+  ...siteConfig.person.otherProfiles,
 ];
 
 const personReference = () => ({
@@ -53,13 +54,16 @@ const personReference = () => ({
   url: siteConfig.url,
 });
 
-function person(): JsonLdNode {
+/** The full Person node. Other pages should reference it by `PERSON_ID`. */
+export function person(): JsonLdNode {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
     name: siteConfig.name,
     alternateName: siteConfig.person.alternateName,
     url: siteConfig.url,
+    mainEntityOfPage: `${siteConfig.url}/about`,
+    award: siteConfig.person.awards,
     jobTitle: siteConfig.role,
     description: siteConfig.description,
     ...(siteConfig.person.image && {
@@ -263,6 +267,7 @@ export function caseStudyJsonLd(project: ProjectData): JsonLdNode {
     name: displayName(project),
     headline: displayName(project),
     description: project.summary,
+    dateModified: project.updatedAt,
     author: personReference(),
     ...(images.length > 0 && { image: images }),
     ...(references.length > 0 && { citation: references }),
@@ -283,7 +288,7 @@ export function noteJsonLd(note: NoteData): JsonLdNode {
     inLanguage: "en",
     datePublished: note.published,
     dateModified: note.updated,
-    image: `${siteConfig.url}/opengraph-image`,
+    image: `${url}/opengraph-image`,
     author: personReference(),
     publisher: personReference(),
     citation: note.sources.map((source) => source.href),

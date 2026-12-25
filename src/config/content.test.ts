@@ -1,5 +1,6 @@
+import { aboutFaqs, facts, shortBio } from "./about";
 import { experiences } from "./experience";
-import { notes, getNotesForProject, getNotesForTopic } from "./notes";
+import { notes, getNoteBySlug, getNotesForProject, getNotesForTopic, getRelatedNotes } from "./notes";
 import { getOpenSourceGroups } from "./open-source";
 import { isProjectIndexable, projects } from "./projects";
 import { topics, getTopicsForProject, getTopicsForRole } from "./topics";
@@ -7,7 +8,7 @@ import { topics, getTopicsForProject, getTopicsForRole } from "./topics";
 const indexable = new Set(projects.filter(isProjectIndexable).map((p) => p.slug));
 const roles = new Set(experiences.map((e) => e.slug));
 const paths = new Set([
-  "/", "/projects", "/experience", "/advisory", "/contact", "/expertise", "/writing", "/open-source",
+  "/", "/about", "/projects", "/experience", "/advisory", "/contact", "/expertise", "/writing", "/open-source",
   ...[...indexable].map((slug) => `/projects/${slug}`),
   ...[...roles].map((slug) => `/experience/${slug}`),
   ...topics.map(({ slug }) => `/expertise/${slug}`),
@@ -44,6 +45,14 @@ describe("notes", () => {
     }
   });
 
+  it("suggest other notes on the same topic", () => {
+    const note = getNoteBySlug("nextjs-loading-hidden-html")!;
+    const related = getRelatedNotes(note).map(({ slug }) => slug);
+    expect(related).toContain("seo-regression-tests-nextjs");
+    expect(related).not.toContain(note.slug);
+    expect(related.length).toBeLessThanOrEqual(3);
+  });
+
   it("are listed newest first and found by project and topic", () => {
     const dates = notes.map((note) => note.published);
     expect(dates).toEqual([...dates].sort().reverse());
@@ -59,11 +68,23 @@ describe("search metadata", () => {
     }
     const descriptions = [...topics, ...notes].map((entry) => entry.description);
     expect(new Set(descriptions).size).toBe(descriptions.length);
+    for (const title of [...topics, ...notes].map((entry) => entry.seoTitle ?? (entry as { title: string }).title)) {
+      expect(title.length, title).toBeLessThanOrEqual(65);
+    }
     for (const description of descriptions) expect(description.length, description).toBeLessThanOrEqual(165);
   });
 
   it("only links to pages that exist and are indexable", () => {
-    for (const href of internalLinks([topics, notes])) expect(paths).toContain(href);
+    for (const href of internalLinks([topics, notes, facts])) expect(paths).toContain(href);
+  });
+});
+
+describe("about page copy", () => {
+  it("names the current employer and links only to real pages", () => {
+    const current = experiences.find((exp) => exp.endDate === "Present")!;
+    expect(shortBio).toContain(current.company);
+    expect(facts.find(({ label }) => label === "Current position")?.value).toContain(`/experience/${current.slug}`);
+    expect(aboutFaqs.length).toBeGreaterThan(0);
   });
 });
 
