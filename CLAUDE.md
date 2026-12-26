@@ -47,7 +47,11 @@ Copy in `topics.ts`, `about.ts` and `notes/` is inline Markdown (`code` and `[li
 
 ### Page Structure
 
-The home page (`src/app/page.tsx`) renders: `Hero` (pinned, with the WebGL `PointField`) → `WorkGrid` (#work) → `ExperienceList` (#experience) → `HomeNotes` (latest notes) → `ContactSection` (#contact). Data comes from the config files.
+The home page (`src/app/page.tsx`) renders: `Hero` → `WorkGrid` (#work, every project) → `CareerTimeline` (#experience) → `TopicList` (#expertise) → `ResourceShelf` (#resources: notes, packages, skills) → `ContactSection` (#contact). Data comes from the config files.
+
+`SettleField` is one canvas behind the whole page: its points move between the `FieldSlot` of each chapter and draw that chapter's data (`utils/fieldShapes.ts`).
+
+`/projects` lists everything through `ProjectBrowser` (search, topic, kind and sort, kept in the URL).
 
 Dynamic routes:
 - `/projects/[slug]` - Case-study pages generated from `projects.ts`; the plate animates between the grid and the case study (`utils/plateFlip.ts`)
@@ -55,22 +59,24 @@ Dynamic routes:
 - `/expertise/[slug]` - Topic pages generated from `topics.ts`
 - `/writing/[slug]` - Notes generated from `config/notes`, with `/writing/[slug]/markdown` and `/feed.xml`
 
-These pages, `/about` and `/open-source` share the `DocPage` layout (`.doc` classes in `globals.css`). A new indexable route also needs an entry in `.discoverability/intents.json`, which CI checks against the sitemap.
+These pages, `/about`, `/advisory`, `/experience`, `/projects` and `/open-source` share the `DocPage` layout (`.doc` classes in `globals.css`). A new indexable route also needs an entry in `.discoverability/intents.json`, which CI checks against the sitemap.
 
 Project clips live in `public/videos/<file>-<light|dark>.mp4` (+ `.webm`, `-poster.jpg`); `ProjectMedia` always shows the one matching the theme.
 
 ### Layout System
 
 `src/app/layout.tsx` provides:
-- Sticky header (`SiteHeader.tsx`): name, Work / Experience / Contact, Montreal clock, theme switch
+- Sticky header (`SiteHeader.tsx`): name, page links from `navItems` (behind `SiteMenu` on narrow screens), `SiteSearch` (`/` or Cmd/Ctrl+K), Montreal clock, theme switch
+- `ScrollEffects`: sets `--p` (0 to 1) on `[data-fx]` elements as they scroll; without it, or with reduced motion, CSS shows the finished state
 - Footer (`SiteFooter.tsx`)
 - Theme provider (dark/light mode via `next-themes`)
 - Google Analytics (conditional on `NEXT_PUBLIC_GA_ID`)
 
 ### Component Patterns
 
-- Home and case-study styles are plain CSS classes in `globals.css` (`.band`, `.wrap`, `.sechead`, `.plate`, …) ported from the design prototype
-- `GlassCard` - Bordered panel used by the inner pages
+- Home and case-study styles are plain CSS classes in `globals.css` (`.wrap`, `.chapter`, `.plate`, `.shelf`, …) ported from the design prototype
+- `ProjectCard` - Project preview used by the home page, `/projects` and the topic pages
+- `GlassCard` - Bordered panel used by the Board docs
 - `Badge` - Small outlined tag
 
 ### Analytics
