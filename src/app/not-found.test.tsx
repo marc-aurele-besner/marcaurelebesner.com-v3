@@ -31,7 +31,7 @@ describe("NotFound Page", () => {
       screen.getByText("The page you're looking for doesn't exist or has been moved.")
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Go Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "View Projects" })).toHaveAttribute("href", "/#projects");
+    expect(screen.getByRole("link", { name: "View Projects" })).toHaveAttribute("href", "/projects");
     expect(screen.getByText("experience")).toHaveAttribute("href", "/#experience");
     expect(screen.getByText("contact me")).toHaveAttribute("href", "/#contact");
   });

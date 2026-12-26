@@ -1,17 +1,13 @@
-import Breadcrumbs from "@/components/Breadcrumbs";
-import GlassCard from "@/components/GlassCard";
-import { Project } from "@/components/Project";
-import { isProjectIndexable, projects } from "@/config/projects";
+import { DocPage } from "@/components/DocPage";
+import ProjectBrowser from "@/components/ProjectBrowser";
+import { getSelectedWork, isProjectIndexable } from "@/config/projects";
 import { siteConfig } from "@/config/site";
-import { DEFAULT_BLUR_DATA_URL } from "@/utils/blur";
+import { topics } from "@/config/topics";
 import {
   JsonLdScript,
   breadcrumbListJsonLd,
   portfolioCollectionJsonLd,
 } from "@/utils/jsonld";
-import { formatProjectType } from "@/utils/project-type";
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 
 const description =
@@ -48,9 +44,14 @@ export const metadata: Metadata = {
   },
 };
 
+const topicFilters = topics.map((topic) => ({
+  slug: topic.slug,
+  label: topic.shortName ?? topic.name,
+  projects: topic.work.map(({ slug }) => slug),
+}));
+
 export default function ProjectsPage() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const projects = getSelectedWork();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -59,7 +60,7 @@ export default function ProjectsPage() {
         "/projects",
         `${siteConfig.name} — Projects`,
         description,
-        [...featured, ...rest].filter(isProjectIndexable).map((project) => ({
+        projects.filter(isProjectIndexable).map((project) => ({
           name: project.title,
           path: `/projects/${project.slug}`,
         })),
@@ -72,91 +73,13 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="wrap py-8">
+    <DocPage
+      trail={[{ label: "Home", href: "/" }, { label: "Projects" }]}
+      title="Projects"
+      intro="A cross-section of Web3, AI, and developer-tooling work from 2022 to today. Most project pages cover the problem, my role, the stack and what shipped; a few are short summaries."
+    >
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
-      <Breadcrumbs
-        className="mb-6"
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Projects" },
-        ]}
-      />
-
-      <header className="mb-10">
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white/95">
-          Projects
-        </h1>
-        <p className="mt-4 text-lg text-slate-600 dark:text-grayTone max-w-2xl">
-          A cross-section of Web3, AI, and developer-tooling work from 2022 to
-          today. Featured project pages cover the problem, my role, the stack,
-          and what shipped; the others are short summaries.
-        </p>
-        <p className="mt-2 text-sm text-slate-500 dark:text-grayTone/80">
-          {projects.length} projects · {featured.length} featured
-        </p>
-      </header>
-
-      {featured.length > 0 && (
-        <section aria-labelledby="featured-projects" className="mb-12">
-          <h2
-            id="featured-projects"
-            className="text-xl font-bold text-slate-900 dark:text-white/95 mb-6"
-          >
-            Featured
-          </h2>
-          <div className="space-y-8">
-            {featured.map((project) => (
-              <Project key={project.slug} {...project} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {rest.length > 0 && (
-        <section aria-labelledby="more-projects" className="mb-12">
-          <h2
-            id="more-projects"
-            className="text-xl font-bold text-slate-900 dark:text-white/95 mb-6"
-          >
-            More projects
-          </h2>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {rest.map((project) => (
-              <li key={project.slug}>
-                <GlassCard className="p-4 h-full hover:scale-[1.01] transition-transform">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="flex items-start gap-4"
-                  >
-                    <div className="relative w-16 h-16 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800/50">
-                      <Image
-                        src={project.imageSrc}
-                        alt={project.imageAlt}
-                        placeholder="blur"
-                        blurDataURL={DEFAULT_BLUR_DATA_URL}
-                        width={64}
-                        height={64}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-slate-900 dark:text-white/95 truncate">
-                        {project.title}
-                      </p>
-                      <p className="text-sm text-slate-600 dark:text-grayTone line-clamp-2">
-                        {project.summary}
-                      </p>
-                      <p className="text-xs uppercase tracking-wide text-[var(--accent)] mt-1">
-                        {formatProjectType(project.projectType)}
-                      </p>
-                    </div>
-                  </Link>
-                </GlassCard>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
+      <ProjectBrowser projects={projects} topics={topicFilters} />
+    </DocPage>
   );
 }

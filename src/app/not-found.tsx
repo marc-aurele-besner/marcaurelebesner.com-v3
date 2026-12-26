@@ -30,7 +30,7 @@ export default function NotFound() {
           Go Home
         </Link>
         <Link
-          href="/#projects"
+          href="/projects"
           className="btn-outline inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-[var(--accent-weak)] text-[var(--accent)] font-semibold rounded-lg"
         >
           View Projects
