@@ -18,6 +18,7 @@ vi.mock("@/components/MotionConfigProvider", () => ({
   default: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
 }));
 vi.mock("@/components/EasterEggs", () => ({ default: () => <div>MockEasterEggs</div> }));
+vi.mock("@/components/ScrollEffects", () => ({ default: () => null }));
 vi.mock("@/components/SiteHeader", () => ({ default: () => <div>MockSiteHeader</div> }));
 vi.mock("@/components/SiteFooter", () => ({ default: () => <div>MockSiteFooter</div> }));
 

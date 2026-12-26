@@ -8,12 +8,12 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import ProjectMedia, { projectStill } from "./ProjectMedia";
-import { plateStyle } from "./WorkGrid";
+import { plateStyle } from "./ProjectCard";
 
 const PLATE_ID = "case-plate";
 const currentPlate = () => document.getElementById(PLATE_ID);
 
-/** The case-study plate; grows out of the card (or the previous case study) that was clicked. */
+/** The case-study plate; grows out of the card (or the previous case study) that was clicked, then to the full width as you scroll. */
 export function CaseStudyPlate({ project, alt }: { project: ProjectData; alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
@@ -21,12 +21,13 @@ export function CaseStudyPlate({ project, alt }: { project: ProjectData; alt: st
     const rect = takePlate(project.slug);
     const plate = ref.current;
     if (!rect || !plate) return;
-    // land at the top before measuring where the plate ends up
+    // land at the top, with the plate at its starting width, before measuring where it ends up
     window.scrollTo({ top: 0, behavior: "instant" });
+    plate.parentElement?.style.setProperty("--p", "0");
     requestAnimationFrame(() => flipPlate(rect, plate, projectStill(project, resolvedTheme === "dark" ? "dark" : "light")));
   }, [project.slug]);
   return (
-    <div style={plateStyle(project)}>
+    <div className="case-pin" data-fx="pin" style={plateStyle(project)}>
       <div className="plate" id={PLATE_ID} ref={ref}>
         <ProjectMedia project={project} alt={alt} sizes="(max-width: 600px) 100vw, 74vw" priority />
       </div>

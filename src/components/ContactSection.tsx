@@ -4,7 +4,7 @@ import { sendContactEmail } from "@/app/actions/contact";
 import { siteConfig, socialLinks } from "@/config/site";
 import { trackSocialLink } from "@/utils/analytics";
 import { captureTextPoints, montrealTime, playSeal, sha256Hex, shortHash } from "@/utils/sealEffect";
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, type ReactNode, useRef, useState } from "react";
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const FALLBACK_ERROR = "Something went wrong. Please try again or reach out via social media.";
@@ -25,9 +25,12 @@ type Receipt = { hash: string; time: string; name: string };
 export default function ContactSection({
   defaultOpen = false,
   heading: Heading = "h2",
+  aside,
 }: {
   defaultOpen?: boolean;
   heading?: "h1" | "h2";
+  /** Drawn beside "Get in touch". */
+  aside?: ReactNode;
 }) {
   const { contact } = siteConfig;
   const [open, setOpen] = useState(defaultOpen);
@@ -106,19 +109,22 @@ export default function ContactSection({
         <Heading id="contact-title">Contact</Heading>
         <span>{contact.responseTime}</span>
       </div>
-      <a
-        className="big"
-        href="#contact"
-        aria-expanded={open}
-        aria-controls="contact-form"
-        onClick={(e) => {
-          e.preventDefault();
-          setOpen(true);
-          requestAnimationFrame(() => nameRef.current?.focus());
-        }}
-      >
-        <span className="u">{contact.cta}</span> <i aria-hidden="true">→</i>
-      </a>
+      <div className={aside ? "chapter-head" : undefined}>
+        <a
+          className="big"
+          href="#contact"
+          aria-expanded={open}
+          aria-controls="contact-form"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+            requestAnimationFrame(() => nameRef.current?.focus());
+          }}
+        >
+          <span className="u">{contact.cta}</span> <i aria-hidden="true">→</i>
+        </a>
+        {aside}
+      </div>
       <form
         id="contact-form"
         ref={formRef}

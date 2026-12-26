@@ -1,5 +1,5 @@
 import { experiences } from "@/config/experience";
-import { formatDuration, parseMonth, promotionLine, shortLocation, toRoleView } from "./experienceListing";
+import { careerTimeline, formatDuration, parseMonth, promotionLine, shortLocation, toRoleView } from "./experienceListing";
 
 const byslug = (slug: string) => experiences.find((e) => e.slug === slug)!;
 
@@ -56,5 +56,20 @@ describe("toRoleView", () => {
   it("marks an ongoing role and the earlier roles", () => {
     expect(toRoleView(byslug("antler-labs")).end).toBeNull();
     expect(toRoleView(byslug("youtube")).earlier).toBe(true);
+  });
+});
+
+describe("careerTimeline", () => {
+  it("places roles on an axis from the first year to the end of the current one", () => {
+    const { years, bars } = careerTimeline(
+      [
+        { startDate: "Jul 2025", endDate: "Present" },
+        { startDate: "Jan 2024", endDate: "Dec 2024" },
+      ],
+      new Date(2025, 11, 15),
+    );
+    expect(years).toEqual([2024, 2025]);
+    expect(bars[0]).toEqual([expect.closeTo(0.75), expect.closeTo(0.25)]);
+    expect(bars[1]).toEqual([0, expect.closeTo(0.5)]);
   });
 });

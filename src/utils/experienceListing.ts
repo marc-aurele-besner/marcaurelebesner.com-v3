@@ -84,3 +84,24 @@ export function toRoleView(exp: ExperienceData): RoleView {
   };
 }
 
+
+export type CareerTimeline = {
+  /** One label per year on the axis. */
+  years: number[];
+  /** Start and length of each role, as fractions of the axis. */
+  bars: [start: number, length: number][];
+};
+
+/** Places each role on an axis that runs from the first year to the end of the current one. */
+export function careerTimeline(list: readonly Pick<ExperienceData, "startDate" | "endDate">[], now: Date = new Date()): CareerTimeline {
+  const at = ([year, month]: [number, number]) => year + month / 12;
+  const today: [number, number] = [now.getFullYear(), now.getMonth()];
+  const spans = list.map((exp) => {
+    const start = at(parseMonth(exp.startDate) ?? today);
+    // the last month counts in full
+    return [start, at(parseMonth(exp.endDate) ?? today) + 1 / 12] as const;
+  });
+  const first = Math.floor(Math.min(...spans.map(([start]) => start)));
+  const years = Array.from({ length: today[0] - first + 1 }, (_, i) => first + i);
+  return { years, bars: spans.map(([start, end]) => [(start - first) / years.length, (end - start) / years.length]) };
+}

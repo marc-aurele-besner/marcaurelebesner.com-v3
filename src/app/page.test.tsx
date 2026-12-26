@@ -1,32 +1,45 @@
 import { render, screen } from "@testing-library/react";
 import HomePage from "./page";
+import { experiences } from "@/config/experience";
+import { notes } from "@/config/notes";
+import { projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
+import { topics } from "@/config/topics";
 
 // Mock imported components
 vi.mock("@/components/Hero", () => ({ default: () => <div>MockHero</div> }));
 vi.mock("@/components/WorkGrid", () => ({
-  default: ({ projects, range }: { projects: { slug: string }[]; range: string }) => (
-    <div>
-      MockWorkGrid {range}: {projects.map((p) => p.slug).join(",")}
-    </div>
+  default: ({ projects }: { projects: { slug: string }[] }) => (
+    <div>MockWorkGrid: {projects.map((p) => p.slug).join(",")}</div>
   ),
-}));
-vi.mock("@/components/ExperienceList", () => ({
-  default: ({ roles }: { roles: unknown[] }) => <div>MockExperienceList {roles.length}</div>,
 }));
 vi.mock("@/components/ContactSection", () => ({ default: () => <div>MockContact</div> }));
 
 describe("HomePage", () => {
-  it("should render the hero, the selected work, the experience list and contact", () => {
+  it("should render every chapter, with every project, role and topic", () => {
     render(<HomePage />);
     expect(screen.getByText("MockHero")).toBeInTheDocument();
     expect(
       screen.getByText(
-        /MockWorkGrid 2022 to 2026: opendrift,repovitals,bedtimewhitepaper,antler-labs,vibeinprod,circus-connect,chaptrly,channlize,mymultisig,fileonchain,payxor,skillable,astral-block-explorer,autonomys-auto-sdk,ai3-info,eternal-mint,plantswap-finance,collage-of-myself/,
+        /MockWorkGrid: opendrift,repovitals,bedtimewhitepaper,antler-labs,vibeinprod,circus-connect,chaptrly,channlize,mymultisig,fileonchain,payxor,skillable,astral-block-explorer,autonomys-auto-sdk,ai3-info,eternal-mint,plantswap-finance,collage-of-myself,oamo,golf-alpine/,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/MockExperienceList \d+/)).toBeInTheDocument();
+    expect(screen.getByText(`All ${projects.length} projects, 2022 to 2026.`)).toBeInTheDocument();
+    for (const role of experiences) {
+      expect(document.querySelector(`a[href="/experience/${role.slug}"]`)).toHaveTextContent(role.title);
+    }
+    for (const topic of topics) {
+      expect(screen.getByRole("link", { name: topic.name })).toHaveAttribute("href", `/expertise/${topic.slug}`);
+    }
     expect(screen.getByText("MockContact")).toBeInTheDocument();
+  });
+
+  it("should offer the latest notes, install commands and the free report", () => {
+    render(<HomePage />);
+    expect(screen.getByRole("link", { name: notes[0].title })).toHaveAttribute("href", `/writing/${notes[0].slug}`);
+    expect(screen.getByRole("link", { name: `All ${notes.length} notes` })).toHaveAttribute("href", "/writing");
+    expect(screen.getAllByRole("button", { name: /^Copy install/ })).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "Get the free report" })).toBeInTheDocument();
   });
 
   it("should render an enriched Person + work-history JSON-LD graph", () => {

@@ -1,25 +1,17 @@
 "use client";
 
-import { displayName, type ProjectData } from "@/config/projects";
-import { trackProjectDetails } from "@/utils/analytics";
-import { flipPlate, rememberPlate, takePlate } from "@/utils/plateFlip";
+import type { ProjectData } from "@/config/projects";
+import { flipPlate, takePlate } from "@/utils/plateFlip";
 import { useTheme } from "next-themes";
-import Link from "next/link";
-import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
-import ProjectMedia, { projectStill } from "./ProjectMedia";
+import ProjectCard from "./ProjectCard";
+import { projectStill } from "./ProjectMedia";
 
-// one wide plate, then eight halves (through PayXor), then thirds
-const sizeFor = (index: number) => (index === 0 ? "s12" : index < 9 ? "s6" : "s4");
-const sizesFor = (size: string) =>
-  size === "s12" ? "(max-width: 600px) 100vw, 70vw" : size === "s6" ? "(max-width: 600px) 100vw, 45vw" : "(max-width: 600px) 100vw, (max-width: 900px) 45vw, 30vw";
+// one wide plate, then ten halves, then thirds
+const sizeFor = (index: number) => (index === 0 ? "s12" : index < 11 ? "s6" : "s4");
 
-export function plateStyle(project: ProjectData): CSSProperties {
-  const [light, dark] = project.card?.plate ?? ["#ececec", "#1c1c1c"];
-  return { "--plate-l": light, "--plate-d": dark } as CSSProperties;
-}
-
-export default function WorkGrid({ projects, range }: { projects: ProjectData[]; range: string }) {
+/** Previews of every project on the home page. */
+export default function WorkGrid({ projects }: { projects: ProjectData[] }) {
   const gridRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
 
@@ -38,45 +30,10 @@ export default function WorkGrid({ projects, range }: { projects: ProjectData[];
   }, []);
 
   return (
-    <section id="work" aria-labelledby="work-title">
-      <div className="sechead">
-        <h2 id="work-title">Selected work</h2>
-        <span>{range}</span>
-      </div>
-      <div className="work-grid" ref={gridRef}>
-        {projects.map((project, i) => {
-          const size = sizeFor(i);
-          const name = displayName(project);
-          return (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className={`work-item ${size}`}
-              data-slug={project.slug}
-              style={plateStyle(project)}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-                rememberPlate(project.slug, e.currentTarget.querySelector(".plate"));
-                trackProjectDetails(project.title, project.slug);
-              }}
-            >
-              <div className="plate">
-                <ProjectMedia project={project} alt={`${name} interface`} sizes={sizesFor(size)} priority={i === 0} />
-              </div>
-              <div className="cap">
-                <b>
-                  {name}
-                  <span className="arr" aria-hidden="true">
-                    →
-                  </span>
-                </b>
-                <span className="yr">{project.card?.year}</span>
-                <p>{project.card?.tagline}</p>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
+    <div className="work-grid" ref={gridRef}>
+      {projects.map((project, i) => (
+        <ProjectCard key={project.slug} project={project} size={sizeFor(i)} />
+      ))}
+    </div>
   );
 }
