@@ -7,19 +7,19 @@ export const agentSkillsContextCost: NoteData = {
   description:
     "Description and body lengths of 161 published SKILL.md files, what they use of a coding agent's context, and how to write descriptions that still trigger.",
   summary:
-    "The descriptions of all 161 skills in my open-source library add up to 132,734 characters, or roughly 33,000 tokens. Claude Code reserves about 1% of the context window for that list, so most of them would be cut if you installed everything. Install the skills you use, and put the trigger in the first sentence.",
+    "The descriptions of all 161 skills in my open-source library add up to 132,565 characters, or roughly 33,000 tokens. Claude Code reserves about 1% of the context window for that list, so most of them would be cut if you installed everything. Install the skills you use, and put the trigger in the first sentence.",
   published: "2026-12-25",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   sections: [
     {
       heading: "What was measured",
       blocks: [
         text(
-          "[Skillable](/projects/skillable) is my open-source library of Agent Skills. I measured every `SKILL.md` file on its main branch at commit `cd3b77c8`, on December 25, 2026.",
+          "[Skillable](/projects/skillable) is my open-source library of Agent Skills. I measured every `SKILL.md` file at commit `5ad1bb97`, on December 26, 2026.",
         ),
         table(
           ["161 skills", "Smallest", "Median", "90th percentile", "Largest"],
-          ["Description, characters", "276", "878", "958", "1,018"],
+          ["Description, characters", "276", "877", "958", "1,018"],
           ["Body, characters", "3,198", "15,996", "18,573", "22,500"],
           ["Body, lines", "65", "168", "223", "270"],
         ),
@@ -52,27 +52,30 @@ export const agentSkillsContextCost: NoteData = {
       ],
     },
     {
-      heading: "What my own library gets wrong",
+      heading: "Why the trigger goes first",
       blocks: [
         text(
-          "All 161 descriptions follow the usual advice to say what the skill does and when to use it. The order is the problem. The \"use when\" part starts at character 596 in the median description, and after character 250 in 145 of the 161.",
+          "Claude Code's documentation says to put the key use case first, because long entries are shortened. A tool that cuts text from the end removes whatever comes last.",
         ),
         text(
-          "Claude Code's documentation says to put the key use case first, because long entries are shortened. Any tool that cuts text from the end removes the trigger and keeps the explanation. The descriptions are valid, and still not in the best order.",
+          "In my library, that used to be the trigger. \"Use when\" started at character 596 in the median description, and after character 250 in 145 of the 161. The descriptions were valid, but a cut would have kept the explanation and lost the part that tells the agent when to act.",
+        ),
+        text(
+          "Every description now opens with \"use when\", and in 156 of them the whole trigger sentence fits in the first 250 characters. The list is about as long as before, so this saves no context. It only decides what survives a cut. I have not measured whether agents pick the right skill more often.",
         ),
       ],
     },
     {
       heading: "How to write the description",
       blocks: [
-        text("Start with the action and the request that should trigger it. Put details after that."),
+        text("Start with the request that should trigger the skill. Say what the skill does after that."),
         code(
           "yaml",
           `---
 name: fix-failing-ci
-description: Fix a failing CI run on a pull request. Use when checks are red,
-  a build broke, or the user pastes a CI log. Reads the failed job, pushes a
-  fix to the branch and watches the result.
+description: Use when checks are red, a build broke, or the user pastes a CI
+  log. Fixes a failing CI run on a pull request. Reads the failed job, pushes
+  a fix to the branch and watches the result.
 ---`,
         ),
         list(
