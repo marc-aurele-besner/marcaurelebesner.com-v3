@@ -1,4 +1,5 @@
-import { DocLinks, DocPage, DocSection } from "@/components/DocPage";
+import { DocPage } from "@/components/DocPage";
+import TopicList from "@/components/TopicList";
 import { siteConfig } from "@/config/site";
 import { topics } from "@/config/topics";
 import { JsonLdScript, breadcrumbListJsonLd, portfolioCollectionJsonLd } from "@/utils/jsonld";
@@ -37,15 +38,7 @@ export default function ExpertisePage() {
       intro="Seven areas I work in. Each page lists the projects, packages and roles behind it, so you can check the work instead of taking my word for it."
     >
       <JsonLdScript data={jsonLd} data-testid="json-ld" />
-      <DocSection heading="Areas">
-        <DocLinks
-          links={topics.map((topic) => ({
-            href: `/expertise/${topic.slug}`,
-            label: topic.name,
-            text: topic.intro,
-          }))}
-        />
-      </DocSection>
+      <TopicList topics={topics} text="intro" heading="h2" />
     </DocPage>
   );
 }

@@ -26,34 +26,16 @@ vi.mock("@/components/Breadcrumbs", () => ({
   ),
 }));
 
-vi.mock("@/components/ExperienceCard", () => ({
-  ExperienceCard: ({
-    title,
-    company,
-    slug,
-  }: {
-    title: string;
-    company: string;
-    slug: string;
-  }) => (
-    <article data-slug={slug}>
-      {title} at {company}
-    </article>
-  ),
-}));
-
 describe("ExperiencePage", () => {
   it("renders an h1 with 'Experience'", () => {
     render(<ExperiencePage />);
     expect(screen.getByRole("heading", { level: 1, name: "Experience" })).toBeInTheDocument();
   });
 
-  it("renders all experience entries", () => {
+  it("links every role to its page", () => {
     render(<ExperiencePage />);
     for (const exp of experiences) {
-      expect(
-        screen.getAllByText(`${exp.title} at ${exp.company}`).length,
-      ).toBeGreaterThan(0);
+      expect(document.querySelector(`a[href="/experience/${exp.slug}"]`)).toHaveTextContent(exp.title);
     }
   });
 

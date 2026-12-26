@@ -1,5 +1,6 @@
 import { DocLinks, DocPage, DocSection } from "@/components/DocPage";
 import InlineText from "@/components/InlineText";
+import ProjectCard from "@/components/ProjectCard";
 import { getExperienceBySlug } from "@/config/experience";
 import { getNotesForTopic } from "@/config/notes";
 import { displayName, getProjectBySlug } from "@/config/projects";
@@ -39,7 +40,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
   const url = `${siteConfig.url}/expertise/${topic.slug}`;
   const work = topic.work.flatMap(({ slug, text }) => {
     const project = getProjectBySlug(slug);
-    return project ? [{ href: `/projects/${slug}`, label: displayName(project), text }] : [];
+    return project ? [{ project, text }] : [];
   });
   const roles = topic.roles.flatMap((slug) => {
     const role = getExperienceBySlug(slug);
@@ -64,10 +65,10 @@ export default async function TopicPage({ params }: TopicPageProps) {
         description: topic.description,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@type": "Person", "@id": PERSON_ID, name: siteConfig.name, url: siteConfig.url },
-        mentions: work.map(({ href, label }) => ({
+        mentions: work.map(({ project }) => ({
           "@type": "CreativeWork",
-          name: label,
-          url: `${siteConfig.url}${href}`,
+          name: displayName(project),
+          url: `${siteConfig.url}/projects/${project.slug}`,
         })),
       },
       faqPageJsonLd(topic.faqs),
@@ -104,7 +105,14 @@ export default async function TopicPage({ params }: TopicPageProps) {
           )}
         </DocSection>
       ))}
-      <DocSection heading="Projects"><DocLinks links={work} /></DocSection>
+      <section className="doc-work" aria-labelledby="topic-projects">
+        <h2 id="topic-projects">Projects</h2>
+        <div className="work-grid">
+          {work.map(({ project, text }) => (
+            <ProjectCard key={project.slug} project={project} size="s4" text={text} />
+          ))}
+        </div>
+      </section>
       <DocSection heading="Roles"><DocLinks links={roles} /></DocSection>
       {notes.length > 0 && (
         <DocSection heading="Writing">

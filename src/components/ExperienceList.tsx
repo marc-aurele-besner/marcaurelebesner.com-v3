@@ -1,6 +1,7 @@
 "use client";
 
 import { formatDuration, type RoleView } from "@/utils/experienceListing";
+import { trackExperienceDetails } from "@/utils/analytics";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -12,6 +13,7 @@ function Role({ role, compact }: { role: RoleView; compact?: boolean }) {
   const extra = compact ? [] : role.highlights.slice(SHOW);
   const hasMore = !compact && (extra.length > 0 || Boolean(role.context));
   const extraId = `more-${role.slug}`;
+  const Heading = compact ? "h3" : "h2";
   const closedLabel = extra.length ? `${extra.length} more highlight${extra.length > 1 ? "s" : ""}` : "More context";
 
   return (
@@ -26,7 +28,11 @@ function Role({ role, compact }: { role: RoleView; compact?: boolean }) {
         <span>{role.location}</span>
       </div>
       <div className="role-main">
-        <h3>{role.title}</h3>
+        <Heading>
+          <Link className="u" href={`/experience/${role.slug}`} onClick={() => trackExperienceDetails(role.title, role.company, role.slug)}>
+            {role.title}
+          </Link>
+        </Heading>
         <p className="co">
           {role.companyUrl ? (
             <a className="u" href={role.companyUrl} target="_blank" rel="noopener noreferrer">
@@ -82,53 +88,29 @@ function Role({ role, compact }: { role: RoleView; compact?: boolean }) {
   );
 }
 
-export default function ExperienceList({
-  roles,
-  lead,
-  leadMuted,
-  capabilities,
-}: {
-  roles: RoleView[];
-  lead: string;
-  leadMuted: string;
-  capabilities: readonly { label: string; value: string }[];
-}) {
+/** Every role with its highlights, newest first; the earlier ones are shorter. */
+export default function ExperienceList({ roles }: { roles: RoleView[] }) {
   const main = roles.filter((r) => !r.earlier);
   const earlier = roles.filter((r) => r.earlier);
-  const since = roles.at(-1)?.start.match(/\d{4}/)?.[0];
   return (
-    <section id="experience" aria-labelledby="experience-title">
-      <div className="sechead">
-        <h2 id="experience-title">Experience</h2>
-        <span>{since ? `Since ${since}, newest first` : "Newest first"}</span>
-      </div>
-      <div className="about">
-        <p className="lead">
-          {lead} <span>{leadMuted}</span>
-        </p>
-        <dl className="caps">
-          {capabilities.map((c) => (
-            <div key={c.label}>
-              <dt>{c.label}</dt>
-              <dd>{c.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <>
       <ol className="roles">
         {main.map((role) => (
           <Role key={role.slug} role={role} />
         ))}
-        {earlier.length > 0 && (
-          <li className="earlier">
-            <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
-              {earlier.map((role) => (
-                <Role key={role.slug} role={role} compact />
-              ))}
-            </ol>
-          </li>
-        )}
       </ol>
-    </section>
+      {earlier.length > 0 && (
+        <section aria-labelledby="earlier-experience">
+          <h2 id="earlier-experience" className="roles-title">
+            Earlier experience
+          </h2>
+          <ol className="roles earlier">
+            {earlier.map((role) => (
+              <Role key={role.slug} role={role} compact />
+            ))}
+          </ol>
+        </section>
+      )}
+    </>
   );
 }

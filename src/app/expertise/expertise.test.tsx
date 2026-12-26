@@ -19,7 +19,7 @@ describe("expertise", () => {
     const topic = topics.find(({ slug }) => slug === "smart-contracts")!;
     render(await TopicPage(params(topic.slug)));
     expect(screen.getByRole("heading", { level: 1, name: topic.name })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "MyMultisig" })).toHaveAttribute("href", "/projects/mymultisig");
+    expect(screen.getByRole("link", { name: /^MyMultisig interface/ })).toHaveAttribute("href", "/projects/mymultisig");
     expect(screen.getByRole("link", { name: "Smart Contract Engineer, Gluwa" })).toHaveAttribute("href", "/experience/gluwa");
     const graph = JSON.parse(screen.getByTestId("json-ld").textContent!)["@graph"];
     for (const { name } of graph[1].mainEntity) {
