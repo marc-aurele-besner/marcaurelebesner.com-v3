@@ -7,7 +7,7 @@ export const agentSkillsContextCost: NoteData = {
   description:
     "Description and body lengths of 161 published SKILL.md files, what they use of a coding agent's context, and how to write descriptions that still trigger.",
   summary:
-    "The descriptions of all 161 skills in my open-source library add up to 132,641 characters, or roughly 33,000 tokens. Claude Code reserves about 1% of the context window for that list, so most of them would be cut if you installed everything. Install the skills you use, and put the trigger in the first sentence. Mine had it after a long explanation, so I reordered all 161 and measured again.",
+    "The descriptions of all 161 skills in my open-source library add up to 132,565 characters, or roughly 33,000 tokens. Claude Code reserves about 1% of the context window for that list, so most of them would be cut if you installed everything. Install the skills you use, and put the trigger in the first sentence.",
   published: "2026-12-25",
   updated: "2026-12-26",
   sections: [
@@ -15,7 +15,7 @@ export const agentSkillsContextCost: NoteData = {
       heading: "What was measured",
       blocks: [
         text(
-          "[Skillable](/projects/skillable) is my open-source library of Agent Skills. I measured every `SKILL.md` file at commit `cd3b77c8` on December 25, 2026. The next day I [reordered the descriptions](https://github.com/marc-aurele-besner/skillable/pull/118) and measured them again at commit `b35b3c16`. The table shows the second measurement.",
+          "[Skillable](/projects/skillable) is my open-source library of Agent Skills. I measured every `SKILL.md` file at commit `5ad1bb97`, on December 26, 2026.",
         ),
         table(
           ["161 skills", "Smallest", "Median", "90th percentile", "Largest"],
@@ -52,24 +52,16 @@ export const agentSkillsContextCost: NoteData = {
       ],
     },
     {
-      heading: "What my own library got wrong",
+      heading: "Why the trigger goes first",
       blocks: [
         text(
-          "All 161 descriptions followed the usual advice to say what the skill does and when to use it. The order was the problem. The \"use when\" part came after the explanation, often in the second half of the text.",
+          "Claude Code's documentation says to put the key use case first, because long entries are shortened. A tool that cuts text from the end removes whatever comes last.",
         ),
         text(
-          "Claude Code's documentation says to put the key use case first, because long entries are shortened. Any tool that cuts text from the end removes the trigger and keeps the explanation. The descriptions were valid, and still in the wrong order.",
-        ),
-        text("I moved the \"use when\" sentence to the front of each description and kept nearly all of the wording."),
-        table(
-          ["161 descriptions", "Before", "After"],
-          ["Median position of \"use when\", characters", "596", "0"],
-          ["\"Use when\" starts after character 250", "145", "0"],
-          ["Whole trigger sentence fits in the first 250 characters", "1", "155"],
-          ["Total length, characters", "132,734", "132,641"],
+          "In my library, that used to be the trigger. \"Use when\" started at character 596 in the median description, and after character 250 in 145 of the 161. The descriptions were valid, but a cut would have kept the explanation and lost the part that tells the agent when to act.",
         ),
         text(
-          "The new order does not make the list cheaper. It changes what is left when a description is cut. I have not measured whether agents pick the right skill more often. The library's validation script now rejects a description whose trigger starts after character 250.",
+          "Every description now opens with \"use when\", and in 156 of them the whole trigger sentence fits in the first 250 characters. The list is about as long as before, so this saves no context. It only decides what survives a cut. I have not measured whether agents pick the right skill more often.",
         ),
       ],
     },
@@ -108,7 +100,6 @@ description: Use when checks are red, a build broke, or the user pastes a CI
   ],
   sources: [
     { label: "Skillable: the measured files and their validation script", href: "https://github.com/marc-aurele-besner/skillable" },
-    { label: "Skillable pull request 118: the reordered descriptions and the new check", href: "https://github.com/marc-aurele-besner/skillable/pull/118" },
     { label: "Agent Skills specification", href: "https://agentskills.io/specification" },
     { label: "Claude Code: skills documentation", href: "https://code.claude.com/docs/en/skills" },
     { label: "Anthropic: skill authoring best practices", href: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" },
