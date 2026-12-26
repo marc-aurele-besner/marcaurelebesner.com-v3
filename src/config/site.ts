@@ -11,16 +11,22 @@ export const ogImageSize = {
   height: 630,
 };
 
-// Single source of truth for the section nav in the site header.
+// Single source of truth for the primary nav in the site header and the phone menu.
 export const navItems = [
-  { href: "#work", label: "Work", id: "work" },
-  { href: "#experience", label: "Experience", id: "experience" },
-  { href: "#contact", label: "Contact", id: "contact" },
+  { href: "/projects", label: "Work", id: "work" },
+  { href: "/expertise", label: "Expertise", id: "expertise" },
+  { href: "/writing", label: "Writing", id: "writing" },
+  { href: "/open-source", label: "Open source", id: "open-source" },
+  { href: "/experience", label: "Experience", id: "experience" },
+  { href: "/advisory", label: "Advisory", id: "advisory" },
+  { href: "/contact", label: "Contact", id: "contact" },
 ] as const;
 
 export type NavItem = typeof navItems[number];
 export type SectionId = NavItem["id"];
-export const DEFAULT_SECTIONS: readonly SectionId[] = navItems.map((item) => item.id);
+
+/** Chapters of the home page that belong to a nav item, in page order. */
+export const DEFAULT_SECTIONS: readonly SectionId[] = ["work", "experience", "expertise", "contact"];
 
 export const siteConfig = {
   name: "Marc-Aurèle Besner",

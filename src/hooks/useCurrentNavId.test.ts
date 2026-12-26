@@ -17,12 +17,15 @@ describe("navIdForPath", () => {
     ["/projects/opendrift", "work"],
     ["/experience/antler-labs", "experience"],
     ["/contact", "contact"],
+    ["/advisory", "advisory"],
+    ["/open-source", "open-source"],
+    ["/writing/some-note", "writing"],
   ])("maps %s to %s", (path, id) => {
     expect(navIdForPath(path)).toBe(id);
   });
 
   it("highlights nothing for pages outside the nav", () => {
-    expect(navIdForPath("/advisory")).toBeNull();
+    expect(navIdForPath("/about")).toBeNull();
   });
 
   it("returns null for unknown routes and the root", () => {
@@ -41,7 +44,7 @@ describe("useCurrentNavId", () => {
 
   it("highlights nothing while the hero is in view", () => {
     pathname = "/";
-    observedId = "stage";
+    observedId = "hero";
     const { result } = renderHook(() => useCurrentNavId());
     expect(result.current).toBeNull();
     observedId = "experience";

@@ -9,7 +9,10 @@ export type GAEventName =
   | "click_advisory_cta"
   | "click_navigation"
   | "toggle_theme"
-  | "view_section";
+  | "view_section"
+  | "open_search"
+  | "select_search_result"
+  | "copy_command";
 
 export interface GAEventParams {
   [key: string]: string | number | undefined;
@@ -63,6 +66,27 @@ export function trackNavigation(section: string): void {
   trackEvent("click_navigation", {
     section,
   });
+}
+
+/**
+ * Track the search dialog opening
+ */
+export function trackSearchOpen(): void {
+  trackEvent("open_search");
+}
+
+/**
+ * Track the search result a visitor opens; the typed query is not sent
+ */
+export function trackSearchResult(kind: string, title: string): void {
+  trackEvent("select_search_result", { kind, title });
+}
+
+/**
+ * Track copied install commands
+ */
+export function trackCopy(command: string): void {
+  trackEvent("copy_command", { command });
 }
 
 /**
