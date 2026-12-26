@@ -30,9 +30,17 @@ export function useActiveSection(sectionIds: readonly string[] = DEFAULT_SECTION
 
     if (elements.length === 0) return;
 
+    // The observer only reports sections that changed, so remember which ones are in the band.
+    const inBand = new Set<Element>();
+
     // Use a centered viewport band to decide "active"
     const observer = new IntersectionObserver(
       (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) inBand.add(target);
+          else inBand.delete(target);
+        }
+
         // Pick the entry whose intersection ratio is highest and is intersecting
         const visible = entries
           .filter((e) => e.isIntersecting)
@@ -40,6 +48,13 @@ export function useActiveSection(sectionIds: readonly string[] = DEFAULT_SECTION
 
         if (visible[0]?.target?.id) {
           setActiveId(visible[0].target.id);
+          return;
+        }
+
+        // Only a section that left was reported: the one still in the band is current
+        const [remaining] = inBand;
+        if (remaining) {
+          setActiveId(remaining.id);
           return;
         }
 

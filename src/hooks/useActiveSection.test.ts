@@ -82,6 +82,29 @@ describe("useActiveSection", () => {
     expect(result.current.activeId).toBe("projects");
   });
 
+  it("should keep the section still in view when another one is reported leaving", () => {
+    const { result } = renderHook(() => useActiveSection());
+    const callback = mockIntersectionObserver.mock.calls[0][0];
+    const report = (id: string, isIntersecting: boolean) =>
+      act(() =>
+        callback(
+          [
+            {
+              isIntersecting,
+              target: document.getElementById(id),
+              intersectionRatio: isIntersecting ? 0.1 : 0,
+              boundingClientRect: { top: 0 },
+            } as unknown as IntersectionObserverEntry,
+          ],
+          {} as IntersectionObserver,
+        ),
+      );
+    report("work", true);
+    report("experience", true);
+    report("work", false);
+    expect(result.current.activeId).toBe("experience");
+  });
+
   it("should fallback to the closest section if none are intersecting", () => {
     const { result } = renderHook(() => useActiveSection());
     const observerCallback =
