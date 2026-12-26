@@ -1,3 +1,4 @@
+import { getNotesForTopic } from "@/config/notes";
 import type { FaqEntry } from "@/utils/jsonld";
 
 export interface TopicSection {
@@ -11,6 +12,8 @@ export interface TopicData {
   slug: string;
   /** Page heading. */
   name: string;
+  /** Label for filter buttons, when the name is too long for one. */
+  shortName?: string;
   /** Search title. */
   seoTitle: string;
   description: string;
@@ -147,6 +150,7 @@ export const topics: TopicData[] = [
   {
     slug: "smart-contracts",
     name: "Solidity smart contracts",
+    shortName: "Smart contracts",
     seoTitle: "Solidity smart contract engineering: wallets, payments, staking",
     description:
       "Solidity work by Marc-Aurèle Besner since 2021: multisig wallets, stablecoin payments, staking, DAOs and NFTs, tested with Hardhat and Foundry.",
@@ -209,6 +213,7 @@ export const topics: TopicData[] = [
   {
     slug: "ai-coding-agents",
     name: "Tooling for AI coding agents",
+    shortName: "AI coding agents",
     seoTitle: "Tools for AI coding agents: skills, repo scoring, code audits",
     description:
       "How Marc-Aurèle Besner makes repositories work with Claude Code, Cursor, Codex and Copilot: open-source skills, repository scoring and audits of AI-written code.",
@@ -265,6 +270,7 @@ export const topics: TopicData[] = [
   {
     slug: "typescript-sdks",
     name: "TypeScript SDKs and developer tools",
+    shortName: "SDKs and dev tools",
     seoTitle: "TypeScript SDK development: packages published on npm",
     description:
       "TypeScript SDKs, React packages and command-line tools by Marc-Aurèle Besner, from the Autonomys Auto-SDK to PayXor, Channlize, OpenDrift and MyMultisig.",
@@ -321,6 +327,7 @@ export const topics: TopicData[] = [
   {
     slug: "nextjs-development",
     name: "Next.js and React applications",
+    shortName: "Next.js and React",
     seoTitle: "Next.js and React development: apps in production",
     description:
       "Next.js and React work by Marc-Aurèle Besner: a block explorer moved from a single-page app, 3D dashboards, a React chat SDK and search-friendly rendering.",
@@ -381,6 +388,7 @@ export const topics: TopicData[] = [
   {
     slug: "blockchain-data",
     name: "Blockchain indexers, explorers and on-chain storage",
+    shortName: "Blockchain data",
     seoTitle: "Blockchain indexers, block explorers and on-chain storage",
     description:
       "Indexing, block explorer and on-chain storage work by Marc-Aurèle Besner: the Astral explorer, SubQuery indexers, live network dashboards and IPLD data.",
@@ -442,4 +450,9 @@ export function getTopicsForProject(slug: string): TopicData[] {
 
 export function getTopicsForRole(slug: string): TopicData[] {
   return topics.filter((topic) => topic.roles.includes(slug));
+}
+
+/** How many projects, roles and notes back a topic. */
+export function countEvidence(topic: TopicData): number {
+  return topic.work.length + topic.roles.length + getNotesForTopic(topic.slug).length;
 }
