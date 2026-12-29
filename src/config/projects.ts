@@ -214,7 +214,7 @@ export const projects: ProjectData[] = [
     ],
     imageSrc: "/images/projects/bedtimewhitepaper.webp",
     imageAlt:
-      "Bedtime Whitepaper home page with tonight's story player and a night-sky illustration",
+      "Bedtime Whitepaper home page with tonight's story player over a night-time town",
     link: "https://bedtimewhitepaper.com",
     badges: ["Storytelling", "Web3", "TypeScript", "Satire"],
     projectType: "personal",
@@ -320,7 +320,7 @@ export const projects: ProjectData[] = [
     role: "I built Chaptrly and am the main contributor to its codebase.",
     outcome:
       "Live at chaptrly.com: a guided workflow that turns an idea into an outline, drafted and reviewed chapters, and a KDP-ready .docx export.",
-    imageSrc: "/images/projects/chaptrly.png",
+    imageSrc: "/images/projects/chaptrly.webp",
     imageAlt:
       "Chaptrly — AI-powered book production for Amazon KDP",
     link: "https://chaptrly.com",
@@ -465,7 +465,7 @@ export const projects: ProjectData[] = [
       "Personal project: I designed and built the app and am the main author of the marc-aurele-besner/eternalmint-xyz repository.",
     outcome:
       "Live at eternalmint.xyz: users mint NFTs with a custom name, supply, description, and external link. The source is public in marc-aurele-besner/eternalmint-xyz.",
-    imageSrc: "/images/projects/eternal-mint.png",
+    imageSrc: "/images/projects/eternal-mint.webp",
     imageAlt:
       "EternalMint — NFT minting interface for Autonomys with permanent on-chain storage",
     link: "https://eternalmint.xyz/",
@@ -480,6 +480,7 @@ export const projects: ProjectData[] = [
       role: "Founder and engineer",
       stack: "Next.js, Auto-SDK, Solidity",
       plate: ["#e8e4f0", "#1c1924"],
+      clip: { file: "eternalmint", webm: true },
     },
   },
   {
@@ -501,7 +502,7 @@ export const projects: ProjectData[] = [
       "Personal project: I designed and built the app and am the main author of its repository.",
     outcome:
       "Mainnet readings for pledged storage, blockchain size and block height, shareable per-network pages, a storage sandbox, and readable HTML metrics with a WebGL fallback.",
-    imageSrc: "/images/projects/ai3-info.png",
+    imageSrc: "/images/projects/ai3-info.webp",
     imageAlt:
       "AI3.info — interactive 3D dashboard for real-time Autonomys network statistics",
     link: "https://ai3.info",
@@ -522,6 +523,7 @@ export const projects: ProjectData[] = [
       role: "Designer, engineer",
       stack: "React Three Fiber, Next.js",
       plate: ["#e1ecee", "#162224"],
+      clip: { file: "ai3info", webm: false },
     },
   },
   {
@@ -715,7 +717,7 @@ export const projects: ProjectData[] = [
       "Liquidity provider incentives",
       "Built on Binance Smart Chain",
     ],
-    imageSrc: "/images/projects/plantswap.png",
+    imageSrc: "/images/projects/plantswap.webp",
     imageAlt:
       "PlantSwap Finance — DeFi platform with DEX and yield farming on Binance Smart Chain",
     link: "https://plantswap.finance/",
@@ -731,6 +733,7 @@ export const projects: ProjectData[] = [
       role: "Engineer",
       stack: "React, Solidity",
       plate: ["#e4eee3", "#182019"],
+      clip: { file: "plantswap", webm: true },
     },
   },
   {

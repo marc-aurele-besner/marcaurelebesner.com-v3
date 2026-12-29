@@ -23,13 +23,15 @@ const projectShots: Record<string, string[]> = {
   ],
   repovitals: [
     "RepoVitals home page: vital signs for every repo",
-    "A sample checkup report in the terminal-style hero",
-    "Three layers shipped in order, starting with the checkup",
+    "A sample scan scored in five categories, 91 out of 100",
+    "Drift caught in the pull request that introduces it",
+    "A public checkup report for anthropics/claude-code",
   ],
   bedtimewhitepaper: [
     "Bedtime Whitepaper home page with tonight's story player",
-    "The library of twelve whitepapers retold as stories",
-    "The books: one picture book per project",
+    "The library of whitepapers retold as stories",
+    "The books: picture book collections of the stories",
+    "A story page: the Dai whitepaper, with the full video",
   ],
   "circus-connect": [
     "CircusConnect home page: the open handbook of circus arts",
@@ -45,9 +47,9 @@ const projectShots: Record<string, string[]> = {
   ],
   chaptrly: [
     "Chaptrly home page: from idea to KDP-ready manuscript",
-    "Premise to published in six stages",
+    "A sample outline and chapter with reviewer notes to accept or reject",
     "Feature cards: AI agent pipeline, eight expert reviewers, KDP export",
-    "Export formats: ebook, paperback and hardcover",
+    "Manuscript formatting for Amazon KDP, with a page spread drawn to scale",
     "Pricing: Starter, Professional and Publisher",
   ],
   channlize: [
@@ -64,8 +66,10 @@ const projectShots: Record<string, string[]> = {
     "Payment modes: session, feature, receipt and pass",
   ],
   "eternal-mint": [
-    "EternalMint home page with the create NFT form",
-    "Latest NFTs and frequently asked questions",
+    "EternalMint home page: turn a picture into an NFT that lasts",
+    "What makes it eternal: a picture cut into pieces and spread across the network",
+    "Explore: every NFT made on the site, newest first",
+    "Ideas for a first NFT and common questions",
   ],
   fileonchain: [
     "FileOnChain home page",
@@ -80,8 +84,10 @@ const projectShots: Record<string, string[]> = {
     "About the collection",
   ],
   "plantswap-finance": [
-    "PlantSwap home page: DeFi that helps the planet",
+    "PlantSwap home page: DeFi that helps the planet, over a 3D garden",
     "Farm PLANT with us, with supply and burn figures",
+    "Where the Development Fund goes: trees, burns and treasury",
+    "Swap: trade tokens beside a pond that shows the pool size",
     "Farms: earn PLANT with LP tokens",
   ],
   skillable: [
@@ -102,13 +108,22 @@ const projectShots: Record<string, string[]> = {
     "The explorer dashboard from the README",
   ],
   "ai3-info": [
-    "AI3.info Mainnet view: pledged space, chain size and block height beside a 3D ring",
-    "The storage lab: compare 10 TB of your own space with the network",
+    "AI3.info Mainnet view: pledged space, chain size and block height around a 3D ring",
+    "Space pledged: one cube per terabyte, forming the Autonomys logo",
+    "Mainnet week by week, with pledged space stacked on the ring",
+    "Chain size shown as the fill of a single cube",
+    "The storage sandbox: compare 10 TB of your own space with the network",
   ],
 };
 
 /** Projects whose screenshots were captured in both themes: <slug>-<light|dark>-<n>.webp. */
-const themedSlugs = new Set(["repovitals", "bedtimewhitepaper"]);
+const themedSlugs = new Set([
+  "repovitals",
+  "bedtimewhitepaper",
+  "chaptrly",
+  "eternal-mint",
+  "plantswap-finance",
+]);
 
 export interface ProjectShot {
   src: string;
