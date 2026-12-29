@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import { buildFeed } from "@/utils/feed";
 import NotePage, { generateMetadata, generateStaticParams } from "./[slug]/page";
 import { GET } from "./[slug]/markdown/route";
-import HomeNotes from "@/components/HomeNotes";
+import ResourceShelf from "@/components/ResourceShelf";
 import WritingPage from "./page";
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
@@ -19,7 +19,7 @@ describe("writing", () => {
   });
 
   it("shows the latest notes on the home page and links to the rest", () => {
-    render(<HomeNotes />);
+    render(<ResourceShelf />);
     expect(screen.getByRole("link", { name: notes[0].title })).toHaveAttribute("href", `/writing/${notes[0].slug}`);
     expect(screen.getByRole("link", { name: `All ${notes.length} notes` })).toHaveAttribute("href", "/writing");
   });

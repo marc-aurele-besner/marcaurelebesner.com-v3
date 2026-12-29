@@ -1,12 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { DEFAULT_SECTIONS, type SectionId } from "@/config/site";
+import { DEFAULT_SECTIONS, navItems, type SectionId } from "@/config/site";
 import { useActiveSection } from "./useActiveSection";
 
 const NO_SECTIONS: readonly SectionId[] = [];
-const HERO_ID = "stage";
-const HOME_SECTIONS: readonly string[] = [HERO_ID, ...DEFAULT_SECTIONS];
+const HERO_ID = "hero";
+// The resources chapter mixes notes and packages, so it is observed but lights no nav item.
+const RESOURCES_ID = "resources";
+const HOME_SECTIONS: readonly string[] = [HERO_ID, ...DEFAULT_SECTIONS, RESOURCES_ID];
 
 // Routes whose first segment differs from the nav id they belong to.
 const ROUTE_ALIASES: Record<string, SectionId> = { projects: "work" };
@@ -20,7 +22,7 @@ export function navIdForPath(pathname: string | null): SectionId | null {
   const segment = pathname.split("/").filter(Boolean)[0];
   if (!segment) return null;
   if (ROUTE_ALIASES[segment]) return ROUTE_ALIASES[segment];
-  return (DEFAULT_SECTIONS as readonly string[]).includes(segment) ? (segment as SectionId) : null;
+  return navItems.find((item) => item.id === segment)?.id ?? null;
 }
 
 /**
@@ -31,8 +33,8 @@ export function useCurrentNavId(): SectionId | null {
   const pathname = usePathname();
   const isHome = pathname === "/";
   // Only observe sections on the home page so inner pages don't report a stale section.
-  // The hero ("stage") is observed too, so nothing is highlighted before the first section.
+  // The hero is observed too, so nothing is highlighted before the first section.
   const { activeId } = useActiveSection(isHome ? HOME_SECTIONS : NO_SECTIONS);
   if (!isHome) return navIdForPath(pathname);
-  return activeId && activeId !== HERO_ID ? (activeId as SectionId) : null;
+  return DEFAULT_SECTIONS.find((id) => id === activeId) ?? null;
 }

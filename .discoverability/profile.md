@@ -2,7 +2,7 @@
 
 Reviewed December 25, 2026. The canonical origin is [marcaurelebesner.com](https://marcaurelebesner.com). The portfolio serves people evaluating Marc-Aurèle Besner’s AI, developer tooling and Web3 work, including prospective collaborators and advisory clients.
 
-Next.js 16 App Router produces static HTML from TypeScript configuration. Production runs on Netlify. The site has no CMS, public database, internal search, multilingual routes or public API. The contact form uses a server action and Resend.
+Next.js 16 App Router produces static HTML from TypeScript configuration. Production runs on Netlify. The site has no CMS, public database, multilingual routes or public API. On-site search runs in the browser over a static index (`/search-index.json`) and records no queries. The contact form uses a server action and Resend.
 
 | Routes | Source | Index coverage |
 | --- | --- | --- |

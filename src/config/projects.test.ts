@@ -128,6 +128,10 @@ describe("featured project case studies", () => {
 });
 
 describe("getSelectedWork", () => {
+  it("shows every project, so none is hidden from the home page", () => {
+    expect([...projectModule.selectedWorkSlugs].sort()).toEqual(projects.map((p) => p.slug).sort());
+  });
+
   it("returns the grid projects in order, each with a card", () => {
     const work = projectModule.getSelectedWork();
     expect(work.map((p) => p.slug)).toEqual([...projectModule.selectedWorkSlugs]);

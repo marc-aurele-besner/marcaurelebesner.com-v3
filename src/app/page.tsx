@@ -1,19 +1,24 @@
-import type { Metadata } from "next";
+import CareerTimeline from "@/components/CareerTimeline";
+import Chapter from "@/components/Chapter";
 import ContactSection from "@/components/ContactSection";
-import ExperienceList from "@/components/ExperienceList";
-import HomeNotes from "@/components/HomeNotes";
 import Hero from "@/components/Hero";
+import ResourceShelf from "@/components/ResourceShelf";
+import SettleField, { FieldSlot } from "@/components/SettleField";
+import TopicList from "@/components/TopicList";
 import WorkGrid from "@/components/WorkGrid";
 import { experiences } from "@/config/experience";
+import { getOpenSourceGroups } from "@/config/open-source";
 import { getSelectedWork } from "@/config/projects";
 import { siteConfig } from "@/config/site";
-import { toRoleView } from "@/utils/experienceListing";
+import { countEvidence, topics } from "@/config/topics";
+import { careerTimeline } from "@/utils/experienceListing";
 import { JsonLdScript, workHistoryJsonLd } from "@/utils/jsonld";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-/** "2024 to 2025": the span of years covered by the selected work. */
+/** "2022 to 2026": the span of years covered by the projects. */
 function yearRange(years: string[]): string {
   const all = years.flatMap((y) => y.match(/\d{4}/g) ?? []).map(Number);
-  if (all.length === 0) return "";
   const [min, max] = [Math.min(...all), Math.max(...all)];
   return min === max ? String(min) : `${min} to ${max}`;
 }
@@ -27,20 +32,60 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const work = getSelectedWork();
+  const timeline = careerTimeline(experiences);
+  const packages = getOpenSourceGroups().flatMap((group) => group.items).length;
   return (
     <>
       <JsonLdScript data={workHistoryJsonLd(experiences)} data-testid="json-ld" />
-      <Hero />
-      <div className="wrap">
-        <WorkGrid projects={work} range={yearRange(work.map((p) => p.card?.year ?? ""))} />
-        <ExperienceList
-          roles={experiences.map(toRoleView)}
-          lead={siteConfig.about.lead}
-          leadMuted={siteConfig.about.leadMuted}
-          capabilities={siteConfig.about.capabilities}
+      <div className="home">
+        <SettleField
+          data={{ projects: work.length, roles: timeline.bars, topics: topics.map(countEvidence), packages }}
         />
-        <HomeNotes />
-        <ContactSection />
+        <div className="wrap">
+          <Hero />
+          <Chapter
+            id="work"
+            title="Work"
+            lead={`All ${work.length} projects, ${yearRange(work.map((p) => p.card?.year ?? ""))}.`}
+            slot={<FieldSlot kind="work" label={`${work.length} squares, one per project`} />}
+          >
+            <WorkGrid projects={work} />
+            <Link className="btn alt" href="/projects">
+              Search and filter projects <i aria-hidden="true">→</i>
+            </Link>
+          </Chapter>
+          <Chapter
+            id="experience"
+            title="Experience"
+            lead={
+              <>
+                <b>{siteConfig.about.lead}</b> {siteConfig.about.leadMuted}
+              </>
+            }
+          >
+            <CareerTimeline roles={experiences} timeline={timeline} />
+            <Link className="btn alt" href="/experience">
+              Full experience <i aria-hidden="true">→</i>
+            </Link>
+          </Chapter>
+          <Chapter
+            id="expertise"
+            title="Expertise"
+            lead="The bigger the cluster, the more projects, roles and notes back it."
+            slot={<FieldSlot kind="topics" label={`${topics.length} clusters, sized by the projects, roles and notes behind each area`} />}
+          >
+            <TopicList topics={topics} text="description" heading="h3" />
+          </Chapter>
+          <Chapter
+            id="resources"
+            title="Take something with you"
+            lead="Notes to read, packages to install and a free code report."
+            slot={<FieldSlot kind="code" label={`${packages} squares, one per package or repository`} />}
+          >
+            <ResourceShelf />
+          </Chapter>
+          <ContactSection aside={<FieldSlot kind="block" label="One solid block" />} />
+        </div>
       </div>
     </>
   );

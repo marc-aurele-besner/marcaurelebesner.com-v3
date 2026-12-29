@@ -7,6 +7,8 @@ import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import SiteMenu from "./SiteMenu";
+import SiteSearch from "./SiteSearch";
 
 const clockFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: siteConfig.timeZone,
@@ -53,7 +55,8 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const activeId = useCurrentNavId();
   const time = useMontrealClock();
-  const onHome = pathname === "/";
+  // on the home page the highlight follows the scroll; the links lead elsewhere, so none is "current"
+  const current = (id: string, href: string) => (pathname === "/" || activeId !== id ? undefined : pathname === href ? "page" : "location");
 
   return (
     <header className="site-header band">
@@ -66,8 +69,8 @@ export default function SiteHeader() {
             <Link
               key={item.id}
               className={`u${activeId === item.id ? " on" : ""}`}
-              href={onHome ? item.href : `/${item.href}`}
-              aria-current={activeId === item.id ? "location" : undefined}
+              href={item.href}
+              aria-current={current(item.id, item.href)}
               onClick={() => trackNavigation(item.id)}
             >
               {item.label}
@@ -75,11 +78,13 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="hr">
+          <SiteSearch />
           <span className="time" suppressHydrationWarning>
             {siteConfig.city}
             {time ? ` ${time}` : ""}
           </span>
           <ThemeSwitch />
+          <SiteMenu activeId={activeId} />
         </div>
       </div>
     </header>

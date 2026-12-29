@@ -1,3 +1,4 @@
+import ScrollEffects from "@/components/ScrollEffects";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
@@ -109,6 +110,7 @@ export default function RootLayout({
         <ThemeProvider>
           <MotionConfigProvider>
             <EasterEggs />
+            <ScrollEffects />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-[var(--ink)] text-[var(--bg)] px-3 py-2 rounded"

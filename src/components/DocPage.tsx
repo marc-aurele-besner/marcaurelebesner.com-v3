@@ -1,9 +1,10 @@
 import Breadcrumbs, { type BreadcrumbEntry } from "@/components/Breadcrumbs";
+import CopyButton from "@/components/CopyButton";
 import InlineText from "@/components/InlineText";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** Shared frame for the expertise, writing and open source pages. */
+/** Shared frame for the pages below the home page. */
 export function DocPage({
   trail,
   title,
@@ -51,13 +52,15 @@ export interface DocLink {
   text?: string;
   /** Short detail after the label, such as a version. */
   note?: string;
+  /** Command offered by a copy button. */
+  copy?: string;
 }
 
 /** A list of links, each with a line on why it is relevant. */
 export function DocLinks({ links }: { links: ReadonlyArray<DocLink> }) {
   return (
     <ul className="doc-links">
-      {links.map(({ href, label, text, note }) => (
+      {links.map(({ href, label, text, note, copy }) => (
         <li key={href}>
           {href.startsWith("/") ? (
             <Link href={href}>{label}</Link>
@@ -65,6 +68,7 @@ export function DocLinks({ links }: { links: ReadonlyArray<DocLink> }) {
             <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
           )}
           {note && <small>{note}</small>}
+          {copy && <CopyButton text={copy} label="Copy install" name={label} />}
           {text && <p>{text}</p>}
         </li>
       ))}

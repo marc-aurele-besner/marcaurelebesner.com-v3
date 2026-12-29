@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import ProjectsPage from "./page";
-import { isProjectIndexable, projects } from "@/config/projects";
+import { displayName, isProjectIndexable, projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 
 vi.mock("next/link", () => ({
@@ -29,20 +29,10 @@ vi.mock("@/components/Breadcrumbs", () => ({
   ),
 }));
 
-vi.mock("@/components/Project", () => ({
-  Project: ({ title, slug }: { title: string; slug: string }) => (
-    <article data-slug={slug}>{title}</article>
-  ),
-}));
-
-vi.mock("@/components/GlassCard", () => ({
-  __esModule: true,
-  default: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-}));
-
 vi.mock("next/image", () => ({
   __esModule: true,
   default: ({ alt }: { alt: string }) => <img alt={alt} />,
+  getImageProps: ({ src }: { src: string }) => ({ props: { src } }),
 }));
 
 describe("ProjectsPage", () => {
@@ -57,16 +47,14 @@ describe("ProjectsPage", () => {
       screen.queryByText(/Each project page includes the problem/),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Featured project pages cover the problem, my role/),
+      screen.getByText(/Most project pages cover the problem, my role/),
     ).toBeInTheDocument();
   });
 
   it("renders the full list of projects as detail links", () => {
     render(<ProjectsPage />);
     for (const project of projects) {
-      // Each project title should appear at least once (either in the
-      // featured list, the "more" list, or both).
-      expect(screen.getAllByText(project.title).length).toBeGreaterThan(0);
+      expect(document.querySelector(`a[href="/projects/${project.slug}"]`)).toHaveTextContent(displayName(project));
     }
   });
 

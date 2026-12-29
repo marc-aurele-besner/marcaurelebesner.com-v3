@@ -1,6 +1,6 @@
 import { DocLinks, DocPage, DocSection } from "@/components/DocPage";
 import InlineText from "@/components/InlineText";
-import { getOpenSourceGroups } from "@/config/open-source";
+import { getOpenSourceGroups, isNpmPackage } from "@/config/open-source";
 import { siteConfig } from "@/config/site";
 import { JsonLdScript, PERSON_ID, WEBSITE_ID, breadcrumbListJsonLd } from "@/utils/jsonld";
 import { pageMetadata } from "@/utils/page-metadata";
@@ -60,7 +60,13 @@ export default function OpenSourcePage() {
             <p>Published by Autonomys. I am one of the main contributors to the repository.</p>
           )}
           <DocLinks
-            links={group.items.map(({ href, name, text, version }) => ({ href, label: name, text, note: version }))}
+            links={group.items.map((item) => ({
+              href: item.href,
+              label: item.name,
+              text: item.text,
+              note: item.version,
+              copy: isNpmPackage(item) ? `npm i ${item.name}` : undefined,
+            }))}
           />
           {group.projectSlug && (
             <p><InlineText text={`[${group.heading} case study](/projects/${group.projectSlug})`} /></p>
