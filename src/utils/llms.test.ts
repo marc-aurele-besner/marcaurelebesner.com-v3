@@ -50,7 +50,7 @@ describe("buildProjectMarkdown", () => {
     expect(text).toContain(`Portfolio case study: ${siteConfig.url}/projects/opendrift`);
     expect(text).toContain(project.outcome);
     expect(text).toContain("1. One prompt goes in");
-    expect(text).toContain(`${siteConfig.url}/images/projects/shots/opendrift-1.webp`);
+    expect(text).toContain(`${siteConfig.url}/images/projects/shots/opendrift-light-1.webp`);
   });
 });
 

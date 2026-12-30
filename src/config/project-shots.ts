@@ -6,8 +6,9 @@
 const projectShots: Record<string, string[]> = {
   "antler-labs": [
     "Antler Labs home page: Ideas branch. We build them.",
-    "Antler Labs work list with OpenDrift, Channlize and PayXor marked live",
-    "Antler Labs lab section: explore, engineer, ship",
+    "Our work: OpenDrift and Channlize, live, listed along a drawn branch",
+    "The lab: explore, engineer, ship",
+    "Start a conversation: the contact form beside a drawn tree",
   ],
   vibeinprod: [
     "VibeInProd home page: stop your AI codebase from collapsing",
@@ -17,12 +18,14 @@ const projectShots: Record<string, string[]> = {
   ],
   opendrift: [
     "OpenDrift home page with a particle plot of the response distribution",
+    "Falling through the answers to one prompt: Re-Entry, a creative one at 14%",
+    "The response distribution, with sliders for the number of answers and the threshold",
     "One prompt, three realities: conventional, creative and wild answers with probabilities",
-    "Comparing creativity across GPT, Claude, Gemini and Mistral",
     "Closing call to action: stop asking for the most likely",
   ],
   repovitals: [
     "RepoVitals home page: vital signs for every repo",
+    "22 checks, one by one, as a tunnel of rule names",
     "A sample scan scored in five categories, 91 out of 100",
     "Drift caught in the pull request that introduces it",
     "A public checkup report for anthropics/claude-code",
@@ -41,9 +44,10 @@ const projectShots: Record<string, string[]> = {
     "Shows and workshops near you",
   ],
   mymultisig: [
-    "MyMultisig home: no one person can move the funds",
-    "How it works: create, choose owners, propose and approve",
-    "Supported networks: seven EVM mainnets",
+    "MyMultiSig home page: no one person can move the funds",
+    "How it works: create, choose owners, collect approvals, send the payment",
+    "What you can do with it: send tokens, batch payments, approve from a link",
+    "Who shares a wallet: a club with 3 of 5 approvals, a community with 4 of 7",
   ],
   chaptrly: [
     "Chaptrly home page: from idea to KDP-ready manuscript",
@@ -62,9 +66,11 @@ const projectShots: Record<string, string[]> = {
   ],
   payxor: [
     "PayXor home page: charge in stablecoins, unlock on-chain",
+    "Define products: stacks of coins for each price",
     "Interactive checkout demo with copyable integration code",
-    "MCP servers for AI assistants",
-    "Payment modes: session, feature, receipt and pass",
+    "MCP servers: run PayXor from your AI assistant",
+    "Payment modes: Feature, a one-time payment for a permanent unlock",
+    "Multi-chain support: one contract design for seven EVM networks",
   ],
   "eternal-mint": [
     "EternalMint home page: turn a picture into an NFT that lasts",
@@ -73,10 +79,11 @@ const projectShots: Record<string, string[]> = {
     "Ideas for a first NFT and common questions",
   ],
   fileonchain: [
-    "FileOnChain home page",
-    "Drop a file to seal it into an evidence package",
-    "Four steps from file to evidence",
-    "Supported chains across two live runtimes",
+    "FileOnChain home page: seal any file or agent run",
+    "Drop a file to put it onchain",
+    "The whole loop in a few lines of the SDK",
+    "Step 2 of 4: sign the evidence",
+    "Step 4 of 4: hand over the sealed envelope",
     "Paid private cache for hot retrieval of CIDs",
   ],
   "collage-of-myself": [
@@ -119,6 +126,11 @@ const projectShots: Record<string, string[]> = {
 
 /** Projects whose screenshots were captured in both themes: <slug>-<light|dark>-<n>.webp. */
 const themedSlugs = new Set([
+  "antler-labs",
+  "opendrift",
+  "payxor",
+  "mymultisig",
+  "fileonchain",
   "repovitals",
   "bedtimewhitepaper",
   "chaptrly",
