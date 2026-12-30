@@ -51,6 +51,7 @@ const projectShots: Record<string, string[]> = {
     "Feature cards: AI agent pipeline, eight expert reviewers, KDP export",
     "Manuscript formatting for Amazon KDP, with a page spread drawn to scale",
     "Pricing: Starter, Professional and Publisher",
+    "Premise to published in six stages: the expert review stage, with accepted edits on an open book",
   ],
   channlize: [
     "Channlize home page with a Slack thread beside the website widget",
