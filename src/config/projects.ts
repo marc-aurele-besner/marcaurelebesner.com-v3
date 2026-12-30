@@ -282,7 +282,7 @@ export const projects: ProjectData[] = [
       "Managing shared funds safely needs multiple owners to approve each transaction, but existing multisig tools can be heavy to set up.",
     role: "I built MyMultisig and its smart contracts.",
     outcome:
-      "Live at mymultisig.app: create a multisig wallet, add owners, and propose and approve transactions from a simple interface.",
+      "Live at mymultisig.app on the Ethereum Sepolia testnet, with mainnets planned: create a multisig wallet, add owners, and propose and approve transactions from a simple interface.",
     imageSrc: "/images/projects/my-multisig.webp",
     imageAlt:
       "MyMultisig — simple web app for creating and managing multisig wallets",
@@ -415,9 +415,9 @@ export const projects: ProjectData[] = [
     summary:
       "Reusable on-chain payment and entitlement system for EVM-based Web3 applications.",
     description:
-      "PayXor is a payment infrastructure platform for Web3 apps enabling merchants to accept USD stablecoin payments across 7 networks (Ethereum, Arbitrum, Base, Polygon, Avalanche, Optimism, BNB Chain). Uses EIP-712 signatures for backend-authoritative pricing and smart contracts to unlock on-chain entitlements after payment verification. Charges 1% platform fee.",
+      "PayXor is a payment infrastructure platform for Web3 apps enabling merchants to accept USD stablecoin payments. It is in testnet beta on Ethereum Sepolia and built for 7 EVM networks (Ethereum, Arbitrum, Base, Polygon, Avalanche, Optimism, BNB Chain), where mainnet contracts are not deployed yet. Uses EIP-712 signatures for backend-authoritative pricing and smart contracts to unlock on-chain entitlements after payment verification. Charges 1% platform fee.",
     highlights: [
-      "Multi-chain stablecoin payments (7 networks)",
+      "Testnet beta on Ethereum Sepolia, built for 7 EVM networks",
       "Backend-signed pricing with EIP-712",
       "On-chain entitlement unlocking via smart contracts",
       "TypeScript SDK and REST API integration",
@@ -575,7 +575,7 @@ export const projects: ProjectData[] = [
       "Seals files, releases, and AI-agent runs into portable evidence packages",
       "Open-source verifier runs locally in the browser or CLI",
       "Hash-only by default, with optional onchain storage",
-      "Live on Autonomys, Solana, and EVM testnets",
+      "Live on Autonomys and Solana mainnets, with four testnets to try it on",
       "Started at the Consensus 2024 Hackathon (2nd place, Polkadot track)",
     ],
     problem:

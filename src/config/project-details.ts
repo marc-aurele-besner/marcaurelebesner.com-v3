@@ -46,7 +46,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     features: [
       { title: "OpenDrift", text: "Several ranked answers to one prompt. Live." },
       { title: "Channlize", text: "Website chat answered in Slack threads. Live." },
-      { title: "PayXor", text: "On-chain stablecoin payments for Web3 apps. Live." },
+      { title: "PayXor", text: "On-chain stablecoin payments for Web3 apps. Testnet beta." },
       { title: "LaCrew", text: "Budgets, approvals and spending rules for AI agent organizations. In development." },
       { title: "FileOnChain", text: "Portable, independently checkable evidence for artifacts. In development." },
     ],
@@ -110,12 +110,12 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   mymultisig: {
     stats: [
-      { value: "7", label: "EVM mainnets" },
-      { value: "8", label: "testnets" },
+      { value: "1", label: "live network: Sepolia, a testnet" },
+      { value: "7", label: "EVM mainnets planned" },
       { value: "0", label: "gas to approve; only the final transaction pays" },
     ],
     flow: [
-      { title: "Create a multisig", text: "Deploy a shared wallet on the network you want." },
+      { title: "Create a multisig", text: "Deploy a shared wallet, on Sepolia for now." },
       { title: "Choose the owners", text: "Set who signs and how many approvals are needed." },
       { title: "Propose and approve", text: "Propose a payment, collect approvals, then execute." },
     ],
@@ -125,7 +125,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { title: "Agents and API", text: "An MCP server, CLI, SDK and scoped API keys." },
       { title: "Open source", text: "The contracts are public on GitHub." },
     ],
-    status: "Not professionally audited, as the site says plainly.",
+    status: "Live on Ethereum Sepolia, a test network. Mainnets are planned. Not professionally audited.",
   },
   chaptrly: {
     stats: [
@@ -190,7 +190,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   payxor: {
     stats: [
-      { value: "7", label: "networks live" },
+      { value: "7", label: "EVM mainnets planned" },
       { value: "4", label: "payment modes" },
       { value: "1%", label: "platform fee" },
       { value: "3", label: "stablecoins accepted: USDC, USDT, DAI" },
@@ -208,6 +208,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { title: "@payxor/react", text: "Hooks for checkout flows." },
       { title: "MCP servers", text: "@payxor/mcp-admin and @payxor/mcp-client for AI assistants." },
     ],
+    status: "Testnet beta on Ethereum Sepolia. Mainnet contracts are not deployed yet.",
   },
   "eternal-mint": {
     stats: [
@@ -259,7 +260,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
   fileonchain: {
     stats: [
-      { value: "2", label: "live networks: Autonomys and Solana" },
+      { value: "2", label: "live mainnets: Autonomys and Solana" },
+      { value: "4", label: "testnets: Autonomys Taurus, Solana Devnet, Ethereum Sepolia, Auto EVM Chronos" },
       { value: "12", label: "chain-family adapters in the SDK" },
       { value: "MIT", label: "license" },
       { value: "2nd", label: "Consensus 2024, Polkadot track" },
