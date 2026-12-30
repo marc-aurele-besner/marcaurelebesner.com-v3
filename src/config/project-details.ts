@@ -400,7 +400,7 @@ const projectDesigns: Record<string, Design> = {
       { name: "Amber", hex: "oklch(76.9% .188 70)", role: "Warnings" },
     ],
     fonts: ["Bricolage Grotesque", "Instrument Sans", "JetBrains Mono"],
-    notes: ["Dark only", "Radius 10px"],
+    notes: ["Light and dark themes", "Radius 10px"],
   },
   chaptrly: {
     palette: [

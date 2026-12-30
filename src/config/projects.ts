@@ -74,7 +74,7 @@ export const projects: ProjectData[] = [
     role: "I engineered the Antler Labs studio site and the software it showcases.",
     outcome:
       "Live at antlerlabs.dev: a studio site presenting Antler Labs and the products it builds.",
-    imageSrc: "/images/projects/antlerlabs.jpg",
+    imageSrc: "/images/projects/antlerlabs.webp",
     imageAlt:
       "Antler Labs — independent product engineering studio, ideas branch, we build them",
     link: "https://antlerlabs.dev/",
@@ -149,7 +149,7 @@ export const projects: ProjectData[] = [
       "I designed and built OpenDrift; the site credits me as its builder.",
     outcome:
       "One prompt returns several responses, each with the model's own estimate of how likely it was, ranked from typical to unusual, across OpenRouter models.",
-    imageSrc: "/images/projects/opendrift.png",
+    imageSrc: "/images/projects/opendrift.webp",
     imageAlt:
       "OpenDrift — multi-response LLM exploration interface showing ranked outputs from OpenRouter models",
     link: "https://opendrift.app",
@@ -195,7 +195,7 @@ export const projects: ProjectData[] = [
       role: "Designer, engineer",
       stack: "TypeScript, Next.js, AI",
       plate: ["#e4eee4", "#0e1a12"],
-      clip: { file: "repovitals", webm: true },
+      clip: { file: "repovitals", webm: false },
     },
   },
   {
@@ -283,7 +283,7 @@ export const projects: ProjectData[] = [
     role: "I built MyMultisig and its smart contracts.",
     outcome:
       "Live at mymultisig.app: create a multisig wallet, add owners, and propose and approve transactions from a simple interface.",
-    imageSrc: "/images/projects/my-multisig.png",
+    imageSrc: "/images/projects/my-multisig.webp",
     imageAlt:
       "MyMultisig — simple web app for creating and managing multisig wallets",
     link: "https://mymultisig.app/",
@@ -298,7 +298,7 @@ export const projects: ProjectData[] = [
       role: "Founder and engineer",
       stack: "Next.js, Solidity",
       plate: ["#e3e8f1", "#171c26"],
-      clip: { file: "mymultisig", webm: true },
+      clip: { file: "mymultisig", webm: false },
     },
   },
   {
@@ -428,7 +428,7 @@ export const projects: ProjectData[] = [
       "I built PayXor and am the main contributor to its codebase.",
     outcome:
       "Four payment modes (Session, Feature, Receipt and Pass) backed by server-signed quotes, plus a REST API, a TypeScript SDK, a React package and MCP servers for AI assistants.",
-    imageSrc: "/images/projects/payxor.png",
+    imageSrc: "/images/projects/payxor.webp",
     imageAlt:
       "PayXor — multi-chain stablecoin payment infrastructure with EIP-712 signed pricing",
     link: "https://payxor.xyz",
@@ -584,7 +584,7 @@ export const projects: ProjectData[] = [
       "I designed and built FileOnChain; fileonchain.org credits me as its builder.",
     outcome:
       "An MIT-licensed verifier that runs in the browser or as a CLI with no account, plus a reference SDK, a GitHub Action starter and an MCP server.",
-    imageSrc: "/images/projects/fileonchain.png",
+    imageSrc: "/images/projects/fileonchain.webp",
     imageAlt:
       "FileOnChain — seal any file or AI-agent run into portable evidence anyone can verify",
     link: "https://fileonchain.org/",
