@@ -169,7 +169,7 @@ export const topics: TopicData[] = [
       {
         heading: "Payments and entitlements",
         paragraphs: [
-          "PayXor accepts stablecoins on seven networks. The backend signs each price as EIP-712 typed data and the contract unlocks access after payment. The pattern is described in [EIP-712 signed quotes](/writing/eip-712-signed-quotes).",
+          "PayXor accepts stablecoin payments. It is in testnet beta on Ethereum Sepolia and built for seven EVM networks. The backend signs each price as EIP-712 typed data and the contract unlocks access after payment. The pattern is described in [EIP-712 signed quotes](/writing/eip-712-signed-quotes).",
         ],
       },
       {
