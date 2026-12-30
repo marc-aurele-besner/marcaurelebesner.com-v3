@@ -473,7 +473,7 @@ export const projects: ProjectData[] = [
     badges: ["TypeScript", "Auto-SDK", "IPLD", "Blockchain", "Solidity"],
     projectType: "personal",
     featured: true,
-    updatedAt: "2024-09",
+    updatedAt: "2026-12",
     card: {
       tagline: "Mint NFTs that live fully on-chain",
       year: "2024",
