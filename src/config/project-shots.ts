@@ -6,8 +6,10 @@
 const projectShots: Record<string, string[]> = {
   "antler-labs": [
     "Antler Labs home page: Ideas branch. We build them.",
-    "Our work: OpenDrift and Channlize, live, listed along a drawn branch",
+    "Our work: OpenDrift, Channlize and PayXor, live, beside a drawn tree with a lit bud",
     "The lab: explore, engineer, ship",
+    "How Channlize works, drawn as strands twisting into one stem",
+    "From the notebook: articles beside a drawing of growth rings",
     "Start a conversation: the contact form beside a drawn tree",
   ],
   vibeinprod: [
@@ -58,10 +60,11 @@ const projectShots: Record<string, string[]> = {
     "Premise to published in six stages: the expert review stage, with accepted edits on an open book",
   ],
   channlize: [
-    "Channlize home page with a Slack thread beside the website widget",
-    "Capabilities for your team, developers and business",
+    "Channlize home page: customer support in Slack, with a sample support thread",
+    "Follow one message to Slack and back, set in a swarm of chat bubbles",
+    "Routing rules pick the channel: bubbles sorted into five colored streams",
+    "It opens as a Slack thread: a customer question in front of a giant hash sign",
     "Channlize compared with a traditional helpdesk",
-    "Works with the stack you have: Slack, React, TypeScript, webhooks",
     "Pricing: Free, Personal, Pro and Business",
   ],
   payxor: [

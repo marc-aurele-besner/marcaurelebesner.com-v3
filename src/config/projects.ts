@@ -355,7 +355,7 @@ export const projects: ProjectData[] = [
     role: "I engineered Channlize and its React SDK.",
     outcome:
       "Live at channlize.com: drop a React component into a site and the team answers customers from the Slack channels they already use.",
-    imageSrc: "/images/projects/channlize.png",
+    imageSrc: "/images/projects/channlize.webp",
     imageAlt:
       "Channlize — Slack-native customer support for your website",
     link: "https://channlize.com/",
@@ -369,7 +369,7 @@ export const projects: ProjectData[] = [
       role: "Engineer",
       stack: "React, TypeScript, Slack",
       plate: ["#e9eef7", "#e9eef7"],
-      clip: { file: "channlize", webm: true },
+      clip: { file: "channlize", webm: false },
     },
   },
   {
