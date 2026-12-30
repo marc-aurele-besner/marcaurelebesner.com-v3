@@ -216,16 +216,19 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { value: "0", label: "IPFS dependencies" },
     ],
     flow: [
-      { title: "Fill the form", text: "Name, supply, external link, description and image." },
+      { title: "Choose a picture", text: "Then add a name and the number of copies. Description and link are optional." },
       { title: "Upload to Auto-Drive", text: "Content-addressed, stored on Autonomys." },
       { title: "Mint on the EVM chain", text: "The CIDs go into the on-chain metadata." },
     ],
     features: [
-      { title: "Create New NFT", text: "A single form from image to token." },
-      { title: "Browse NFTs", text: "See what others have minted." },
-      { title: "Latest feed", text: "The newest tokens on the home page." },
+      { title: "Create", text: "Drop a picture of up to 20 MB, on the home page or the Create page." },
+      { title: "Explore", text: "Every NFT made on the site, with search, filters and sorting." },
+      { title: "My NFTs", text: "What your wallet holds, with transfers to other addresses." },
+      { title: "NFT pages", text: "Links to the stored picture, its metadata and the contract." },
+      { title: "Why it lasts", text: "How the network keeps a picture, and what that does not cover." },
+      { title: "Three languages", text: "English, French and Spanish." },
     ],
-    status: "Runs on Autonomys Chronos Auto EVM.",
+    status: "Live on Autonomys Chronos Auto EVM, a test network.",
   },
   "ai3-info": {
     stats: [
@@ -443,14 +446,17 @@ const projectDesigns: Record<string, Design> = {
   },
   "eternal-mint": {
     palette: [
-      { name: "Background", hex: "#0b0b0d", role: "Dark ground" },
-      { name: "Foreground", hex: "#ffffff", role: "Text" },
-      { name: "Blue", hex: "#1e58fc", role: "Gradient start" },
-      { name: "Magenta", hex: "#d914e4", role: "Gradient and wallet accent" },
-      { name: "Red", hex: "#f10419", role: "Gradient end" },
+      { name: "White", hex: "#ffffff", role: "Background" },
+      { name: "Ink", hex: "#15171c", role: "Text" },
+      { name: "Surface", hex: "#f1f2f4", role: "Surface" },
+      { name: "Button blue", hex: "#1e58fc", role: "Main button" },
+      { name: "Blue", hex: "#1a4be0", role: "Primary" },
+      { name: "Dark ground", hex: "#14161a", role: "Dark background" },
+      { name: "Dark surface", hex: "#21242a" },
+      { name: "Dark blue", hex: "#8fabff", role: "Primary on dark" },
     ],
-    fonts: ["Manrope"],
-    notes: ["Radius 8px"],
+    fonts: ["Geist", "Geist Mono", "Manrope"],
+    notes: ["Radius 14px", "Light and dark themes"],
   },
   "ai3-info": {
     palette: [
