@@ -60,10 +60,11 @@ const projectShots: Record<string, string[]> = {
     "Premise to published in six stages: the expert review stage, with accepted edits on an open book",
   ],
   channlize: [
-    "Channlize home page with a Slack thread beside the website widget",
-    "Capabilities for your team, developers and business",
-    "Channlize compared with a traditional helpdesk",
-    "Works with the stack you have: Slack, React, TypeScript, webhooks",
+    "Channlize home page: customer support in Slack, with a Slack thread in front of a ring of chat bubbles",
+    "Follow one message to Slack and back: a tunnel of chat bubbles",
+    "Someone writes on your site: chat bubbles spell out the visitor's question",
+    "Routing rules pick the channel: one stream of messages splits into five",
+    "It opens as a Slack thread: the question in front of a hash sign made of bubbles",
     "Pricing: Free, Personal, Pro and Business",
   ],
   payxor: [
