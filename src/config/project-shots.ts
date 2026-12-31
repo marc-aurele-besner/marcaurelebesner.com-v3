@@ -11,10 +11,12 @@ const projectShots: Record<string, string[]> = {
     "Start a conversation: the contact form beside a drawn tree",
   ],
   vibeinprod: [
-    "VibeInProd home page: stop your AI codebase from collapsing",
-    "The AI Scaling Integrity Framework: assess, stabilize, harmonize",
-    "Three entry points: free report, audit sprint and stabilization week",
-    "Measured results and an example audit breakdown",
+    "VibeInProd home page: stop your AI-built codebase from collapsing, beside a leaning tower of blocks",
+    "Sound familiar? The tower of blocks falls apart",
+    "Assess: the tower split into four stacks, with problem lines marked in red and amber",
+    "Harmonize: the same blocks rebuilt in even rows",
+    "How to get started: free report, audit sprint and stabilization week",
+    "Results from three codebases, with a founder quote and case studies",
   ],
   opendrift: [
     "OpenDrift home page with a particle plot of the response distribution",
@@ -127,6 +129,7 @@ const projectShots: Record<string, string[]> = {
 /** Projects whose screenshots were captured in both themes: <slug>-<light|dark>-<n>.webp. */
 const themedSlugs = new Set([
   "antler-labs",
+  "vibeinprod",
   "opendrift",
   "payxor",
   "mymultisig",

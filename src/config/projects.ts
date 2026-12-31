@@ -112,9 +112,9 @@ export const projects: ProjectData[] = [
       "I run the service: clients work directly with me on the audit and the cleanup. I also built the vibeinprod.com site.",
     outcome:
       "Three offers are live: a free Code Health Report on the top five AI-code risks, an AI Code Audit Sprint that ends in a prioritized roadmap, and a Stabilization Week of hands-on cleanup.",
-    imageSrc: "/images/projects/vibeinprod.png",
+    imageSrc: "/images/projects/vibeinprod.webp",
     imageAlt:
-      "VibeInProd — AI codebase stabilization dashboard for startups scaling beyond prototype",
+      "VibeInProd home page: stop your AI-built codebase from collapsing, beside a leaning tower of blocks",
     link: "https://vibeinprod.com",
     badges: ["TypeScript", "Next.js", "React", "AI", "Consulting"],
     projectType: "personal",
