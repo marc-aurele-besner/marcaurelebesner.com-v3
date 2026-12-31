@@ -47,7 +47,7 @@ export default function ResourceShelf() {
       {report && (
         <section aria-labelledby="shelf-report">
           <h3 id="shelf-report">Is your AI-written code holding up?</h3>
-          <p>VibeInProd offers a free Code Health Report on the top five AI-code risks.</p>
+          <p>VibeInProd offers a free Code Health Report: 10 questions, a score out of 100 and up to five likely risks.</p>
           <div className="actions">
             <a className="btn" href={report} target="_blank" rel="noopener noreferrer">
               Get the free report

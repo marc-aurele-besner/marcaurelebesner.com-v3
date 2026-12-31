@@ -98,23 +98,23 @@ export const projects: ProjectData[] = [
     summary:
       "AI codebase stabilization service for seed to Series A startups scaling beyond prototype.",
     description:
-      "A service that helps AI startups stabilize their codebases in 10 days. Provides code audits, architecture assessments, and hands-on cleanup to transform fragile AI-generated code into production-ready systems that scale.",
+      "VibeInProd audits and cleans up AI-generated code for seed to Series A startups. The audit takes one to two weeks and ranks what to fix. The cleanup takes one to two more: it closes security holes, makes the tests reliable, removes unused code and merges duplicates.",
     highlights: [
       "AI Stability Index™ scoring model",
       "Code audit and risk assessment",
       "Dead code removal and duplication consolidation",
       "Security vulnerability fixes",
-      "Architecture integrity for Series A readiness",
+      "Preparation for technical due diligence",
     ],
     problem:
       "Seed to Series A AI startups built their codebase with AI tools such as Cursor or Claude, without expert validation, and now need it to hold up beyond the prototype stage.",
     role:
       "I run the service: clients work directly with me on the audit and the cleanup. I also built the vibeinprod.com site.",
     outcome:
-      "Three offers are live: a free Code Health Report on the top five AI-code risks, an AI Code Audit Sprint that ends in a prioritized roadmap, and a Stabilization Week of hands-on cleanup.",
-    imageSrc: "/images/projects/vibeinprod.png",
+      "Three offers are live: a free Code Health Report that scores a codebase from 10 questions, an AI Code Audit Sprint that ends in a cleanup roadmap, and a Stabilization Week of hands-on cleanup.",
+    imageSrc: "/images/projects/vibeinprod.webp",
     imageAlt:
-      "VibeInProd — AI codebase stabilization dashboard for startups scaling beyond prototype",
+      "VibeInProd home page: stop your AI-built codebase from collapsing, beside a leaning tower of blocks",
     link: "https://vibeinprod.com",
     badges: ["TypeScript", "Next.js", "React", "AI", "Consulting"],
     projectType: "personal",
@@ -344,10 +344,11 @@ export const projects: ProjectData[] = [
     summary:
       "Slack-native customer support: website chat and contact forms answered in Slack threads.",
     description:
-      "Channlize routes website chat and contact-form conversations into Slack threads that your team answers in place. It ships as a React SDK with a free plan and takes about five minutes to set up.",
+      "Channlize sends website live chat and contact forms to Slack. The team replies in the thread, and the answer goes back to the chat widget, or by email to the person who sent the form. It ships as a React SDK with a free plan and takes about five minutes to set up.",
     highlights: [
       "Website chat and contact forms routed into Slack threads",
-      "Reply from Slack and the customer sees it in the widget",
+      "Reply from Slack: live in the chat widget, by email for contact forms",
+      "Webhooks from Stripe, GitHub, Sentry and others become Slack threads and alerts",
       "React SDK, free plan, about five minutes to set up",
     ],
     problem:
@@ -355,14 +356,14 @@ export const projects: ProjectData[] = [
     role: "I engineered Channlize and its React SDK.",
     outcome:
       "Live at channlize.com: drop a React component into a site and the team answers customers from the Slack channels they already use.",
-    imageSrc: "/images/projects/channlize.png",
+    imageSrc: "/images/projects/channlize.webp",
     imageAlt:
-      "Channlize — Slack-native customer support for your website",
+      "Channlize home page: customer support in Slack, with a Slack thread in front of a ring of chat bubbles",
     link: "https://channlize.com/",
     badges: ["TypeScript", "Next.js", "React", "Slack"],
     projectType: "work",
     featured: true,
-    updatedAt: "2025-04",
+    updatedAt: "2026-12",
     card: {
       tagline: "Customer support, in your Slack channel",
       year: "2025",
