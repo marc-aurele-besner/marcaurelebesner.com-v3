@@ -66,7 +66,7 @@ export const experiences: ExperienceData[] = [
     description:
       "Antler Labs is an independent product and engineering studio, not affiliated with the Antler venture firm. Own end-to-end product development at Antler Labs, from product definition and technical architecture through implementation, deployment, and iteration. Build multiple independent products spanning AI, developer tooling, infrastructure, and blockchain systems.",
     highlights: [
-      "Shipped OpenDrift and PayXor, with LaCrew, FileOnChain, and Channlize in development",
+      "Shipped OpenDrift, PayXor and Channlize, with LaCrew and FileOnChain in development",
       "Own end-to-end product development, from product definition and technical architecture through implementation, deployment, and iteration",
       "Built multiple independent products using TypeScript, Next.js, Node.js, PostgreSQL, Solidity, and modern cloud infrastructure",
     ],
@@ -86,7 +86,7 @@ export const experiences: ExperienceData[] = [
       summary: "Architect and build production software across AI, developer tooling, infrastructure and blockchain systems, owning each product from definition to deployment.",
       context: "Antler Labs is an independent product and engineering studio, not affiliated with the Antler venture firm.",
       highlights: [
-        "Shipped OpenDrift and PayXor, with LaCrew, FileOnChain and Channlize in development",
+        "Shipped OpenDrift, PayXor and Channlize, with LaCrew and FileOnChain in development",
         "Own end-to-end product development, from product definition and technical architecture through implementation, deployment and iteration",
         "Built multiple independent products using TypeScript, Next.js, Node.js, PostgreSQL, Solidity and modern cloud infrastructure",
       ],
