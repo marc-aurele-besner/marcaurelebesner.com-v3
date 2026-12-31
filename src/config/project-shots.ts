@@ -6,8 +6,10 @@
 const projectShots: Record<string, string[]> = {
   "antler-labs": [
     "Antler Labs home page: Ideas branch. We build them.",
-    "Our work: OpenDrift and Channlize, live, listed along a drawn branch",
+    "Our work: OpenDrift, Channlize and PayXor, live, beside a drawn tree with a lit bud",
     "The lab: explore, engineer, ship",
+    "How Channlize works, drawn as strands twisting into one stem",
+    "From the notebook: articles beside a drawing of growth rings",
     "Start a conversation: the contact form beside a drawn tree",
   ],
   vibeinprod: [
